@@ -1252,8 +1252,8 @@
   #viewCheongyak .kind-rent .agency-card .agency { color: #9e4657; }
   #viewCheongyak .kind-rent .kind-total { background: #fbeef0; border-color: #eccdd2; color: #9e4657; }
   #viewCheongyak .kind-sale .kind-head h3,
-  #viewCheongyak .kind-sale .agency-card .agency { color: #641624; }
-  #viewCheongyak .kind-sale .kind-total { background: #f3d7db; border-color: #dda7b0; color: #6d1826; }
+  #viewCheongyak .kind-sale .agency-card .agency { color: #93381f; }
+  #viewCheongyak .kind-sale .kind-total { background: #fbeadd; border-color: #eec3ab; color: #93381f; }
   #viewCheongyak .agency-card { border-color: #eccdd2; }
   #viewCheongyak .agency-card:hover { border-color: #86202f; }
   #viewCheongyak button.agency-card[aria-expanded="true"] {
@@ -1930,8 +1930,10 @@
   #viewCheongyak .cheongyak-kind { margin-top: 0; }
   #viewCheongyak .kind-sale { margin-top: 56px; }
   .kind-head h3 { font-size: 30px; letter-spacing: -0.025em; }
-  #viewCheongyak .kind-rent .kind-head h3 { color: #9e4657; }
-  #viewCheongyak .kind-sale .kind-head h3 { color: #641624; }
+  #viewCheongyak .kind-rent .kind-head h3,
+  #viewCheongyak .kind-rent .agency-card .agency { color: #9c2f42; }
+  #viewCheongyak .kind-sale .kind-head h3,
+  #viewCheongyak .kind-sale .agency-card .agency { color: #b03a22; }
   .kind-head p { margin-top: 4px; font-size: 14px; font-weight: 500; color: #6e6e73; }
   .kind-total, #viewCheongyak .kind-rent .kind-total, #viewCheongyak .kind-sale .kind-total {
     background: transparent; border: 0; padding: 0;
@@ -1940,22 +1942,31 @@
   .agency-summary { gap: 16px; margin-top: 22px; }
 
   /* 기관 카드: 첫 화면 파트 카드와 같은 옅은 그라데이션 면.
-     임대는 옅은 장미·분홍, 분양은 그보다 확실히 진한 검붉은빛으로
-     단계 차이를 벌려 한눈에 구분되게 하되, 너무 진하게는 하지 않는다 */
+     임대는 옅은 장미에서 한 단계 진한 붉은빛으로 색을 살리고,
+     분양은 다홍색에 투명도를 줘 배경이 비치는 옅고 부드러운
+     그라데이션으로 구분한다 */
   #viewCheongyak .agency-card {
     border: 0; border-radius: 26px; padding: 24px 22px;
     grid-template-rows: auto auto auto; row-gap: 12px;
     box-shadow: 0 18px 44px rgba(134, 32, 47, .06);
   }
   #viewCheongyak .kind-rent .agency-card {
-    background: linear-gradient(160deg, #fef8f9 0%, #fbeef0 100%);
+    background: linear-gradient(160deg, #fceef1 0%, #f4ccd4 100%);
   }
   #viewCheongyak .kind-sale .agency-card {
-    background: linear-gradient(160deg, #f6d6dc 0%, #e7a9b4 100%);
+    background: linear-gradient(160deg,
+      rgba(238, 84, 52, .08) 0%, rgba(226, 62, 38, .20) 100%);
+    box-shadow: 0 18px 44px rgba(210, 70, 40, .07);
   }
-  /* 분양 카드가 진해진 만큼 보조 글자는 회색 대신 짙은 검붉은 회색으로 */
+  /* 분양 카드 보조 글자는 회색 대신 짙은 다홍빛 갈색으로 */
   #viewCheongyak .kind-sale .agency-card strong,
-  #viewCheongyak .kind-sale .agency-card .mine { color: #5a343c; }
+  #viewCheongyak .kind-sale .agency-card .mine { color: #6b3a2c; }
+  #viewCheongyak .kind-sale .agency-card .mine {
+    border-top-color: rgba(205, 68, 38, .18);
+  }
+  #viewCheongyak .kind-sale button.agency-card[aria-expanded="true"]::after {
+    color: #b03a22;
+  }
   #viewCheongyak .agency-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 24px 52px rgba(134, 32, 47, .10);
@@ -2442,18 +2453,19 @@
      공공분양) 하나를 눌러 펼치면 나머지 네 카드는 임대·분양을
      가리지 않고 회색으로 약해져 누른 카드만 색이 남고, 접으면
      원래대로 돌아온다. 펼쳐진 세부 항목(종류·공고 목록)은 누른
-     카드가 속한 영역 색을 따라간다: 임대는 옅은 장미·분홍,
-     분양은 확실히 진한 검붉은색으로 카드 색 구분과 맞춘다.
+     카드가 속한 영역 색을 따라간다: 임대는 한 단계 진해진 붉은빛,
+     분양은 투명도를 준 다홍색으로 카드 색 구분과 맞춘다.
      검색 결과는 임대·분양 전체를 찾는 것이라 색을 입히지 않는다 */
   #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
-    --kind-accent: #9e4657; --kind-ring: rgba(158, 70, 87, .5);
-    --kind-line: rgba(158, 70, 87, .16); --kind-panel: #fef9fa;
-    --kind-row-a: #fef8f9; --kind-row-b: #fbeef0; --kind-row-hover: #f7dde1;
+    --kind-accent: #9c2f42; --kind-ring: rgba(156, 47, 66, .5);
+    --kind-line: rgba(156, 47, 66, .18); --kind-panel: #fdf2f4;
+    --kind-row-a: #fceef1; --kind-row-b: #f4ccd4; --kind-row-hover: #eeb9c3;
   }
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-accent: #641624; --kind-ring: rgba(100, 22, 36, .5);
-    --kind-line: rgba(100, 22, 36, .18); --kind-panel: #f9e4e8;
-    --kind-row-a: #f6d6dc; --kind-row-b: #e7a9b4; --kind-row-hover: #df9aa7;
+    --kind-accent: #b03a22; --kind-ring: rgba(205, 68, 38, .45);
+    --kind-line: rgba(205, 68, 38, .20); --kind-panel: rgba(238, 84, 52, .08);
+    --kind-row-a: rgba(238, 84, 52, .08); --kind-row-b: rgba(226, 62, 38, .20);
+    --kind-row-hover: rgba(226, 62, 38, .28);
   }
   #viewCheongyak .agency-card {
     transition: filter .25s ease, opacity .25s ease,
