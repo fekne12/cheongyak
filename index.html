@@ -2428,6 +2428,118 @@
   @media (prefers-reduced-motion: reduce) {
     #viewPolicy .policy-cat-toggle { transition: none; }
   }
+
+  /* ---------- 청약 기관 카드 색: 선택하면 나머지는 회색으로 ----------
+     정책 대분류와 같은 규칙이다. 기관 카드(LH·SH·GH·민간 분양·
+     공공분양) 하나를 눌러 펼치면 나머지 네 카드는 임대·분양을
+     가리지 않고 회색으로 약해져 누른 카드만 색이 남고, 접으면
+     원래대로 돌아온다. 펼쳐진 세부 항목(종류·공고 목록)은 누른
+     카드가 속한 영역 색을 따라간다: 임대는 옅은 검붉은색,
+     분양은 한 단계 진한 검붉은색으로 카드 색 구분과 맞춘다.
+     검색 결과는 임대·분양 전체를 찾는 것이라 색을 입히지 않는다 */
+  #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
+    --kind-accent: #9c4453; --kind-ring: rgba(156, 68, 83, .5);
+    --kind-line: rgba(156, 68, 83, .16); --kind-panel: #fdf6f7;
+    --kind-row-a: #fdf3f4; --kind-row-b: #f8e2e5; --kind-row-hover: #f5d7dc;
+  }
+  #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
+    --kind-accent: #6d1826; --kind-ring: rgba(109, 24, 38, .5);
+    --kind-line: rgba(109, 24, 38, .18); --kind-panel: #fbf0f2;
+    --kind-row-a: #fae6e9; --kind-row-b: #f2cfd5; --kind-row-hover: #eec3cb;
+  }
+  #viewCheongyak .agency-card {
+    transition: filter .25s ease, opacity .25s ease,
+      background-color .25s ease, border-color .25s ease,
+      box-shadow .3s cubic-bezier(.22, .61, .36, 1),
+      transform .3s cubic-bezier(.22, .61, .36, 1), color .25s ease;
+  }
+  /* 선택된 기관 카드: 안쪽 테두리가 그 영역 색으로 찬다 */
+  #viewCheongyak button.agency-card[aria-expanded="true"] {
+    box-shadow: inset 0 0 0 2px var(--kind-ring),
+      0 2px 4px rgba(134, 32, 47, .06),
+      0 10px 24px rgba(134, 32, 47, .09);
+  }
+  /* 하나가 펼쳐지면 나머지 기관 카드는 회색으로 약해진다.
+     다시 누를 수 있다는 걸 알 수 있게 마우스·키보드 포커스에서는 색이 돌아온다 */
+  #viewCheongyak .cheongyak-panel:has(.agency-card[aria-expanded="true"])
+    .agency-card[aria-expanded="false"] {
+    filter: grayscale(.88);
+    opacity: .72;
+  }
+  #viewCheongyak .cheongyak-panel:has(.agency-card[aria-expanded="true"])
+    .agency-card[aria-expanded="false"]:hover,
+  #viewCheongyak .cheongyak-panel:has(.agency-card[aria-expanded="true"])
+    .agency-card[aria-expanded="false"]:focus-visible {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+  /* 펼쳐진 패널: 테두리·제목이 영역 색을 따르고,
+     면은 그 색이 아주 옅게 깔린 뒤 흰색으로 이어진다 */
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) {
+    background: linear-gradient(180deg, var(--kind-panel) 0%, #ffffff 55%);
+    border: 1.5px solid var(--kind-ring);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-head {
+    border-bottom-color: var(--kind-line);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-head h2 {
+    color: var(--kind-accent);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .back-btn {
+    color: var(--kind-accent);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .filter-btn {
+    background: rgba(255, 255, 255, .85); color: var(--kind-accent);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .filter-btn[aria-pressed="true"] {
+    background: var(--kind-accent); color: #fff;
+  }
+  /* 세부 항목 줄: 기관 카드와 같은 색조 그라데이션,
+     건수 상자와 화살표·마우스를 올렸을 때의 테두리도 영역 색으로 */
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row,
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .notice-row {
+    background: linear-gradient(160deg, var(--kind-row-a) 0%, var(--kind-row-b) 100%);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row:hover,
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .notice-row:hover {
+    background: var(--kind-row-hover);
+    box-shadow: inset 0 0 0 1.5px var(--kind-ring),
+      0 1px 3px rgba(29, 29, 31, .05),
+      0 6px 16px rgba(29, 29, 31, .06);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row::after {
+    color: var(--kind-accent);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row .t-count {
+    background: #fff; color: var(--kind-accent);
+  }
+  /* 지금 공고가 없는 종류는 색을 입히지 않고 회색 점선 그대로 둔다 */
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row.zero {
+    background: #fbfbfd;
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row.zero:hover {
+    background: #f5f5f7; box-shadow: none;
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row.zero .t-count {
+    background: #eef1f4; color: #7a8494;
+  }
+  /* 패널 안 안내 상자·링크도 영역 색으로 맞춘다 */
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-pending {
+    background: rgba(255, 255, 255, .7);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-pending button {
+    background: var(--kind-accent); color: #fff;
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-empty {
+    background: rgba(255, 255, 255, .65); border-color: var(--kind-line);
+  }
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-empty a,
+  #viewCheongyak .explorer:is(.is-rent, .is-sale) .explorer-foot button {
+    color: var(--kind-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #viewCheongyak .agency-card { transition: none; }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -3797,7 +3909,11 @@
           ? "<span>가능성 있음</span> <span class=\"mine-count\">" + mine + "건</span>"
           : "<span>확인해볼 공고</span> <span class=\"mine-count\">" + check + "건</span>";
     });
-    if (!explorer.mode) { box.hidden = true; box.innerHTML = ""; return; }
+    if (!explorer.mode) {
+      box.hidden = true; box.innerHTML = "";
+      box.classList.remove("is-rent", "is-sale");
+      return;
+    }
     /* 펼침 패널은 누른 카드가 속한 영역 바로 아래에 연다:
        임대 기관(LH·SH·GH)은 임대 영역 아래, 분양(민간·공공)은 분양 영역 아래.
        검색은 임대·분양 전체를 찾는 것이라 기존 위치(분양 아래)를 유지한다 */
@@ -3807,6 +3923,12 @@
     if (anchor && box.previousElementSibling !== anchor) {
       anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }
+    /* 펼쳐진 패널 색은 누른 카드의 영역(임대/분양)을 따라간다.
+       검색은 두 영역 전체를 찾는 것이라 어느 쪽 색도 입히지 않는다 */
+    box.classList.toggle("is-rent",
+      explorer.mode !== "search" && !!explorer.agency && explorer.agency !== "청약홈");
+    box.classList.toggle("is-sale",
+      explorer.mode !== "search" && explorer.agency === "청약홈");
     box.hidden = false;
     var html = "";
     if (explorer.mode === "agency") {
