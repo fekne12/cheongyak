@@ -652,9 +652,11 @@
   .term-card p b { color: #26334a; }
 
   /* 펼쳐진 영역 강조: 화면은 그대로 두고 어디를 보면 되는지 표시.
-     테두리처럼 보이는 선(링)은 두지 않고, 안쪽 가장자리 그림자
-     한 겹만 부드럽게 옅어지며 사라지게 한다. 그림자가 박스 안쪽에만
-     머물러 옆 영역으로 번지지도 않는다.
+     그림자는 박스 안쪽이 아니라 바깥쪽(outer)으로 나간다.
+     테두리처럼 보이는 선(링)은 두지 않고, 번짐 12px에 음수
+     퍼짐 -4px을 줘 실제로 닿는 범위를 가장자리에서 약 8px
+     안으로 좁힌다. 그래서 옆 탭·카드까지 침범하지 않으면서
+     가장자리에 선이 생기지 않고 부드럽게 옅어지며 사라진다.
      요소 본래 그림자는 JS가 --flash-base-shadow에 담아 마지막 겹으로
      그대로 유지하므로, 강조 그림자가 사라져도 본래 그림자가
      툭 돌아오지 않는다 */
@@ -662,12 +664,12 @@
   @keyframes just-opened {
     0% {
       box-shadow:
-        inset 0 0 22px rgba(var(--flash-rgb), .20),
+        0 0 12px -4px rgba(var(--flash-rgb), .32),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
     100% {
       box-shadow:
-        inset 0 0 22px rgba(var(--flash-rgb), 0),
+        0 0 12px -4px rgba(var(--flash-rgb), 0),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
   }
@@ -677,7 +679,7 @@
     .just-opened {
       animation: none;
       box-shadow:
-        inset 0 0 22px rgba(var(--flash-rgb), .16),
+        0 0 12px -4px rgba(var(--flash-rgb), .26),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
   }
@@ -2679,10 +2681,11 @@
   /* 자격 체크 결과 강조 박스: #results에 안쪽 여백이 없어 강조 그림자가
      제목·카드 글자에 딱 붙어 보였다. 여백만큼 음수 마진으로
      상쇄해 내용 위치·폭은 그대로 두고, 그림자 박스만 글자에서
-     떨어뜨린다 (모바일에서도 화면 가장자리 안쪽에 머무는 값) */
+     떨어뜨린다. 그림자가 바깥으로 나가므로, 모바일에서도
+     화면 가장자리에서 잘리거나 옆 영역까지 번지지 않는 값으로 둔다 */
   #results {
-    padding: 20px 16px 18px;
-    margin: -20px -16px -18px;
+    padding: 16px 10px 14px;
+    margin: -16px -10px -14px;
     border-radius: 26px;
   }
 </style>
@@ -4516,9 +4519,10 @@
   function flashOpened(el) {
     if (!el) return;
     el.classList.remove("just-opened");
-    /* 강조 그림자는 안쪽에만 머물러 배경이 투명한 영역(#results 등)에도
-       배경색을 따로 깔 필요가 없다. 단색 배경을 깔면 그라데이션 배경
-       위에 사각형 경계선이 하나 더 생겨 이중 테두리처럼 보인다 */
+    /* 강조 그림자는 바깥쪽으로만 나가므로 배경이 투명한 영역
+       (#results 등)에도 배경색을 따로 깔 필요가 없다. 단색 배경을
+       깔면 그라데이션 배경 위에 사각형 경계선이 하나 더 생겨
+       이중 테두리처럼 보인다 */
     /* 본래 그림자를 담아 강조 그림자 아래 겹으로 유지 (끝에 툭 돌아오지 않게) */
     /* 강조 색은 그 항목이 속한 카테고리 색으로 (전세·월세는 초록 등) */
     var catRgb = "";
