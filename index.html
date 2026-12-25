@@ -2593,6 +2593,43 @@
     margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #6b7686;
   }
 
+  /* 검색창 하단 '마감 공고 제외' 체크: 검색창과 같은 너비 안에서
+     오른쪽 끝에 붙여, 아래 본내용과 섞이지 않게 한다 */
+  .closed-exclude-row {
+    max-width: 720px; margin: 10px auto 0;
+    display: flex; justify-content: flex-end;
+  }
+  .closed-exclude {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 38px; padding: 7px 14px 7px 12px;
+    border-radius: 999px; background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(29, 29, 31, .10);
+    box-shadow: 0 1px 2px rgba(29, 29, 31, .04),
+      0 6px 16px rgba(29, 29, 31, .05);
+    font-size: 14px; font-weight: 750; color: #424245;
+    cursor: pointer; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .closed-exclude input {
+    width: 19px; height: 19px; margin: 0; flex: none;
+    accent-color: #5b2a56; cursor: pointer;
+  }
+  #viewCheongyak .closed-exclude input { accent-color: #86202f; }
+  .closed-exclude:has(input:checked) { color: #1d1d1f; }
+  .closed-exclude:has(input:focus-visible) {
+    outline: 3px solid rgba(91, 42, 86, .35); outline-offset: 2px;
+  }
+  #viewCheongyak .closed-exclude:has(input:focus-visible) {
+    outline-color: rgba(134, 32, 47, .35);
+  }
+  /* 체크 줄이 생긴 만큼 아래 간격을 줄여 화면이 밀리지 않게 */
+  .part-grid { margin-top: 18px; }
+  #viewCheongyak .condition-bar { margin-top: 12px; }
+  @media (max-width: 640px) {
+    .part-grid { margin-top: 12px; }
+    .closed-exclude { min-height: 40px; font-size: 13.5px; }
+  }
+
   /* 기관 패널 안내 바: 문장과 '내 조건 설정' 버튼을 한 줄로.
      모바일에서 버튼이 문장 아래로 떨어지지 않게 문장만 줄바꿈된다 */
   .explorer-pending { flex-wrap: nowrap; }
@@ -2650,6 +2687,9 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
     </form>
+    <div class="closed-exclude-row">
+      <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
+    </div>
     <div class="part-grid">
       <button type="button" class="part-card part-cheongyak" data-view-go="cheongyak">
         <span class="part-tag">집 구하기</span>
@@ -2677,11 +2717,14 @@
     <p><span class="nowrap">임대(LH·SH·GH)와</span> <span class="nowrap">분양(청약홈)으로 나눴어요.</span> <span class="nowrap">(2026년 12월 26일 기준)</span></p>
   </header>
   <form class="searchbar notice-search" id="noticeSearchForm" role="search">
-    <input id="noticeSearchInput" type="search" placeholder="공고 검색 — 행복주택, 신혼, 수원 (마감 포함)" aria-label="공고 검색" autocomplete="off" />
+    <input id="noticeSearchInput" type="search" placeholder="" aria-label="공고 검색" autocomplete="off" />
     <button class="go" type="submit" aria-label="공고 검색">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </button>
   </form>
+  <div class="closed-exclude-row">
+    <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
+  </div>
   <div class="condition-bar" id="conditionBar">
     <div class="condition-bar-main">
       <strong id="conditionBarTitle">① 내 조건 먼저 정하기</strong>
@@ -3005,6 +3048,9 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
     </form>
+    <div class="closed-exclude-row">
+      <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
+    </div>
     <div id="unifiedResults"></div>
   </div>
 
@@ -4463,6 +4509,10 @@
 
   var explorer = { mode: null, agency: null, type: null, query: "", only: false };
 
+  /* 검색 결과에서 마감 공고 제외 여부: 기본은 제외(체크됨).
+     첫 화면·청약·통합 검색 결과의 체크란이 모두 이 값을 공유한다 */
+  var excludeClosed = true;
+
   function newlywedStatus() {
     if (state.housing === "own") return "no";
     if (state.marital === "married") {
@@ -4606,18 +4656,31 @@
       } else {
         html += '<div class="notice-list">' + list2.map(noticeRow).join("") + "</div>";
       }
-    } else { /* search: 현재 공고 먼저, 최근 3개월 마감 공고는 뒤에 마감 표시로 */
+    } else { /* search: 현재 공고 먼저, 최근 3개월 마감 공고는 뒤에 마감 표시로.
+                '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
       var q = explorer.query.replace(/\s+/g, "").toLowerCase();
-      var matched = matchNotices(notices, q);
-      var matchedClosed = matchNotices(closedNotices, q);
+      var matchedAll = matchNotices(notices, q);
+      var matchedClosedAll = matchNotices(closedNotices, q);
+      var matched = excludeClosed
+        ? matchedAll.filter(function (n) { return !n.closed; }) : matchedAll;
+      var matchedClosed = excludeClosed ? [] : matchedClosedAll;
+      var hiddenClosed = excludeClosed
+        ? matchedAll.filter(function (n) { return n.closed; }).length + matchedClosedAll.length : 0;
       html = explorerHead('"' + escapeHtml(explorer.query) + '" 검색 결과 ' +
           (matched.length + matchedClosed.length) + "건",
-        "기관별로 나눠서 보여드려요. 마감 공고는 현재 공고 뒤에 붙어요. 공고를 누르면 기관 공고문으로 이동해요.",
+        excludeClosed
+          ? "기관별로 나눠서 보여드려요. 마감 공고는 제외했어요" +
+            (hiddenClosed ? " (마감 " + hiddenClosed + "건 숨김)" : "") +
+            ". 공고를 누르면 기관 공고문으로 이동해요."
+          : "기관별로 나눠서 보여드려요. 마감 공고는 현재 공고 뒤에 붙어요. 공고를 누르면 기관 공고문으로 이동해요.",
         "검색 결과 닫기");
       ["LH", "SH", "GH", "청약홈"].forEach(function (a) {
         var gAll = matched.filter(function (n) { return n.agency === a; });
         var g = visibleNotices(gAll);
         var cAll = matchedClosed.filter(function (n) { return n.agency === a; });
+        var cHidden = excludeClosed
+          ? matchedAll.filter(function (n) { return n.agency === a && n.closed; }).length +
+            matchedClosedAll.filter(function (n) { return n.agency === a; }).length : 0;
         /* 신청 가능성 필터를 켜면 이미 마감된 공고는 빠진다 */
         var cShown = (explorer.only && conditionSet) ? [] : cAll.slice(0, 30);
         html += '<div class="notice-group"><h3>' + agencyName[a] + (a === "청약홈" ? "" : " · 임대") +
@@ -4632,11 +4695,17 @@
           }
         } else {
           html += '<div class="explorer-empty">' +
-            (gAll.length || cAll.length ? "내 조건으로 신청 가능성이 있는 공고가 없어요." : "검색 결과가 없어요.") + "</div>";
+            (gAll.length || cAll.length
+              ? "내 조건으로 신청 가능성이 있는 공고가 없어요."
+              : cHidden
+                ? "마감 공고만 " + cHidden + "건 있어요. 검색창 아래 '마감 공고 제외'를 풀면 볼 수 있어요."
+                : "검색 결과가 없어요.") + "</div>";
         }
         html += "</div>";
       });
-      html += '<p class="closed-scope-note">' + CLOSED_SCOPE_NOTE + "</p>";
+      if (matchedClosed.length) {
+        html += '<p class="closed-scope-note">' + CLOSED_SCOPE_NOTE + "</p>";
+      }
     }
     box.innerHTML = html + explorerFoot();
     var back = document.getElementById("explorerBack");
@@ -5148,8 +5217,14 @@
   }
   function renderUnifiedResults(q) {
     var needle = q.replace(/\s+/g, "").toLowerCase();
-    var matchedNotices = matchNotices(notices, needle);
-    var matchedClosed = matchNotices(closedNotices, needle);
+    var matchedNoticesAll = matchNotices(notices, needle);
+    var matchedClosedAll = matchNotices(closedNotices, needle);
+    /* '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
+    var matchedNotices = excludeClosed
+      ? matchedNoticesAll.filter(function (n) { return !n.closed; }) : matchedNoticesAll;
+    var matchedClosed = excludeClosed ? [] : matchedClosedAll;
+    var hiddenClosed = excludeClosed
+      ? matchedNoticesAll.filter(function (n) { return n.closed; }).length + matchedClosedAll.length : 0;
     var closedShown = matchedClosed.slice(0, 40);
     var matchedPrograms = programs.filter(function (pr) {
       var hay = (pr.name + pr.keywords + pr.category + pr.benefit + pr.nowText).replace(/\s+/g, "").toLowerCase();
@@ -5170,6 +5245,9 @@
           "건은 청약 화면 검색에서 기관별로 찾을 수 있어요.</p>";
       }
       if (matchedClosed.length) html += '<p class="closed-scope-note">' + CLOSED_SCOPE_NOTE + "</p>";
+    } else if (hiddenClosed) {
+      html += '<div class="explorer-empty">마감 공고만 ' + hiddenClosed +
+        "건 있어요. 검색창 아래 '마감 공고 제외'를 풀면 볼 수 있어요.</div>";
     } else {
       html += '<div class="explorer-empty">청약 공고 검색 결과가 없어요.</div>';
     }
@@ -5250,6 +5328,20 @@
     e.preventDefault();
     document.getElementById("noticeSearchInput").blur();
     runNoticeSearch(document.getElementById("noticeSearchInput").value);
+  });
+
+  /* '마감 공고 제외' 체크란: 첫 화면·청약·통합 검색 결과 세 곳이
+     같은 값을 공유하고, 바꾸면 보고 있는 검색 결과를 그 자리에서
+     다시 그린다(화면 위치는 그대로) */
+  document.querySelectorAll(".closed-exclude-check").forEach(function (check) {
+    check.addEventListener("change", function () {
+      excludeClosed = check.checked;
+      document.querySelectorAll(".closed-exclude-check").forEach(function (other) {
+        other.checked = excludeClosed;
+      });
+      if (explorer.mode === "search") renderExplorer();
+      if (lastUnifiedQuery) renderUnifiedResults(lastUnifiedQuery);
+    });
   });
   function gotoCard(id) {
     searchInput.value = "";
