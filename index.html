@@ -2540,6 +2540,44 @@
   @media (prefers-reduced-motion: reduce) {
     #viewCheongyak .agency-card { transition: none; }
   }
+
+  /* ---------- 진한 배경 버튼 글자색 고정 ----------
+     이 파일은 색 규칙이 여러 겹 쌓여 있어, 배경만 진하게 바뀌고
+     글자색은 진한 색으로 남아 글자가 사라져 보이는 일이 반복됐다
+     (탐색 패널 안내 바의 '내 조건 설정' 알약 버튼 등).
+     그래서 진한 배경을 쓰는 버튼·배지를 전부 모아 마지막에
+     흰 글자로 고정한다. 임대(is-rent)·분양(is-sale) 패널,
+     검색 결과 패널, 조건 입력 전/후, 눌림·펼침 상태,
+     마우스 올림·터치·키보드 포커스까지 모두 포함한다.
+     흰 배경으로 바뀌는 상태(달력 '전체 일정 보기', 조건 바 버튼,
+     펼쳐지지 않은 대분류의 펼쳐보기)는 여기 넣지 않는다 */
+  .searchbar .go,
+  .condition-done,
+  .official-go,
+  .sticky-summary button,
+  .chip[aria-pressed="true"],
+  .filter-btn[aria-pressed="true"],
+  #viewCheongyak .explorer-pending button,
+  #viewCheongyak .calendar-filter:not(.is-mine) button,
+  #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand,
+  .part-card .part-tag {
+    color: #fff;
+  }
+  :is(.condition-done, .official-go, .sticky-summary button,
+      .chip[aria-pressed="true"], .filter-btn[aria-pressed="true"],
+      #viewCheongyak .explorer-pending button,
+      #viewCheongyak .calendar-filter:not(.is-mine) button,
+      #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand
+     ):is(:hover, :active, :focus-visible) {
+    color: #fff;
+  }
+  /* 진한 버튼 안 보조 글자도 배경 위에서 보이게 */
+  .official-go .go-where { color: rgba(255, 255, 255, .88); }
+  /* 흰 배경 상태는 진한 글자로 되돌려 고정한다 */
+  #viewCheongyak .calendar-filter.is-mine button { color: #86202f; }
+  /* 선택한 날짜는 옅은 분홍 배경이라 날짜·건수는 진한 글자로 고정 */
+  #viewCheongyak .calendar-day.selected .d-num { color: #6d1826; }
+  #viewCheongyak .calendar-day.selected .d-count { color: #86202f; }
 </style>
 </head>
 <body data-view="home">
