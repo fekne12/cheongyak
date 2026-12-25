@@ -2011,6 +2011,13 @@
   .explorer-pending button, .calendar-filter button {
     background: #fff; color: #86202f; box-shadow: 0 4px 16px rgba(29, 29, 31, .08);
   }
+  /* 청약 화면에서는 위쪽 #viewCheongyak 규칙이 배경을 검붉은색으로
+     유지하므로(우선순위가 더 높음), 글자는 흰색이어야 보인다.
+     이 규칙이 없으면 글자색까지 검붉은색이 돼 글자가 사라져 보인다 */
+  #viewCheongyak .explorer-pending button,
+  #viewCheongyak .calendar-filter button { color: #fff; }
+  /* 조건을 이미 입력한 달력 버튼은 흰 배경이라 검붉은 글자로 되돌린다 */
+  #viewCheongyak .calendar-filter.is-mine button { color: #86202f; }
   .calendar-filter.is-mine { background: #f0f7f1; }
   .calendar-day { background: #f5f5f7; border: 0; border-radius: 14px; }
   #viewCheongyak .calendar-day.has-event { background: #f9e8ea; border: 0; }
