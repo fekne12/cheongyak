@@ -2141,13 +2141,17 @@
   .policy-search-clear { background: #f5f5f7; border: 0; }
   .policy-search-clear:hover { background: #efeff1; }
 
-  /* 자격 확인 진입: 첫 화면 정책 카드와 같은 면 */
-  #viewPolicy .check-entry {
+  /* 자격 확인 진입: 첫 화면 정책 박스와 같은 파란 그라데이션 면.
+     초반의 단색 파란 박스가 남아 보이지 않게, 정책 박스 색을
+     그대로 쓰되 그라데이션 흐름이 눈에 보이도록 끝색을 조금 깊게 둔다 */
+  .check-entry, #viewPolicy .check-entry {
     margin-top: 48px; padding: 28px; border: 0; border-radius: 28px;
-    background: linear-gradient(155deg, #f0f7fe 0%, #deecfb 55%, #d0e4f9 100%);
+    background: linear-gradient(155deg, #eef6fe 0%, #d9ebfc 48%, #bcd9f8 100%);
     box-shadow: 0 20px 50px rgba(0, 78, 162, .07);
   }
-  #viewPolicy .check-entry:hover { background: linear-gradient(155deg, #eef6fe 0%, #d8e9fa 100%); }
+  .check-entry:hover, #viewPolicy .check-entry:hover {
+    background: linear-gradient(155deg, #e9f3fe 0%, #cfe5fb 48%, #aed2f6 100%);
+  }
   .check-entry .entry-title { font-size: 22px; letter-spacing: -0.02em; color: #1d1d1f; }
   .check-entry .entry-sub { color: #424245; }
   .check-entry .entry-counts { background: rgba(255, 255, 255, .85); }
