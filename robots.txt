@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fekne12.github.io/cheongyak/sitemap.xml
