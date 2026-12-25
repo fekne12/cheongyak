@@ -17,7 +17,15 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* 터치 시 브라우저 기본 파란 네모 하이라이트 대신, 둥근 모서리 모양 그대로 살짝 어두워지는 눌림 효과 */
+  button:active, a:active, [role="button"]:active, summary:active, label:active {
+    filter: brightness(0.96);
+  }
+  button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid #004ea2; outline-offset: 2px;
+  }
   html { scroll-behavior: auto; overflow-anchor: none; } /* 화면 이동은 아래 JS에서 최소한만 */
   body {
     margin: 0;
