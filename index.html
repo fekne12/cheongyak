@@ -657,7 +657,6 @@
      요소 본래 그림자는 JS가 --flash-base-shadow에 담아 마지막 겹으로
      그대로 유지하므로, 후광이 사라져도 그림자가 툭 돌아오지 않는다 */
   .just-opened { animation: just-opened 2s cubic-bezier(.22, .61, .36, 1); }
-  #checkSection.just-opened { border-radius: 24px; }
   @keyframes just-opened {
     0% {
       box-shadow:
@@ -2034,6 +2033,20 @@
   .calendar-group-head.g-ok { background: transparent; color: #06703c; }
   .calendar-group-head.g-check { background: transparent; color: #9a5206; }
   .calendar-group-head.g-no, .calendar-group-head.g-closed { background: transparent; color: #6e6e73; }
+  /* 선택한 날짜: 위 has-event 연분홍 배경이 선택 배경을 덮어 흰 글자만
+     남던 문제. 배경은 한 단계 진한 분홍으로, 날짜·건수 글자는 진한
+     검붉은색으로 바꿔 또렷하게 보이게 한다 */
+  #viewCheongyak .calendar-day.selected {
+    background: #f3d7db; box-shadow: inset 0 0 0 2px #86202f;
+  }
+  #viewCheongyak .calendar-day.selected .d-num { color: #6d1826; }
+  #viewCheongyak .calendar-day.selected .d-count { color: #86202f; }
+  /* 일정 그룹 제목 분홍 줄: 위쪽 규칙의 배경은 남았는데 여백만 0으로
+     덮여 글자가 줄 밖으로 삐져나오던 문제. 글자가 줄 안에 다 들어가게
+     위아래 여백과 줄높이를 되돌린다 */
+  #viewCheongyak .calendar-group-head {
+    padding: 9px 12px; line-height: 1.35; border-radius: 12px;
+  }
   .glossary h2 { font-size: 24px; letter-spacing: -0.02em; color: #1d1d1f; }
   .glossary h3 { font-size: 17px; color: #1d1d1f; }
   #viewCheongyak .term-card { background: #f5f5f7; border: 0; border-radius: 20px; box-shadow: none; }
@@ -2386,15 +2399,15 @@
       <p>LH·SH·GH 공공임대·전세 공고</p>
     </div>
     <div class="agency-summary agency-summary-rent" aria-label="임대 기관별 현재 공고 건수">
-      <button type="button" class="agency-card" data-agency="LH" aria-expanded="false">
+      <button type="button" class="agency-card" data-agency="LH" aria-controls="explorer" aria-expanded="false">
         <span class="agency">LH · 전국</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">41건</span></strong>
         <span class="mine" id="mineLH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
-      <button type="button" class="agency-card" data-agency="SH" aria-expanded="false">
+      <button type="button" class="agency-card" data-agency="SH" aria-controls="explorer" aria-expanded="false">
         <span class="agency">SH · 서울</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">7건</span></strong>
         <span class="mine" id="mineSH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
-      <button type="button" class="agency-card" data-agency="GH" aria-expanded="false">
+      <button type="button" class="agency-card" data-agency="GH" aria-controls="explorer" aria-expanded="false">
         <span class="agency">GH · 경기</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">1건</span></strong>
         <span class="mine" id="mineGH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
@@ -2408,11 +2421,11 @@
       <p>청약홈 민간 분양·공공분양 공고</p>
     </div>
     <div class="agency-summary agency-summary-sale" aria-label="분양 종류별 현재 공고 건수">
-      <button type="button" class="agency-card" data-agency="청약홈" data-open-type="분양" aria-expanded="false">
+      <button type="button" class="agency-card" data-agency="청약홈" data-open-type="분양" aria-controls="explorer" aria-expanded="false">
         <span class="agency">청약홈 · 민간 분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">7건</span></strong>
         <span class="mine" id="mineBunyangPrivate"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
-      <button type="button" class="agency-card" data-agency="청약홈" data-open-type="공공분양" aria-expanded="false">
+      <button type="button" class="agency-card" data-agency="청약홈" data-open-type="공공분양" aria-controls="explorer" aria-expanded="false">
         <span class="agency">청약홈 · 공공분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">2건</span></strong>
         <span class="mine" id="mineBunyangPublic"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
@@ -3587,9 +3600,9 @@
   }
   /* '결과 보기'처럼 목적지가 분명한 이동용: 이미 보이면 그대로,
      멀면 긴 부드러운 이동 대신 바로 가서 위쪽 맥락을 남기고 강조 */
-  function goToStart(el) {
+  function goToStart(el, flashEl) {
     if (!el || el.hidden) return;
-    flashOpened(el);
+    flashOpened(flashEl || el);
     var top = el.getBoundingClientRect().top, vh = window.innerHeight;
     if (top >= 0 && top <= vh * 0.45) return;
     var delta = top - Math.min(84, vh * 0.14);
@@ -3692,6 +3705,15 @@
           : "<span>확인해볼 공고</span> <span class=\"mine-count\">" + check + "건</span>";
     });
     if (!explorer.mode) { box.hidden = true; box.innerHTML = ""; return; }
+    /* 펼침 패널은 누른 카드가 속한 영역 바로 아래에 연다:
+       임대 기관(LH·SH·GH)은 임대 영역 아래, 분양(민간·공공)은 분양 영역 아래.
+       검색은 임대·분양 전체를 찾는 것이라 기존 위치(분양 아래)를 유지한다 */
+    var anchor = (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
+      ? document.querySelector(".kind-rent")
+      : document.querySelector(".kind-sale");
+    if (anchor && box.previousElementSibling !== anchor) {
+      anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }
     box.hidden = false;
     var html = "";
     if (explorer.mode === "agency") {
@@ -4040,7 +4062,7 @@
     if (currentView !== conditionOrigin) showView(conditionOrigin, false);
     placeCheckSection(conditionOrigin);
     setCheckOpen(true);
-    goToStart(checkSection);
+    goToStart(checkSection, checkSection.querySelector(".form-card"));
   }
   /* 입력이 끝나면 원래 파트로 돌아와 배지를 보여준다 */
   function finishCondition() {
@@ -4063,7 +4085,7 @@
       placeCheckSection("policy");
     }
     setCheckOpen(willOpen);
-    if (willOpen) goToStart(checkSection);
+    if (willOpen) goToStart(checkSection, checkSection.querySelector(".form-card"));
   });
 
 
