@@ -2335,6 +2335,99 @@
   @media (prefers-reduced-motion: reduce) {
     .part-card:hover { transform: none; }
   }
+
+  /* ---------- 정책 대분류 색: 선택하면 나머지는 회색으로 ----------
+     처음에는 대분류 다섯 개가 각자 색(파랑·초록·연보라·살구·노랑)으로
+     알록달록하게 보이고, 하나를 누르면 나머지 대분류는 회색으로
+     약해져 누른 것만 색이 남는다. 펼쳐진 세부 항목 카드·패널 테두리·
+     접기 버튼은 전부 그 대분류 색을 따라가 한 덩어리로 보인다.
+     전체 펼쳐보기(긴 막대 줄)에서는 다섯 개가 모두 펼쳐진 상태라
+     회색으로 약해지는 것 없이 각자 색을 유지한다 */
+  .tint-blue {
+    --cat-accent: #004ea2; --cat-ring: rgba(0, 78, 162, .55);
+    --cat-soft: #eaf3fd; --cat-panel: #f4f9fe;
+  }
+  .tint-mint {
+    --cat-accent: #06703c; --cat-ring: rgba(6, 112, 60, .5);
+    --cat-soft: #e6f4ec; --cat-panel: #f3faf5;
+  }
+  .tint-lav {
+    --cat-accent: #57419c; --cat-ring: rgba(87, 65, 156, .5);
+    --cat-soft: #efeaf9; --cat-panel: #f8f6fc;
+  }
+  .tint-peach {
+    --cat-accent: #9a5206; --cat-ring: rgba(178, 94, 9, .5);
+    --cat-soft: #fdf0e2; --cat-panel: #fff8f1;
+  }
+  .tint-yellow {
+    background: linear-gradient(160deg, #fdf9ec 0%, #f6ebc6 100%);
+    --cat-accent: #7a5c00; --cat-ring: rgba(146, 110, 0, .5);
+    --cat-soft: #faf3d7; --cat-panel: #fffdf2;
+  }
+  #viewPolicy .policy-cat-toggle {
+    transition: filter .25s ease, opacity .25s ease,
+      transform .15s ease, box-shadow .15s ease;
+  }
+  /* 대분류 제목과 펼쳐보기 글자도 그 카테고리 색으로 */
+  #viewPolicy .policy-cat-toggle .cat-title { color: var(--cat-accent); }
+  #viewPolicy .policy-cat-toggle .cat-expand { color: var(--cat-accent); }
+  /* 선택된 대분류: 안쪽 테두리와 접기 버튼이 카테고리 색으로 찬다 */
+  #viewPolicy .policy-cat-toggle[aria-expanded="true"] {
+    box-shadow: inset 0 0 0 2px var(--cat-ring),
+      0 2px 4px rgba(29, 29, 31, .05),
+      0 10px 24px rgba(29, 29, 31, .08);
+  }
+  #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand {
+    background: var(--cat-accent); color: #fff;
+  }
+  /* 전체 펼쳐보기 막대 줄에서는 선택 테두리 없이 가볍게 */
+  #viewPolicy .policy-cat-list.is-expand-all .policy-cat-toggle[aria-expanded="true"] {
+    box-shadow: 0 1px 2px rgba(29, 29, 31, .04),
+      0 6px 16px rgba(29, 29, 31, .05);
+  }
+  /* 하나가 펼쳐지면 나머지 대분류는 회색으로 약해진다.
+     다시 누를 수 있다는 걸 알 수 있게 마우스·키보드 포커스에서는 색이 돌아온다 */
+  #viewPolicy .policy-cat-list:not(.is-expand-all):has(> .policy-cat-toggle[aria-expanded="true"])
+    > .policy-cat-toggle[aria-expanded="false"] {
+    filter: grayscale(.88);
+    opacity: .72;
+  }
+  #viewPolicy .policy-cat-list:not(.is-expand-all):has(> .policy-cat-toggle[aria-expanded="true"])
+    > .policy-cat-toggle[aria-expanded="false"]:hover,
+  #viewPolicy .policy-cat-list:not(.is-expand-all):has(> .policy-cat-toggle[aria-expanded="true"])
+    > .policy-cat-toggle[aria-expanded="false"]:focus-visible {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+  /* 펼쳐진 패널: 테두리·뾰족한 표시·제목이 대분류 색을 따르고,
+     면은 그 색이 아주 옅게 깔린 뒤 흰색으로 이어진다 */
+  #viewPolicy .policy-cat-body {
+    background: linear-gradient(180deg, var(--cat-panel) 0%, #ffffff 55%);
+    border: 1.5px solid var(--cat-ring);
+  }
+  #viewPolicy .policy-cat-body::before {
+    background: var(--cat-panel);
+    border-top: 1.5px solid var(--cat-ring);
+    border-left: 1.5px solid var(--cat-ring);
+  }
+  #viewPolicy .policy-cat-body-head h3 { color: var(--cat-accent); }
+  #viewPolicy .policy-cat-body-head .cat-count {
+    background: var(--cat-soft); color: var(--cat-accent);
+  }
+  /* 세부 항목 카드: 배경은 대분류와 같은 색조, 안내 글자와
+     마우스를 올렸을 때의 테두리도 대분류 색으로 */
+  #viewPolicy .policy-cat-grid .policy-card .now-label { color: var(--cat-accent); }
+  #viewPolicy .policy-cat-grid .policy-card:hover {
+    box-shadow: inset 0 0 0 1.5px var(--cat-ring),
+      0 1px 3px rgba(29, 29, 31, .05),
+      0 6px 16px rgba(29, 29, 31, .06);
+  }
+  /* 검색 결과도 카테고리별로 같은 색을 쓴다(그룹 자체는 색을 칠하지 않는다) */
+  #viewPolicy .policy-search-group { background: transparent; }
+  #viewPolicy .policy-search-group h4 { color: var(--cat-accent); }
+  @media (prefers-reduced-motion: reduce) {
+    #viewPolicy .policy-cat-toggle { transition: none; }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -3812,7 +3905,7 @@
   var policyExpandAllMode = false;
   var policyCatTints = {
     "집 살 때 대출": "tint-blue", "전세·월세": "tint-mint", "목돈·적금": "tint-lav",
-    "결혼·출산·육아": "tint-peach", "생활비·일": "tint-mint"
+    "결혼·출산·육아": "tint-peach", "생활비·일": "tint-yellow"
   };
   function render() {
     var keepY = window.scrollY; /* 다시 그려도 보던 화면 그대로 */
@@ -3850,10 +3943,10 @@
         '<span class="cat-expand"><span class="cat-expand-label">' + (isOpen ? "접기" : "펼쳐보기") + '</span>' + chevronSvg + '</span>' +
         '</button>';
       var body =
-        '<section class="policy-cat-body" id="policyCatBody' + catIdx + '" aria-label="' + cat + ' 정책 목록"' + (isOpen ? "" : " hidden") + '>' +
+        '<section class="policy-cat-body ' + (policyCatTints[cat] || "tint-blue") + '" id="policyCatBody' + catIdx + '" aria-label="' + cat + ' 정책 목록"' + (isOpen ? "" : " hidden") + '>' +
         '<div class="policy-cat-body-head"><h3>' + cat + '</h3>' + badges + '</div>' +
         '<div class="policy-cat-grid">' + items.map(function (x) {
-          return '<button type="button" class="policy-card ' + x.p.tint + '" data-goto="' + x.p.id + '" aria-label="' + x.p.name + ' 상세와 공식 신청 페이지 보기">' +
+          return '<button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + x.p.id + '" aria-label="' + x.p.name + ' 상세와 공식 신청 페이지 보기">' +
             (conditionSet
               ? '<span class="status-dot pill-' + x.status + '">' + statusText[x.status] + '</span>'
               : '<span class="status-dot pill-pending">조건 입력 전</span>') +
@@ -4581,10 +4674,10 @@
       categoryOrder.forEach(function (cat) {
         var items = matched.filter(function (pr) { return pr.category === cat; });
         if (!items.length) return;
-        html += '<div class="policy-search-group"><h4>' + cat + '<span>' + items.length + '개</span></h4>' +
+        html += '<div class="policy-search-group ' + (policyCatTints[cat] || "tint-blue") + '"><h4>' + cat + '<span>' + items.length + '개</span></h4>' +
           '<div class="policy-cat-grid">' + items.map(function (pr) {
             var st = lastStatus[pr.id] || "check";
-            return '<button type="button" class="policy-card ' + pr.tint + '" data-goto="' + pr.id +
+            return '<button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + pr.id +
               '" aria-label="' + pr.name + ' 상세와 공식 신청 페이지 보기">' +
               (conditionSet
                 ? '<span class="status-dot pill-' + st + '">' + statusText[st] + '</span>'
