@@ -652,21 +652,21 @@
   .term-card p b { color: #26334a; }
 
   /* 펼쳐진 영역 강조: 화면은 그대로 두고 어디를 보면 되는지 표시.
-     딱딱한 회색 선(outline) 대신, 가장자리에서 바깥으로 번지며
-     옅어지는 그라데이션 후광(blur 큰 그림자 여러 겹)으로 감싼다.
+     테두리처럼 보이는 선(링)은 두지 않고, 안쪽 가장자리 그림자
+     한 겹만 부드럽게 옅어지며 사라지게 한다. 그림자가 박스 안쪽에만
+     머물러 옆 영역으로 번지지도 않는다.
      요소 본래 그림자는 JS가 --flash-base-shadow에 담아 마지막 겹으로
-     그대로 유지하므로, 후광이 사라져도 그림자가 툭 돌아오지 않는다 */
+     그대로 유지하므로, 강조 그림자가 사라져도 본래 그림자가
+     툭 돌아오지 않는다 */
   .just-opened { animation: just-opened 1.6s ease-out; }
   @keyframes just-opened {
     0% {
       box-shadow:
-        inset 0 0 0 2px rgba(var(--flash-rgb), .38),
         inset 0 0 22px rgba(var(--flash-rgb), .20),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
     100% {
       box-shadow:
-        inset 0 0 0 2px rgba(var(--flash-rgb), 0),
         inset 0 0 22px rgba(var(--flash-rgb), 0),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
@@ -677,7 +677,6 @@
     .just-opened {
       animation: none;
       box-shadow:
-        inset 0 0 0 2px rgba(var(--flash-rgb), .32),
         inset 0 0 22px rgba(var(--flash-rgb), .16),
         var(--flash-base-shadow, 0 0 0 0 rgba(16, 24, 38, 0));
     }
@@ -2663,22 +2662,23 @@
     }
     body[data-view="cheongyak"].check-open .sticky-summary { border-color: #dcb3ba; }
   }
-  /* 정책 화면의 고정 바 버튼('정책 보기'·'결과 보기')은 진한 단색이 아니라
-     자격 확인 박스와 같은 정책 파란 그라데이션 면에 진한 파란 글자로 */
+  /* 정책 화면의 고정 바 버튼('정책 보기'·'결과 보기')은 애매하게
+     중간인 파란색이 아니라, 정책 파란 계열을 확 연하고 부드럽게
+     푼 면에 진한 파란 글자로 읽히게 */
   body[data-view="policy"] .sticky-summary button {
-    background: linear-gradient(155deg, #dcecfb 0%, #bcd9f8 52%, #9cc4f4 100%);
-    color: #003a7a;
-    border: 1px solid #8fb8e8;
-    box-shadow: 0 8px 20px rgba(0, 78, 162, .18);
+    background: linear-gradient(155deg, #f2f8ff 0%, #e2eefc 52%, #d2e5fa 100%);
+    color: #004ea2;
+    border: 1px solid #bcd7f5;
+    box-shadow: 0 6px 16px rgba(0, 78, 162, .10);
   }
   body[data-view="policy"] .sticky-summary button:is(:hover, :active, :focus-visible) {
-    background: linear-gradient(155deg, #cfe5fb 0%, #aed2f6 52%, #8ab8f0 100%);
-    color: #003a7a;
+    background: linear-gradient(155deg, #e9f3fe 0%, #d6e8fb 52%, #c3ddf8 100%);
+    color: #004ea2;
   }
 
-  /* 자격 체크 결과 강조 박스: #results에 안쪽 여백이 없어 펼침 후광
-     테두리가 제목·카드 글자에 딱 붙어 보였다. 여백만큼 음수 마진으로
-     상쇄해 내용 위치·폭은 그대로 두고, 후광 박스만 글자에서
+  /* 자격 체크 결과 강조 박스: #results에 안쪽 여백이 없어 강조 그림자가
+     제목·카드 글자에 딱 붙어 보였다. 여백만큼 음수 마진으로
+     상쇄해 내용 위치·폭은 그대로 두고, 그림자 박스만 글자에서
      떨어뜨린다 (모바일에서도 화면 가장자리 안쪽에 머무는 값) */
   #results {
     padding: 20px 16px 18px;
@@ -2724,7 +2724,7 @@
 
   <div class="view" id="viewCheongyak" hidden>
   <div class="view-top">
-    <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기 <span class="back-dest">처음으로</span></button>
+    <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
   </div>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
@@ -2866,7 +2866,7 @@
 
   <div class="view" id="viewPolicy" hidden>
   <div class="view-top">
-    <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기 <span class="back-dest">처음으로</span></button>
+    <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
   </div>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
@@ -3056,7 +3056,7 @@
 
   <div class="view" id="viewSearch" hidden>
     <div class="view-top">
-      <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기 <span class="back-dest">처음으로</span></button>
+      <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
     </div>
     <div class="search-view-head">
       <h2 id="unifiedSearchTitle">통합 검색 결과</h2>
@@ -4516,15 +4516,10 @@
   function flashOpened(el) {
     if (!el) return;
     el.classList.remove("just-opened");
-    /* 배경이 투명한 영역(#results 등)은 후광 그림자가 안쪽까지 비쳐
-       글자 위로 번져 보인다. 강조하는 동안만 본문 배경색을 깔아
-       그림자가 가장자리 바깥으로만 보이게 한다 */
-    var bg = window.getComputedStyle(el).backgroundColor;
-    if (bg === "transparent" || bg === "rgba(0, 0, 0, 0)") {
-      el.style.backgroundColor = window.getComputedStyle(document.body).backgroundColor;
-      el._flashBg = true;
-    }
-    /* 본래 그림자를 담아 후광 아래 겹으로 유지 (끝에 툭 돌아오지 않게) */
+    /* 강조 그림자는 안쪽에만 머물러 배경이 투명한 영역(#results 등)에도
+       배경색을 따로 깔 필요가 없다. 단색 배경을 깔면 그라데이션 배경
+       위에 사각형 경계선이 하나 더 생겨 이중 테두리처럼 보인다 */
+    /* 본래 그림자를 담아 강조 그림자 아래 겹으로 유지 (끝에 툭 돌아오지 않게) */
     /* 강조 색은 그 항목이 속한 카테고리 색으로 (전세·월세는 초록 등) */
     var catRgb = "";
     var catMap = { "집 살 때 대출": "0, 78, 162", "전세·월세": "6, 112, 60",
@@ -4549,7 +4544,6 @@
       el.classList.remove("just-opened");
       el.style.removeProperty("--flash-base-shadow");
       el.style.removeProperty("--flash-rgb");
-      if (el._flashBg) { el.style.backgroundColor = ""; el._flashBg = false; }
     }, 1700);
   }
   function scrollByDelta(delta) {
