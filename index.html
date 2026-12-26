@@ -3364,6 +3364,78 @@
     #viewCheongyak #calendarSection { margin-top: 20px; }
   }
 
+
+  /* ---------- 내 조건 입력: 접힌 그룹 ----------
+     항목을 한눈에 다 펼치지 않고 세 그룹으로 접어 둔다.
+     접힌 그룹도 지금 값이 한 줄로 보여, 펼치지 않아도
+     무엇이 입력됐는지 알 수 있다. 한 번에 한 그룹만 열린다.
+     강조색은 파트 메인 색을 따른다(청약 검붉은색, 정책 파란색) */
+  .form-card { --cond-accent: #004ea2; --cond-soft: #eaf3fd; }
+  #viewCheongyak .form-card { --cond-accent: #86202f; --cond-soft: #f9e8ea; }
+  .form-card .presets {
+    align-items: center; gap: 7px; margin-bottom: 4px;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(29, 29, 31, .08);
+  }
+  .form-card .presets .label { width: auto; margin-right: 2px; }
+  .form-card .preset-btn { padding: 8px 12px; min-height: 38px; font-size: 13px; }
+  .cond-group { border-bottom: 1px solid rgba(29, 29, 31, .08); }
+  .cond-group-head {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    text-align: left; font-family: inherit;
+    border: 0; background: transparent; padding: 16px 2px; min-height: 64px;
+  }
+  .cond-step {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #f0f0f2; color: #6e6e73;
+    font-size: 13.5px; font-weight: 850; font-variant-numeric: tabular-nums;
+  }
+  .cond-group.is-open .cond-step { background: var(--cond-accent); color: #fff; }
+  .cond-group-text { flex: 1; min-width: 0; }
+  .cond-group-title {
+    display: block; font-size: 16.5px; font-weight: 850;
+    letter-spacing: -0.01em; color: #1d1d1f; white-space: nowrap;
+  }
+  .cond-group-summary {
+    display: block; margin-top: 3px; font-size: 13px; line-height: 1.45;
+    color: #6e6e73; font-variant-numeric: tabular-nums;
+  }
+  .cond-group.is-open .cond-group-summary { color: var(--cond-accent); font-weight: 700; }
+  .cond-group-toggle {
+    flex: none; display: inline-flex; align-items: center; gap: 3px;
+    background: var(--cond-soft); color: var(--cond-accent);
+    font-size: 13px; font-weight: 800; white-space: nowrap;
+    padding: 8px 11px 8px 13px; border-radius: 999px;
+  }
+  .cond-group-toggle svg { transition: transform .18s ease; }
+  .cond-group.is-open .cond-group-toggle svg { transform: rotate(180deg); }
+  .cond-group-body { padding: 2px 2px 20px; }
+  .cond-group-body[hidden] { display: none; }
+  .cond-group-body .field { margin-bottom: 18px; }
+  .cond-group-body .field:last-of-type { margin-bottom: 6px; }
+  .cond-group-note { margin: 0 0 16px; font-size: 13px; line-height: 1.55; color: #6e6e73; }
+  .cond-next {
+    width: 100%; margin-top: 14px; border: 0; border-radius: 14px;
+    background: var(--cond-soft); color: var(--cond-accent);
+    font-size: 15px; font-weight: 850; padding: 14px 18px; min-height: 50px;
+  }
+  .form-card .derived { margin-top: 18px; }
+  @media (max-width: 640px) {
+    /* 예시 버튼 세 개가 한 줄 3열로 딱 맞게 (넘침 방지) */
+    .form-card .presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .form-card .presets .label { grid-column: 1 / -1; }
+    .form-card .preset-btn {
+      width: 100%; padding: 8px 2px; font-size: 12.5px; letter-spacing: -0.02em;
+    }
+    .cond-group-head { gap: 10px; padding: 14px 0; min-height: 60px; }
+    .cond-group-title { font-size: 16px; }
+    .cond-group-summary { font-size: 12.5px; }
+    .cond-group-toggle { padding: 7px 9px 7px 11px; font-size: 12.5px; }
+    .cond-group-body { padding-bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cond-group-toggle svg { transition: none; }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -3595,7 +3667,7 @@
   <div class="main-grid" id="checkSection" hidden>
     <section aria-label="내 조건 입력">
       <h2 class="section-title">내 조건 입력</h2>
-      <p class="section-sub">조건을 바꾸면 결과가 바로 바뀝니다. 입력값은 이 기기·브라우저에 저장됩니다.</p>
+      <p class="section-sub">그룹을 눌러 하나씩 입력하세요. 바꾼 값은 바로 적용되고 이 기기에 저장됩니다.</p>
 
       <div class="form-card">
         <div class="presets">
@@ -3605,125 +3677,147 @@
           <button class="preset-btn" type="button" data-preset="bunyang">분양권 보유 신혼</button>
         </div>
 
-        <div class="field">
-          <div class="field-head">
-            <label for="ageNum">본인 만 나이</label>
-            <span class="val"><input id="ageNum" type="number" min="15" max="60" step="1" />세</span>
+        <div class="cond-group is-open" data-cond-group="basic">
+          <button type="button" class="cond-group-head" aria-expanded="true" aria-controls="condGroupBasic">
+            <span class="cond-step" aria-hidden="true">1</span>
+            <span class="cond-group-text">
+              <span class="cond-group-title">기본 정보</span>
+              <span class="cond-group-summary" id="condSummaryBasic"></span>
+            </span>
+            <span class="cond-group-toggle" aria-hidden="true"><span class="cond-toggle-label">접기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="cond-group-body" id="condGroupBasic">
+          <div class="field">
+            <div class="field-head">
+              <label for="ageNum">본인 만 나이</label>
+              <span class="val"><input id="ageNum" type="number" min="15" max="60" step="1" />세</span>
+            </div>
+            <input id="ageRange" type="range" min="19" max="45" step="1" aria-label="본인 만 나이" />
           </div>
-          <input id="ageRange" type="range" min="19" max="45" step="1" aria-label="본인 만 나이" />
-        </div>
-
-        <div class="field">
-          <div class="field-head"><label>혼인 상태</label></div>
-          <div class="chips" data-group="marital">
-            <button class="chip" type="button" data-value="single">미혼</button>
-            <button class="chip" type="button" data-value="soon">결혼 예정 (3개월 내)</button>
-            <button class="chip" type="button" data-value="married">기혼</button>
+          <div class="field">
+            <div class="field-head"><label>혼인 상태</label></div>
+            <div class="chips" data-group="marital">
+              <button class="chip" type="button" data-value="single">미혼</button>
+              <button class="chip" type="button" data-value="soon">결혼 예정 (3개월 내)</button>
+              <button class="chip" type="button" data-value="married">기혼</button>
+            </div>
           </div>
-        </div>
-
-        <div class="field" id="marriageYearsField">
-          <div class="field-head">
-            <label for="myearsNum">혼인 연차</label>
-            <span class="val"><input id="myearsNum" type="number" min="0" max="30" step="1" />년차</span>
+          <div class="field" id="marriageYearsField">
+            <div class="field-head">
+              <label for="myearsNum">혼인 연차</label>
+              <span class="val"><input id="myearsNum" type="number" min="0" max="30" step="1" />년차</span>
+            </div>
+            <input id="myearsRange" type="range" min="0" max="15" step="1" aria-label="혼인 연차" />
+            <p class="hint">혼인신고일 기준이에요. 7년 이내가 신혼부부 기준입니다.</p>
           </div>
-          <input id="myearsRange" type="range" min="0" max="15" step="1" aria-label="혼인 연차" />
-          <p class="hint">혼인신고일 기준이에요. 7년 이내가 신혼부부 기준입니다.</p>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="incomeSelfNum">본인 연소득</label>
-            <span class="val"><input id="incomeSelfNum" type="number" min="0" max="30000" step="100" />만원</span>
+          <div class="field">
+            <div class="field-head"><label>자녀</label></div>
+            <div class="chips" data-group="children">
+              <button class="chip" type="button" data-value="0">없음</button>
+              <button class="chip" type="button" data-value="1">1명</button>
+              <button class="chip" type="button" data-value="2">2명 이상</button>
+            </div>
           </div>
-          <input id="incomeSelfRange" type="range" min="0" max="12000" step="100" aria-label="본인 연소득 (만원)" />
-          <p class="hint">세전 총급여 기준이에요.</p>
-        </div>
-
-        <div class="field" id="incomeSpouseField">
-          <div class="field-head">
-            <label for="incomeSpouseNum">배우자 연소득</label>
-            <span class="val"><input id="incomeSpouseNum" type="number" min="0" max="30000" step="100" />만원</span>
-          </div>
-          <input id="incomeSpouseRange" type="range" min="0" max="12000" step="100" aria-label="배우자 연소득 (만원)" />
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="assetsNum">순자산 (대략)</label>
-            <span class="val"><input id="assetsNum" type="number" min="0" max="200000" step="500" />만원</span>
-          </div>
-          <input id="assetsRange" type="range" min="0" max="60000" step="500" aria-label="순자산 (만원)" />
-          <p class="hint" id="assetsHint"></p>
-        </div>
-
-        <div class="field">
-          <div class="field-head"><label>주택 보유 여부</label></div>
-          <div class="chips" data-group="housing">
-            <button class="chip" type="button" data-value="none">무주택</button>
-            <button class="chip" type="button" data-value="bunyang">분양권·입주권 보유</button>
-            <button class="chip" type="button" data-value="own">주택 보유</button>
+            <button type="button" class="cond-next" data-cond-next="money">다음 · 소득·자산·집 <span aria-hidden="true">›</span></button>
           </div>
         </div>
-
-        <div class="field">
-          <div class="field-head"><label>지금 사는 형태</label></div>
-          <div class="chips" data-group="residence">
-            <button class="chip" type="button" data-value="wolse">월세</button>
-            <button class="chip" type="button" data-value="jeonse">전세</button>
-            <button class="chip" type="button" data-value="own">자가</button>
-            <button class="chip" type="button" data-value="parents">부모님과 동거</button>
+        <div class="cond-group" data-cond-group="money">
+          <button type="button" class="cond-group-head" aria-expanded="false" aria-controls="condGroupMoney">
+            <span class="cond-step" aria-hidden="true">2</span>
+            <span class="cond-group-text">
+              <span class="cond-group-title">소득·자산·집</span>
+              <span class="cond-group-summary" id="condSummaryMoney"></span>
+            </span>
+            <span class="cond-group-toggle" aria-hidden="true"><span class="cond-toggle-label">바꾸기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="cond-group-body" id="condGroupMoney" hidden>
+          <div class="field">
+            <div class="field-head">
+              <label for="incomeSelfNum">본인 연소득</label>
+              <span class="val"><input id="incomeSelfNum" type="number" min="0" max="30000" step="100" />만원</span>
+            </div>
+            <input id="incomeSelfRange" type="range" min="0" max="12000" step="100" aria-label="본인 연소득 (만원)" />
+            <p class="hint">세전 총급여 기준이에요.</p>
+          </div>
+          <div class="field" id="incomeSpouseField">
+            <div class="field-head">
+              <label for="incomeSpouseNum">배우자 연소득</label>
+              <span class="val"><input id="incomeSpouseNum" type="number" min="0" max="30000" step="100" />만원</span>
+            </div>
+            <input id="incomeSpouseRange" type="range" min="0" max="12000" step="100" aria-label="배우자 연소득 (만원)" />
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="assetsNum">순자산 (대략)</label>
+              <span class="val"><input id="assetsNum" type="number" min="0" max="200000" step="500" />만원</span>
+            </div>
+            <input id="assetsRange" type="range" min="0" max="60000" step="500" aria-label="순자산 (만원)" />
+            <p class="hint" id="assetsHint"></p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>주택 보유 여부</label></div>
+            <div class="chips" data-group="housing">
+              <button class="chip" type="button" data-value="none">무주택</button>
+              <button class="chip" type="button" data-value="bunyang">분양권·입주권 보유</button>
+              <button class="chip" type="button" data-value="own">주택 보유</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>지금 사는 형태</label></div>
+            <div class="chips" data-group="residence">
+              <button class="chip" type="button" data-value="wolse">월세</button>
+              <button class="chip" type="button" data-value="jeonse">전세</button>
+              <button class="chip" type="button" data-value="own">자가</button>
+              <button class="chip" type="button" data-value="parents">부모님과 동거</button>
+            </div>
+          </div>
+            <button type="button" class="cond-next" data-cond-next="cheongyak">다음 · 청약 조건 <span aria-hidden="true">›</span></button>
           </div>
         </div>
-
-        <div class="field">
-          <div class="field-head"><label>자녀</label></div>
-          <div class="chips" data-group="children">
-            <button class="chip" type="button" data-value="0">없음</button>
-            <button class="chip" type="button" data-value="1">1명</button>
-            <button class="chip" type="button" data-value="2">2명 이상</button>
+        <div class="cond-group" data-cond-group="cheongyak">
+          <button type="button" class="cond-group-head" aria-expanded="false" aria-controls="condGroupCheongyak">
+            <span class="cond-step" aria-hidden="true">3</span>
+            <span class="cond-group-text">
+              <span class="cond-group-title">청약 조건</span>
+              <span class="cond-group-summary" id="condSummaryCheongyak"></span>
+            </span>
+            <span class="cond-group-toggle" aria-hidden="true"><span class="cond-toggle-label">바꾸기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="cond-group-body" id="condGroupCheongyak" hidden>
+            <p class="cond-group-note">특별공급 자격과 청약 가점을 계산할 때 써요.</p>
+          <div class="field">
+            <div class="field-head">
+              <label for="bankbookNum">청약통장 가입 기간</label>
+              <span class="val"><input id="bankbookNum" type="number" min="0" max="360" step="6" />개월</span>
+            </div>
+            <input id="bankbookRange" type="range" min="0" max="180" step="6" aria-label="청약통장 가입 기간 (개월)" />
+            <p class="hint" id="bankbookHint"></p>
           </div>
-        </div>
-
-        <div class="form-divider">
-          <h3>청약 조건</h3>
-          <p>특별공급 자격과 청약 가점을 계산할 때 써요.</p>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="bankbookNum">청약통장 가입 기간</label>
-            <span class="val"><input id="bankbookNum" type="number" min="0" max="360" step="6" />개월</span>
+          <div class="field">
+            <div class="field-head">
+              <label for="nohouseNum">무주택 기간</label>
+              <span class="val"><input id="nohouseNum" type="number" min="0" max="40" step="1" />년</span>
+            </div>
+            <input id="nohouseRange" type="range" min="0" max="15" step="1" aria-label="무주택 기간 (년)" />
+            <p class="hint">만 30세(그 전에 결혼했다면 혼인신고일)부터 세는 기간이에요. 가점 계산에 씁니다.</p>
           </div>
-          <input id="bankbookRange" type="range" min="0" max="180" step="6" aria-label="청약통장 가입 기간 (개월)" />
-          <p class="hint" id="bankbookHint"></p>
-        </div>
-
-        <div class="field">
-          <div class="field-head">
-            <label for="nohouseNum">무주택 기간</label>
-            <span class="val"><input id="nohouseNum" type="number" min="0" max="40" step="1" />년</span>
+          <div class="field">
+            <div class="field-head"><label>과거 주택 소유 이력 (세대 전원)</label></div>
+            <div class="chips" data-group="history">
+              <button class="chip" type="button" data-value="none">소유한 적 없음</button>
+              <button class="chip" type="button" data-value="yes">소유한 적 있음</button>
+            </div>
+            <p class="hint">배우자를 포함한 세대원 전원 기준이에요. 생애최초·청년 특별공급에서 봅니다.</p>
           </div>
-          <input id="nohouseRange" type="range" min="0" max="15" step="1" aria-label="무주택 기간 (년)" />
-          <p class="hint">만 30세(그 전에 결혼했다면 혼인신고일)부터 세는 기간이에요. 가점 계산에 씁니다.</p>
-        </div>
-
-        <div class="field">
-          <div class="field-head"><label>과거 주택 소유 이력 (세대 전원)</label></div>
-          <div class="chips" data-group="history">
-            <button class="chip" type="button" data-value="none">소유한 적 없음</button>
-            <button class="chip" type="button" data-value="yes">소유한 적 있음</button>
+          <div class="field">
+            <div class="field-head"><label>소득세 납부 기간</label></div>
+            <div class="chips" data-group="tax5">
+              <button class="chip" type="button" data-value="yes">통산 5년 이상</button>
+              <button class="chip" type="button" data-value="no">5년 미만</button>
+            </div>
+            <p class="hint">근로자·자영업자로 소득세를 낸 기간이에요. 생애최초 특별공급에서 봅니다.</p>
           </div>
-          <p class="hint">배우자를 포함한 세대원 전원 기준이에요. 생애최초·청년 특별공급에서 봅니다.</p>
-        </div>
-
-        <div class="field">
-          <div class="field-head"><label>소득세 납부 기간</label></div>
-          <div class="chips" data-group="tax5">
-            <button class="chip" type="button" data-value="yes">통산 5년 이상</button>
-            <button class="chip" type="button" data-value="no">5년 미만</button>
           </div>
-          <p class="hint">근로자·자영업자로 소득세를 낸 기간이에요. 생애최초 특별공급에서 봅니다.</p>
         </div>
 
         <div class="derived" id="derivedBox"></div>
@@ -6419,6 +6513,7 @@
     derivedBox.innerHTML += "<br />청약 가점 추정 <b>" + totalScore + "점 / 84점</b> (무주택기간 " + nohouseScore +
       "점 · 부양가족 " + dependentScore + "점 · 청약통장 " + bankbookScore + "점). 민영 일반공급 가점제 기준 참고값입니다.";
 
+    updateCondSummaries(d);
     assetsHint.textContent = "예금·주식·차·보증금에서 빚을 뺀 대략적인 금액이면 됩니다.";
     document.getElementById("bankbookHint").textContent = "가입 " + bankbookText() + " · 특별공급은 대부분 6개월부터 신청할 수 있습니다.";
 
@@ -6512,6 +6607,7 @@
     conditionOrigin = currentView === "policy" ? "policy" : "cheongyak";
     if (currentView !== conditionOrigin) showView(conditionOrigin, false);
     placeCheckSection(conditionOrigin);
+    setCondGroup(conditionSet ? null : "basic");
     setCheckOpen(true);
     goToStart(checkSection, checkSection.querySelector(".form-card"));
   }
@@ -6540,10 +6636,61 @@
     if (willOpen) {
       conditionOrigin = "policy";
       placeCheckSection("policy");
+      setCondGroup(conditionSet ? null : "basic");
     }
     setCheckOpen(willOpen);
     if (willOpen) goToStart(checkSection, checkSection.querySelector(".form-card"));
   });
+
+  /* ---------- 내 조건 입력 그룹 접기/펼치기 ----------
+     한 번에 한 그룹만 펼친다. 이미 조건이 저장된 사람은
+     전부 접힌 요약만 보고 바꿀 그룹만 눌러 연다 */
+  function setCondGroup(name) {
+    document.querySelectorAll(".cond-group").forEach(function (g) {
+      var open = g.getAttribute("data-cond-group") === name;
+      g.classList.toggle("is-open", open);
+      var head = g.querySelector(".cond-group-head");
+      head.setAttribute("aria-expanded", String(open));
+      head.querySelector(".cond-toggle-label").textContent = open ? "접기" : "바꾸기";
+      g.querySelector(".cond-group-body").hidden = !open;
+    });
+  }
+  function updateCondSummaries(d) {
+    var marital = state.marital === "single" ? "미혼"
+      : state.marital === "soon" ? "결혼 예정" : "기혼 " + state.marriageYears + "년차";
+    var children = state.children === 0 ? "자녀 없음" : "자녀 " + state.children + (state.children >= 2 ? "명 이상" : "명");
+    document.getElementById("condSummaryBasic").textContent =
+      "만 " + state.age + "세 · " + marital + " · " + children;
+    var housing = state.housing === "none" ? "무주택"
+      : state.housing === "bunyang" ? "분양권·입주권 보유" : "주택 보유";
+    var residence = { wolse: "월세", jeonse: "전세", own: "자가", parents: "부모님과 동거" }[state.residence] || "";
+    document.getElementById("condSummaryMoney").textContent =
+      (d.couple ? "부부합산 연 " : "연 ") + fmtMan(d.incomeSum) +
+      " · 순자산 " + fmtMan(state.assets) + " · " + housing + " · " + residence;
+    document.getElementById("condSummaryCheongyak").textContent =
+      "통장 " + bankbookText() + " · 무주택 " + state.nohouseYears + "년 · " +
+      (state.history === "none" ? "소유 이력 없음" : "소유한 적 있음") + " · " +
+      (state.tax5 === "yes" ? "소득세 5년 이상" : "소득세 5년 미만");
+  }
+  document.querySelectorAll(".cond-group-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var group = head.closest(".cond-group");
+      var name = group.getAttribute("data-cond-group");
+      var headTop = head.getBoundingClientRect().top;
+      setCondGroup(group.classList.contains("is-open") ? null : name);
+      /* 위 그룹이 접히며 화면이 밀려도 누른 제목 위치를 그대로 유지 */
+      var shift = head.getBoundingClientRect().top - headTop;
+      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+    });
+  });
+  document.querySelectorAll("[data-cond-next]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var name = btn.getAttribute("data-cond-next");
+      setCondGroup(name);
+      goToStart(document.querySelector('.cond-group[data-cond-group="' + name + '"]'));
+    });
+  });
+
 
 
   /* ---------- 접수 일정 달력 ---------- */
