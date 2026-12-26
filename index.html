@@ -4027,7 +4027,7 @@
   }
 
   /* ---------- 첫 화면 단계 건너뛰기 방지 ----------
-     첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3·4번을 눌러
+     첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
      넘어가려 하면, 누른 단계 칸만 살짝 떨리고 순서 바 바로 아래에
      '청약이나 정책을 먼저 선택하세요' 알림이 잠깐 뜬다.
      알림은 순서 바 위에 겹쳐 띄워 아래 카드가 밀리지 않게 한다 */
@@ -4105,12 +4105,12 @@
     }
   }
 
-  /* ---------- 순서 바 통일: 어느 화면에서든 1·2·3·4 같은 뜻 ----------
-     1 청약·정책 선택 / 2 내 조건 정하기 / 3 지역·종류 고르기 /
-     4 기관·신청 확인. 첫 화면에서 청약·정책으로 넘어가도 번호와
-     이름이 갑자기 바뀌지 않는다. 청약·정책 화면에 들어온 순간
-     이미 고른 1번은 완료로, 지금 보고 있는 3번(지역·종류 고르기)이
-     현재 단계로 표시된다 — 내 조건(2번)이 현재처럼 보이지 않게 한다.
+  /* ---------- 순서 바 통일: 어느 화면에서든 1·2·3 같은 뜻 ----------
+     1 청약·정책 선택 / 2 내 조건 정하기 / 3 기관·종류 보기.
+     첫 화면에서 청약·정책으로 넘어가도 번호와 이름이 갑자기
+     바뀌지 않는다. 청약·정책 화면에 들어온 순간 이미 고른 1번은
+     완료로, 지금 보고 있는 3번이 현재 단계로 표시된다 —
+     내 조건(2번)이 현재처럼 보이지 않게 한다.
      완료된 단계도 번호는 그대로 두고 초록 원으로만 표시한다 */
   .start-steps li { white-space: normal; }
   .start-steps .step-static {
@@ -4153,7 +4153,7 @@
     background: var(--step-accent); color: #fff;
   }
   @media (max-width: 640px) {
-    /* 네 단계가 한 줄에 들어가도록 번호를 위에, 이름을 아래에 둔다.
+    /* 세 단계가 한 줄에 들어가도록 번호를 위에, 이름을 아래에 둔다.
        이름은 두 줄 높이를 미리 확보해 칸 높이가 서로 어긋나지 않는다 */
     .start-steps { gap: 3px; padding: 4px; border-radius: 22px; }
     .start-steps li { padding: 0; font-size: 11px; }
@@ -4167,6 +4167,69 @@
       min-height: 2.5em; white-space: normal; text-align: center;
       line-height: 1.25; word-break: keep-all;
     }
+  }
+  /* ---------- 순서 바: 세 단계로 통일 + 내 조건 화면에서도 유지 ----------
+     지역 고르기는 단계에서 빼고(지역 칩은 공고 위 필터로 그대로),
+     어느 화면에서든 1 청약·정책 선택 / 2 내 조건 정하기 /
+     3 기관·종류 보기 세 단계만 둔다. 내 조건(2번)을 눌러 조건
+     화면에 들어가도 순서 바는 같은 자리·같은 색·같은 이름으로
+     그대로 있고, 현재 표시만 2번으로 옮겨간다. 조건 화면 바의
+     색과 3번 이름은 들어오기 전 화면(청약 주황·기관 눌러 보기 /
+     정책 파랑·종류 고르기 / 첫 화면 보라·가능성 확인하기)을 따른다 */
+  #viewCondition .start-steps {
+    position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 40;
+  }
+  #viewCondition[data-origin="cheongyak"] .start-steps {
+    --step-accent: #ad540f; --step-soft: #fde8d2;
+  }
+  #viewCondition[data-origin="policy"] .start-steps {
+    --step-accent: #004ea2; --step-soft: #eaf3fd;
+  }
+  #viewCondition .start-steps li { padding: 0; }
+  /* 화면이 바뀔 때 순서 바만은 페이드 없이 그대로 남아 있게 한다 */
+  .view:not([hidden]) > .start-steps { animation: none; }
+  /* 조건 화면 머리글 높이를 청약·정책과 맞춰 바가 같은 높이에 온다 */
+  #viewCondition .part-head { padding: 38px 0 0; }
+  #viewCondition .part-head h2 {
+    font-size: clamp(42px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.03em;
+  }
+  #viewCondition .part-head p { margin-top: 16px; font-size: 16px; line-height: 1.65; }
+  @media (max-width: 640px) {
+    #viewCondition .part-head { padding-top: 24px; }
+    #viewCondition .part-head h2 { font-size: 42px; }
+    #viewCondition .part-head p { font-size: 15px; margin-top: 12px; }
+    /* 부제목이 한 줄인 정책도 두 줄 높이를 확보해, 청약·정책·조건
+       어느 화면에서든 순서 바가 같은 높이에 오게 한다 */
+    :is(#viewCheongyak, #viewPolicy, #viewCondition) .part-head p {
+      min-height: calc(1.65em * 2);
+    }
+  }
+  /* 현재 단계만 파트 색으로 채운다. 이미 고른 1번과 조건을 이미
+     정한 2번은 현재가 아닐 때 초록 번호로만 완료를 표시하고,
+     칸 배경까지 물들거나 번호가 체크로 바뀌지 않게 한다 */
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li,
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) {
+    background: transparent; color: #424245; font-weight: 750;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li .step-num {
+    background: #f0f0f2; color: #424245;
+  }
+  body.condition-set :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps li:first-child .step-num::after {
+    content: none;
+  }
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-done:not(.is-current),
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) {
+    color: #6e6e73;
+  }
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-done:not(.is-current) .step-num,
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) .step-num {
+    background: #0a7a43; color: #fff;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-current {
+    background: var(--step-soft); color: var(--step-accent); font-weight: 850;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-current .step-num {
+    background: var(--step-accent); color: #fff;
   }
 </style>
 </head>
@@ -4195,8 +4258,7 @@
       <ol class="start-steps" aria-label="시작 순서">
         <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
         <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">지역·종류 고르기</span></button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">4</span><span class="step-label">가능성 확인하기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">가능성 확인하기</span></button></li>
       </ol>
       <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
@@ -4237,8 +4299,7 @@
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">지역 고르기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="3"><span class="step-num" aria-hidden="true">4</span><span class="step-label">기관 눌러 보기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 눌러 보기</span></button></li>
   </ol>
   <div id="calendarSection" hidden>
     <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
@@ -4388,7 +4449,6 @@
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">종류 고르기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="3"><span class="step-num" aria-hidden="true">4</span><span class="step-label">신청 링크 확인</span></button></li>
   </ol>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
     <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
@@ -4586,7 +4646,7 @@
   </div>
   </div>
 
-  <div class="view" id="viewCondition" hidden>
+  <div class="view" id="viewCondition" data-origin="home" hidden>
     <div class="view-top">
       <button type="button" class="back-btn" id="conditionBackBtn"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
@@ -4595,6 +4655,11 @@
       <h2>내 조건 작성</h2>
       <p>한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.</p>
     </header>
+    <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
+      <li><button type="button" class="step-btn" data-cond-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
+      <li class="is-current"><button type="button" class="step-btn" data-cond-step-go="1" aria-current="step"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+      <li><button type="button" class="step-btn" data-cond-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">가능성 확인하기</span></button></li>
+    </ol>
     <div id="conditionTabBody"></div>
   </div>
 
@@ -7632,7 +7697,7 @@
     btn.addEventListener("click", function () { showView(btn.getAttribute("data-view-go")); });
   });
 
-  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3·4번을 눌러
+  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
      넘어가려 하면, 누른 단계 칸만 살짝 떨리고 알림이 잠깐 뜬다.
      다시 누르면 떨림과 알림 시간이 처음부터 다시 시작된다 */
   var homeStepAlert = document.getElementById("homeStepAlert");
@@ -7656,13 +7721,17 @@
   });
 
   /* ---------- 단계 이동: 순서 바 탭 + 좌우 스와이프 ----------
-     순서 바는 어느 화면에서든 같은 네 단계다.
+     순서 바는 어느 화면에서든 같은 세 단계다. 지역 고르기는
+     단계가 아니라 공고 위 필터로만 둔다.
      1 청약·정책 선택(첫 화면) → 2 내 조건 정하기(조건 화면) →
-     3 지역·종류 고르기 → 4 기관 눌러 보기·신청 링크 확인.
+     3 기관 눌러 보기(청약)·종류 고르기(정책).
      청약·정책 화면에 들어오면 이미 고른 1번이 아니라 지금 보고
-     있는 3번이 현재 단계다. 순서 바를 누르면 그 단계로 이동하고,
-     화면을 좌우로 밀면 단계만 바뀌며 보던 스크롤 위치는 그대로
-     유지된다(상단으로 튀지 않는다). 세로 스크롤은 건드리지 않는다 */
+     있는 3번이 현재 단계다. 내 조건(2번)을 눌러 조건 화면에
+     들어가도 순서 바는 같은 자리·같은 색·같은 이름으로 그대로
+     있고 현재 표시만 2번으로 옮겨간다. 순서 바를 누르면 그
+     단계로 이동하고, 화면을 좌우로 밀면 단계만 바뀌며 보던
+     스크롤 위치는 그대로 유지된다(상단으로 튀지 않는다).
+     세로 스크롤은 건드리지 않는다 */
   var stepViews = {
     cheongyak: { el: document.getElementById("viewCheongyak"), current: 2 },
     policy: { el: document.getElementById("viewPolicy"), current: 2 }
@@ -7673,12 +7742,35 @@
   var stepSuppressReset = false;
   var stepPending = null; /* 전환 중에 누른 단계는 끝나고 이어서 간다 */
   function stepTargetEl(view, idx) {
-    if (view === "cheongyak") {
-      return idx === 2 ? document.querySelector("#viewCheongyak .notice-tools")
-        : idx === 3 ? document.querySelector("#viewCheongyak .kind-rent") : null;
+    if (idx !== 2) return null;
+    return view === "cheongyak"
+      ? document.querySelector("#viewCheongyak .kind-rent")
+      : document.getElementById("policyCards");
+  }
+  /* 조건 화면의 순서 바를 들어오기 전 화면과 똑같이 맞춘다:
+     색과 3번 이름은 원래 화면을 따르고, 현재는 2번, 청약·정책에서
+     왔으면 이미 고른 1번은 완료로 표시한다 */
+  function syncConditionSteps() {
+    var view = document.getElementById("viewCondition");
+    var origin = conditionOrigin === "cheongyak" || conditionOrigin === "policy"
+      ? conditionOrigin : "home";
+    view.setAttribute("data-origin", origin);
+    var bar = view.querySelector(".start-steps");
+    if (!bar) return;
+    var nextLabel = bar.querySelector('[data-cond-step-go="2"] .step-label');
+    if (nextLabel) {
+      nextLabel.textContent = origin === "cheongyak" ? "기관 눌러 보기"
+        : origin === "policy" ? "종류 고르기" : "가능성 확인하기";
     }
-    return idx === 2 ? document.getElementById("policyCards")
-      : idx === 3 ? document.getElementById("checkEntry") : null;
+    Array.prototype.forEach.call(bar.children, function (li, i) {
+      li.classList.toggle("is-current", i === 1);
+      li.classList.toggle("is-done", i === 0 && origin !== "home");
+      var btn = li.querySelector(".step-btn");
+      if (btn) {
+        if (i === 1) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+      }
+    });
   }
   function setStepCurrent(view, idx) {
     var sv = stepViews[view];
@@ -7707,12 +7799,9 @@
       if (Math.abs(window.scrollY - stepSpyLockY) <= 24) return;
       stepSpyLockY = null;
     }
-    /* 이 화면에서 보고 있는 단계는 3번(지역·종류)부터다.
+    /* 이 화면에서 보고 있는 단계는 3번(기관·종류)이다.
        1·2번은 다른 화면이라 스크롤만으로 현재가 되지 않는다 */
-    var idx = 2;
-    var t = stepTargetEl(currentView, 3);
-    if (t && t.getBoundingClientRect().top <= 190) idx = 3;
-    if (idx !== sv.current) setStepCurrent(currentView, idx);
+    if (sv.current !== 2) setStepCurrent(currentView, 2);
   }
   var stepSpyTicking = false;
   window.addEventListener("scroll", function () {
@@ -7723,11 +7812,12 @@
       updateStepSpy();
     });
   }, { passive: true });
-  /* 화면을 새로 열면 지금 보고 있는 3번(지역·종류 고르기)부터,
+  /* 화면을 새로 열면 지금 보고 있는 3번(기관·종류 보기)부터,
      자리 유지로 열면 지금 위치대로. 떠나기 전 위치는 기억해 둔다 */
   var showViewBase = showView;
   showView = function (name, scrollTop) {
     if (name !== currentView) stepSavedScroll[currentView] = window.scrollY;
+    if (name === "condition") syncConditionSteps();
     showViewBase(name, scrollTop);
     if (stepViews[name] && !stepSuppressReset) {
       stepSpyLockY = null;
@@ -7812,7 +7902,7 @@
     }
     var current = stepViews[view].current;
     if (!dir) dir = idx > current ? 1 : -1;
-    if (idx === current && idx >= 2) {
+    if (idx === current && idx === 2) {
       if (keepPosition) return; /* 스와이프로는 보던 위치를 건드리지 않는다 */
       /* 이미 그 단계면 제목 위치로만 부드럽게 맞춘다 */
       var t = stepTargetEl(view, idx);
@@ -7854,24 +7944,25 @@
       });
     }
   }
-  /* 조건 화면(2번)에서 왼쪽으로 밀면 원래 화면의 3번 단계로 돌아오되,
-     조건 화면으로 오기 전에 보던 위치 그대로 돌아간다 */
-  function returnFromConditionBySwipe() {
+  /* 조건 화면(2번)에서 3번으로 돌아간다. 스와이프면 조건 화면으로
+     오기 전에 보던 위치 그대로, 순서 바를 눌렀으면 3번 제목 위치로 */
+  function returnFromCondition(keepPosition) {
     var origin = conditionOrigin;
     if (!stepViews[origin] || stepTransitioning) return;
     setStepCurrent(origin, 2);
     stepTransition("condition", origin, 1, function () {
       showView(origin, false);
-      if (stepSavedScroll[origin] != null) {
+      if (keepPosition && stepSavedScroll[origin] != null) {
         window.scrollTo(0, stepSavedScroll[origin]);
         stepSpyLockY = window.scrollY;
       } else {
+        stepSpyLockY = null;
         scrollToStepTarget(origin, 2);
       }
     });
   }
-  /* 조건 화면(2번)에서 오른쪽으로 밀면 1번 첫 화면으로 돌아간다 */
-  function goHomeFromConditionBySwipe() {
+  /* 조건 화면(2번)에서 1번 첫 화면으로 돌아간다 */
+  function goHomeFromCondition() {
     if (stepTransitioning) return;
     stepTransition("condition", "home", -1, function () {
       showView("home");
@@ -7887,6 +7978,30 @@
       });
     });
     setStepCurrent(view, 2);
+  });
+  /* 조건 화면에서도 순서 바는 그대로 눌러서 이동할 수 있다 */
+  document.querySelectorAll("[data-cond-step-go]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (stepTransitioning) return;
+      var idx = Number(btn.getAttribute("data-cond-step-go"));
+      if (idx === 1) {
+        /* 이미 내 조건 단계면 맨 위로만 맞춘다 */
+        window.scrollTo({
+          top: 0,
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      } else if (idx === 0) {
+        goHomeFromCondition();
+      } else if (stepViews[conditionOrigin]) {
+        returnFromCondition(false);
+      } else {
+        /* 첫 화면에서 바로 조건을 쓰러 왔으면 3번은 첫 화면에서
+           청약·정책을 골라야 시작된다 */
+        stepTransition("condition", "home", 1, function () {
+          showView("home");
+        });
+      }
+    });
   });
 
   /* 좌우 스와이프: 가로로 밀 때만 내용이 손가락을 따라오고,
@@ -7906,7 +8021,7 @@
     }
     var sv = stepViews[currentView];
     if (!sv) return null;
-    return { prev: sv.current > 0, next: sv.current < 3 };
+    return { prev: sv.current > 0, next: sv.current < 2 };
   }
   function onStepPointerDown(e) {
     if (stepTransitioning || stepDrag) return;
@@ -7961,8 +8076,8 @@
       (drag.dx > threshold || (drag.dx > 42 && velocity > 0.45));
     if (goNext || goPrev) {
       if (currentView === "condition") {
-        if (goNext) returnFromConditionBySwipe();
-        else goHomeFromConditionBySwipe();
+        if (goNext) returnFromCondition(true);
+        else goHomeFromCondition();
       } else {
         var sv = stepViews[currentView];
         /* 스와이프로는 보던 위치를 유지한다 */
