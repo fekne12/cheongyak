@@ -1319,8 +1319,8 @@
   .searchbar .go:active { transform: scale(.97); }
   .badge-private {
     background: rgba(255, 255, 255, .72); border-color: rgba(29, 29, 31, .08);
-    color: #424245; backdrop-filter: blur(12px) saturate(1.6);
-    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+    color: #424245; backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   /* 두 파트 카드: 옅은 그라데이션 면 + 넓은 안쪽 여백 */
@@ -1350,8 +1350,8 @@
   
   .back-btn {
     background: rgba(255, 255, 255, .78);
-    backdrop-filter: blur(12px) saturate(1.6);
-    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .area-head { margin-top: 40px; }
   .area-head h2 { font-size: 30px; letter-spacing: -0.025em;  }
@@ -1388,8 +1388,8 @@
   footer { margin-top: 56px; padding: 22px 0 36px;  }
 
   /* 하단 고정 바: 반투명 유리 느낌 */
-  .sticky-summary {    backdrop-filter: blur(20px) saturate(1.8);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);  }
+  .sticky-summary {    backdrop-filter: none;
+    -webkit-backdrop-filter: none;  }
   .sticky-summary button { border-radius: 999px; }
 
   @media (max-width: 640px) {
@@ -2184,8 +2184,8 @@
     overscroll-behavior: contain; touch-action: none;
     padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     
-    -webkit-backdrop-filter: blur(10px) saturate(1.15);
-    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .notice-detail-backdrop[hidden] { display: none; }
   .notice-detail {
@@ -2469,8 +2469,8 @@
     right: max(18px, calc(50vw - 580px));
     bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     width: 46px; height: 46px; border-radius: 50%;
-    border: 1px solid rgba(29, 29, 31, .08);    backdrop-filter: blur(14px) saturate(1.6);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6); display: grid; place-items: center;    opacity: 0; visibility: hidden; pointer-events: none;
+    border: 1px solid rgba(29, 29, 31, .08);    backdrop-filter: none;
+    -webkit-backdrop-filter: none; display: grid; place-items: center;    opacity: 0; visibility: hidden; pointer-events: none;
     transform: translateY(10px) scale(.92);
     transition: opacity .28s ease,
       transform .28s cubic-bezier(.22, .61, .36, 1),
@@ -2647,8 +2647,8 @@
 
   /* 메뉴 뒤 화면 블러 */
   .menu-scrim {
-    position: fixed; inset: 0; z-index: 61;    backdrop-filter: blur(16px) saturate(1.5);
-    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    position: fixed; inset: 0; z-index: 61;    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity .35s ease, visibility 0s linear .35s;
   }
@@ -2663,8 +2663,8 @@
     max-height: 100dvh; overflow-y: auto;
     padding: calc(var(--topbar-h) + 26px) max(24px, calc(50vw - 556px)) 42px;
     
-    backdrop-filter: blur(28px) saturate(1.8);
-    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid rgba(29, 29, 31, .08);
     
     visibility: hidden; pointer-events: none;
@@ -3200,8 +3200,8 @@
   
   /* 상단바 뒤로 비치는 색이 과하게 진해지지 않게 채도만 낮춘다 */
   .view-top {
-    backdrop-filter: blur(20px) saturate(1.3);
-    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   /* ---------- 단계 스와이프 + 순서 바 탭 ----------
@@ -3547,8 +3547,8 @@
     bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     display: inline-flex; align-items: center; gap: 7px;
     min-height: 46px; padding: 0 17px; border-radius: 999px;
-    border: 1px solid rgba(29, 29, 31, .08);    backdrop-filter: blur(14px) saturate(1.6);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6); font-size: 14.5px; font-weight: 800;
+    border: 1px solid rgba(29, 29, 31, .08);    backdrop-filter: none;
+    -webkit-backdrop-filter: none; font-size: 14.5px; font-weight: 800;
     letter-spacing: -0.01em; white-space: nowrap;    
   }
   .share-btn svg { flex: none;  }
@@ -3616,8 +3616,8 @@
   body.is-scrolling-bottom .sticky-summary {
     opacity: .36;
     
-    backdrop-filter: blur(18px) saturate(1.8);
-    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     
     
     
@@ -3889,8 +3889,8 @@
     place-items: end center; padding: 16px;
     padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     
-    -webkit-backdrop-filter: blur(10px) saturate(1.15);
-    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .term-backdrop[hidden] { display: none; }
   .term-popup {
@@ -5643,55 +5643,6 @@
     }
   }
 
-  /* 조건 바꾸기: 모바일에서는 화면 전체를 갈아끼우지 않고,
-     보던 화면 위에 아래에서 올라오는 시트로 연다. */
-  .condition-sheet-backdrop {
-    position: fixed; inset: 0; z-index: 54; display: none;
-    background: rgba(29, 29, 31, .34);
-    -webkit-backdrop-filter: blur(10px) saturate(1.15);
-    backdrop-filter: blur(10px) saturate(1.15);
-    opacity: 0; pointer-events: none;
-    transition: opacity var(--micro) var(--micro-ease);
-  }
-  .condition-sheet-handle { display: none; }
-  @media (max-width: 899px) {
-    body.condition-sheet-open { overflow: hidden; }
-    body.condition-sheet-open .condition-sheet-backdrop {
-      display: block; opacity: 1; pointer-events: auto;
-    }
-    body[data-view="condition"] #viewCondition {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-      width: min(760px, 100%); margin-inline: auto;
-      max-height: calc(100dvh - var(--topbar-h) - 10px);
-      overflow-y: auto; overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      background: #f4f5f7; border-radius: 28px 28px 0 0;
-      box-shadow: 0 -18px 54px rgba(29, 29, 31, .24);
-      padding: 8px 20px calc(108px + max(env(safe-area-inset-bottom, 0px),
-        var(--bottom-padding, 0px)));
-      animation: micro-sheet-up var(--micro-slow) var(--micro-ease);
-    }
-    body[data-view="condition"] #viewCondition .part-head { padding-top: 10px; }
-    body[data-view="condition"] #viewCondition .start-steps { top: 8px; }
-    .condition-sheet-handle {
-      position: sticky; top: 0; z-index: 45; display: grid;
-      place-items: center; height: 24px; margin: 0 -20px;
-      background: #f4f5f7; cursor: grab; touch-action: none;
-    }
-    .condition-sheet-handle::before {
-      content: ""; width: 38px; height: 4px; border-radius: 999px;
-      background: rgba(29, 29, 31, .2);
-    }
-    .condition-sheet-handle:active { cursor: grabbing; }
-    body.condition-sheet-open .view.is-sheet-backdrop-view {
-      pointer-events: none; user-select: none;
-    }
-    body.condition-sheet-open .view.is-sheet-backdrop-view .view-top {
-      visibility: hidden;
-    }
-    body.condition-sheet-open :is(.sticky-summary, .share-btn) { z-index: 56; }
-  }
-
   /* 조건 반영 숫자: 바뀐 건수만 짧게 페이드인해 적용을 알린다. */
   body .micro-count-fade {
     animation: micro-count-fade .22s var(--micro-ease);
@@ -5703,8 +5654,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     body :is(button, a[href], [role="button"], summary, .notice-row,
-        .share-btn, .scroll-top-btn, .micro-tab-pill, .share-toast,
-        .condition-sheet-backdrop) {
+        .share-btn, .scroll-top-btn, .micro-tab-pill, .share-toast) {
       transition: none !important;
     }
     body :is(button, a[href], [role="button"], summary):active,
@@ -5712,8 +5662,7 @@
     body :is(.fav-btn.is-sparkling, .detail-fav.is-sparkling,
         .fav-btn.is-star-pop, .detail-fav.is-star-pop,
         .saved-entry.is-bumped, .micro-count-fade, .term-popup,
-        .notice-detail, .term-backdrop, .notice-detail-backdrop),
-    body[data-view="condition"] #viewCondition {
+        .notice-detail, .term-backdrop, .notice-detail-backdrop) {
       animation: none !important;
     }
   }
@@ -6242,6 +6191,8 @@
   }
   #viewCheongyak .explorer .explorer-motion-inner {
     overflow: hidden; min-height: 0;
+  }
+  #viewCheongyak .explorer .explorer-motion-content {
     padding: var(--card-padding, 22px);
   }
 
@@ -6288,11 +6239,6 @@
       linear-gradient(180deg, #f8ede8 0%, #f4f5f7 420px);
     background-repeat: no-repeat;
   }
-  /* 조건 시트의 올라오는 애니메이션은 가로 슬라이드와 겹치지
-     않게 전환 중에는 끈다. 뒤 배경 흐림도 두 화면 위를 덮지
-     않게 아래로 내린다. */
-  body.step-transitioning #viewCondition { animation: none; }
-  body.step-transitioning .condition-sheet-backdrop { z-index: 9; }
   /* 고정 헤더(.view-top)는 전환에서 제외한다. transform이 걸린
      뷰 안에서는 position: fixed가 뷰를 기준으로 잡혀, 들어오는
      화면 헤더가 상단바 높이만큼 내려온 자리에서 옆으로 밀리다
@@ -6329,6 +6275,129 @@
   }
 
 
+  /* ---------- 단계 바·조건 화면·패널·공유 버튼 최종 정리 ----------
+     단계 바는 홈·청약·정책·조건 모두 뒤로가기 헤더 바로
+     아래 같은 높이에서 붙고, 불투명 흰 면이라 스크롤할 때
+     뒤 글씨가 비치지 않는다. 조건 화면은 시트가 아니라
+     다른 화면과 같은 일반 전체 페이지다. */
+  body .home-steps-wrap {
+    position: sticky; top: var(--topbar-h); z-index: 45;
+    margin-top: 10px;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    position: sticky; top: var(--topbar-h); z-index: 45;
+    margin-top: 10px;
+    background: #ffffff !important;
+    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(25, 31, 40, .06);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    opacity: 1 !important;
+  }
+  body #viewHome .start-steps { margin-top: 0; }
+  body.is-scrolling :is(#viewHome, #viewCheongyak, #viewPolicy,
+      #viewCondition) .start-steps {
+    opacity: 1 !important;
+  }
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition) .part-head {
+    padding: 30px 0 6px;
+  }
+  @media (max-width: 640px) {
+    body :is(#viewCheongyak, #viewPolicy, #viewCondition) .part-head {
+      padding-top: 22px;
+    }
+  }
+  body[data-view="condition"] {
+    background: #f4f5f7 !important;
+  }
+  body[data-view="condition"] #viewCondition {
+    position: static; width: auto; max-height: none;
+    overflow: visible; border-radius: 0; box-shadow: none;
+    padding: 0; animation: none;
+  }
+
+  /* 상·하단 고정 바: 블러 없이 불투명 흰 면 */
+  body .view-top, body .sticky-summary {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    opacity: 1;
+  }
+  body .view-top { border-bottom: 1px solid var(--line); }
+  body .sticky-summary { border-top: 1px solid var(--line); }
+  body .main-menu {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  body .menu-scrim {
+    background: rgba(29, 29, 31, .28) !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  body .share-btn, body .scroll-top-btn {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body.is-scrolling-bottom .sticky-summary,
+  body.is-scrolling-bottom .share-btn:not(:focus-visible) {
+    opacity: 1;
+  }
+
+  /* 접고 펴는 패널: grid-template-rows 0fr -> 1fr */
+  body .panel-motion {
+    display: grid !important;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1),
+      opacity .2s cubic-bezier(.22, 1, .36, 1);
+  }
+  body .panel-motion.is-panel-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  body .panel-motion[hidden] { display: none !important; }
+  body .panel-motion > .panel-motion-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  body .panel-motion-content { display: block; }
+  #viewCheongyak .explorer.is-saved-motion {
+    transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1),
+      opacity .2s cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body .panel-motion,
+    #viewCheongyak .explorer.is-saved-motion {
+      transition: none;
+    }
+  }
+
+  /* 홈 공유 버튼은 푸터 흐름 안에 둬 카드를 가리지 않는다 */
+  body[data-view="home"] #viewHome { padding-bottom: 24px; }
+  body footer .share-btn {
+    position: static;
+    display: inline-flex;
+    margin: 16px auto 4px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+  }
+  body.is-scrolling-bottom footer .share-btn { opacity: 1; }
+  body.menu-open footer .share-btn,
+  body.detail-open footer .share-btn {
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  body[data-view="home"] footer {
+    padding-bottom: calc(36px + max(env(safe-area-inset-bottom, 0px),
+      var(--bottom-padding, 0px)));
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -6340,6 +6409,14 @@
     <div class="view-top">
       <button type="button" class="topbar-brand" data-view-go="home" aria-label="청약 한눈에 홈"><img class="topbar-icon" src="favicon.svg?v=20261226-black-coral" alt="" aria-hidden="true" /><span>청약 한눈에</span></button>
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+    </div>
+    <div class="home-steps-wrap">
+      <ol class="start-steps" aria-label="시작 순서">
+        <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 둘러보기</span></button></li>
+      </ol>
+      <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
@@ -6353,14 +6430,6 @@
     </form>
     <div class="closed-exclude-row">
       <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
-    </div>
-    <div class="home-steps-wrap">
-      <ol class="start-steps" aria-label="시작 순서">
-        <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 둘러보기</span></button></li>
-      </ol>
-      <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
     <div class="part-grid">
       <button type="button" class="part-card part-cheongyak" data-view-go="cheongyak">
@@ -6393,16 +6462,16 @@
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
     <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
-  <header class="part-head part-head-cheongyak">
-    <h2>청약</h2>
-    <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span></p>
-    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
-  </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
   </ol>
+  <header class="part-head part-head-cheongyak">
+    <h2>청약</h2>
+    <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span></p>
+    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
+  </header>
   <div id="calendarSection" hidden>
     <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
       <div class="calendar-head">
@@ -6548,16 +6617,16 @@
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
     <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
-  <header class="part-head part-head-policy">
-    <h2>정책</h2>
-    <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
-    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
-  </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">정책 둘러보기</span></button></li>
   </ol>
+  <header class="part-head part-head-policy">
+    <h2>정책</h2>
+    <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
+    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
+  </header>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
     <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
     <button class="go" type="submit" aria-label="정책 검색">
@@ -6894,15 +6963,15 @@
       <button type="button" class="back-btn" id="conditionBackBtn"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
-    <header class="part-head">
-      <h2>내 조건 작성</h2>
-      <p>한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.</p>
-    </header>
     <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
       <li><button type="button" class="step-btn" data-cond-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
       <li class="is-current"><button type="button" class="step-btn" data-cond-step-go="1" aria-current="step"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
       <li><button type="button" class="step-btn" data-cond-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
     </ol>
+    <header class="part-head">
+      <h2>내 조건 작성</h2>
+      <p>한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.</p>
+    </header>
     <div id="conditionTabBody"></div>
   </div>
 
@@ -8840,51 +8909,108 @@
       escapeHtml(label) + "</button>";
   }
   /* ---------- 모션 공통 ----------
-     토글 패널은 높이+페이드로, 모달은 닫힘 애니메이션 뒤에
-     hidden으로 바꾼다. 모션 줄이기 환경에서는 즉시 바꾼다. */
+     접고 펴는 패널은 목록을 다시 그리지 않고, 기존 DOM을
+     안쪽 래퍼로 감싼 뒤 grid-template-rows 0fr -> 1fr로만
+     연다. 패딩·테두리·배경은 안쪽 래퍼가 들고 있어 접힐 때
+     바깥 상자 높이 때문에 툭 튀지 않는다. 모달은 닫힘
+     애니메이션 뒤에 hidden으로 바꾼다. */
   var motionReduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function preparePanel(el) {
+    var inner = el.querySelector(":scope > .panel-motion-inner");
+    if (!inner) {
+      var cs = window.getComputedStyle(el);
+      inner = document.createElement("div");
+      inner.className = "panel-motion-inner";
+      var content = document.createElement("div");
+      content.className = "panel-motion-content";
+      ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+        "backgroundColor", "backgroundImage", "backgroundSize",
+        "backgroundPosition", "backgroundRepeat",
+        "borderTopWidth", "borderTopStyle", "borderTopColor",
+        "borderRightWidth", "borderRightStyle", "borderRightColor",
+        "borderBottomWidth", "borderBottomStyle", "borderBottomColor",
+        "borderLeftWidth", "borderLeftStyle", "borderLeftColor",
+        "borderRadius", "boxShadow"].forEach(function (prop) {
+        content.style[prop] = cs[prop];
+      });
+      while (el.firstChild) content.appendChild(el.firstChild);
+      inner.appendChild(content);
+      el.appendChild(inner);
+    } else {
+      var content = inner.querySelector(":scope > .panel-motion-content");
+      if (!content) {
+        content = document.createElement("div");
+        content.className = "panel-motion-content";
+        while (inner.firstChild) content.appendChild(inner.firstChild);
+        inner.appendChild(content);
+      }
+      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+        if (node !== inner) content.appendChild(node);
+      });
+    }
+    el.classList.add("panel-motion");
+    return inner;
+  }
+  function schedulePanelClass(el, token, open) {
+    var applied = false;
+    function apply() {
+      if (applied || el._panelMotionToken !== token) return;
+      applied = true;
+      el.classList.toggle("is-panel-open", open);
+    }
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(apply);
+    });
+    /* 프레임이 늦는 환경에서도 전환이 시작되게 하는 안전장치 */
+    window.setTimeout(apply, 60);
+  }
   function animatePanel(el, open) {
     if (!el) return;
-    if (el._motionAnim) { el._motionAnim.cancel(); el._motionAnim = null; }
-    if (motionReduceQuery.matches || !el.animate) {
+    var wasPrepared = el.classList.contains("panel-motion");
+    var wasHidden = el.hidden;
+    var token = (el._panelMotionToken || 0) + 1;
+    el._panelMotionToken = token;
+    if (el._panelMotionTimer) {
+      window.clearTimeout(el._panelMotionTimer);
+      el._panelMotionTimer = null;
+    }
+    preparePanel(el);
+    if (motionReduceQuery.matches) {
       el.hidden = !open;
-      el.style.overflow = "";
+      el.classList.toggle("is-panel-open", open);
       return;
     }
     if (open) {
-      if (!el.hidden) return;
+      if (!wasHidden && !wasPrepared) {
+        el.classList.add("is-panel-open");
+        return;
+      }
+      if (!wasHidden) {
+        el.classList.add("is-panel-open");
+        return;
+      }
       el.hidden = false;
-      var targetH = el.scrollHeight;
-      el.style.overflow = "hidden";
-      var openAnim = el.animate(
-        [{ height: "0px", opacity: 0 },
-         { height: targetH + "px", opacity: 1 }],
-        { duration: 220, easing: "cubic-bezier(.2, .8, .2, 1)" });
-      el._motionAnim = openAnim;
-      openAnim.onfinish = openAnim.oncancel = function () {
-        if (el._motionAnim === openAnim) el._motionAnim = null;
-        el.style.overflow = "";
-      };
+      el.classList.remove("is-panel-open");
+      schedulePanelClass(el, token, true);
     } else {
-      if (el.hidden) return;
-      var startH = el.offsetHeight;
-      el.style.overflow = "hidden";
-      var closeAnim = el.animate(
-        [{ height: startH + "px", opacity: 1 },
-         { height: "0px", opacity: 0 }],
-        { duration: 200, easing: "cubic-bezier(.2, .8, .2, 1)" });
-      el._motionAnim = closeAnim;
-      closeAnim.onfinish = function () {
-        if (el._motionAnim === closeAnim) el._motionAnim = null;
+      if (wasHidden) {
+        el.classList.remove("is-panel-open");
+        return;
+      }
+      if (!wasPrepared) {
+        el.classList.add("is-panel-open");
+        void el.offsetHeight;
+      }
+      schedulePanelClass(el, token, false);
+      el._panelMotionTimer = window.setTimeout(function () {
+        if (el._panelMotionToken !== token) return;
+        el._panelMotionTimer = null;
         el.hidden = true;
-        el.style.overflow = "";
-      };
-      closeAnim.oncancel = function () {
-        if (el._motionAnim === closeAnim) el._motionAnim = null;
-        el.style.overflow = "";
-      };
+      }, 380);
     }
   }
+  /* 지역 정책 스크립트에서도 같은 패널 모션을 쓴다 */
+  window.animatePanel = animatePanel;
   function closeBackdropAnimated(backdrop, done) {
     if (!backdrop || backdrop.hidden || backdrop.classList.contains("is-closing")) return;
     if (motionReduceQuery.matches) {
@@ -10158,7 +10284,8 @@
     }
     if (explorer.mode === "saved") {
       box.innerHTML = '<div class="explorer-motion-inner">' +
-        html + explorerFoot() + "</div>";
+        '<div class="explorer-motion-content">' +
+        html + explorerFoot() + "</div></div>";
       box.dataset.savedRendered = "1";
       savedExplorerDirty = false;
       box.hidden = false;
@@ -11024,10 +11151,6 @@
     if (name !== currentView) stepSavedScroll[currentView] = window.scrollY;
     if (name === "condition") syncConditionSteps();
     showViewBase(name, scrollTop);
-    if (name === "condition" && !stepTransitioning) {
-      /* 지난 단계 전환에서 꺼둔 시트 애니메이션을 되살린다 */
-      document.getElementById(viewIds.condition).style.animation = "";
-    }
     if (stepViews[name] && !stepSuppressReset) {
       stepSpyLockY = null;
       if (scrollTop === false) {
@@ -11056,8 +11179,6 @@
     }
     var rect = fromEl.getBoundingClientRect();
     var wrapRect = fromEl.parentElement.getBoundingClientRect();
-    var fromWasFixed =
-      window.getComputedStyle(fromEl).position === "fixed";
     var scrollBefore = window.scrollY;
     stepTransitioning = true;
     document.body.classList.add("step-transitioning");
@@ -11117,16 +11238,9 @@
     fromEl.style.width = rect.width + "px";
     fromEl.style.margin = "0";
     fromEl.style.overflow = "hidden";
-    var shiftY = 0;
-    if (fromWasFixed) {
-      /* 조건 시트처럼 고정돼 있던 화면은 보이던 자리 그대로 */
-      fromEl.style.top = (scrollAfter + rect.top - wrapDocTop) + "px";
-      fromEl.style.height = rect.height + "px";
-    } else {
-      fromEl.style.top = (scrollAfter - wrapDocTop) + "px";
-      fromEl.style.height = (scrollBefore + window.innerHeight) + "px";
-      shiftY = -scrollBefore;
-    }
+    fromEl.style.top = (scrollAfter - wrapDocTop) + "px";
+    fromEl.style.height = (scrollBefore + window.innerHeight) + "px";
+    var shiftY = -scrollBefore;
     toEl.classList.add("step-slide", "step-slide-in");
     var outX = dir < 0 ? "100%" : "-100%";
     var inX = dir < 0 ? "-100%" : "100%";
@@ -11155,20 +11269,9 @@
       });
       toEl.style.transform = "";
       toEl.style.transition = "";
-      if (toName === "condition") {
-        /* 전환 클래스가 풀릴 때 시트 애니메이션이 다시 재생돼
-           튀지 않게 꺼둔 채로 둔다. 다음에 전환 없이 들어올 때
-           showView가 되살린다. */
-        toEl.style.animation = "none";
-      }
-      if (document.body.classList.contains("condition-sheet-open") &&
-          fromEl.classList.contains("is-sheet-backdrop-view")) {
-        /* 조건 시트 뒤에 남는 화면은 숨기지 않는다 */
-      } else {
-        fromEl.hidden = true;
-        fromEl.removeAttribute("aria-hidden");
-        if ("inert" in fromEl) fromEl.inert = false;
-      }
+      fromEl.hidden = true;
+      fromEl.removeAttribute("aria-hidden");
+      if ("inert" in fromEl) fromEl.inert = false;
       document.body.classList.remove("step-transitioning");
       stepTransitioning = false;
       updateStepSpy();
@@ -12744,7 +12847,6 @@
     }
   }
   function enhanceTabGroup(group) {
-    if (group.closest && group.closest(".is-sheet-backdrop-view")) return;
     var items = tabItems(group);
     if (!items.length) return;
     var pill = group.querySelector(":scope > .micro-tab-pill");
@@ -12869,116 +12971,21 @@
     });
   });
 
-  /* ---------- 조건 시트 ---------- */
-  var conditionView = document.getElementById("viewCondition");
-  var conditionBackdrop = document.createElement("div");
-  conditionBackdrop.className = "condition-sheet-backdrop";
-  conditionBackdrop.setAttribute("aria-hidden", "true");
-  document.body.appendChild(conditionBackdrop);
-  var conditionHandle = document.createElement("div");
-  conditionHandle.className = "condition-sheet-handle";
-  conditionHandle.setAttribute("aria-hidden", "true");
-  if (conditionView) conditionView.insertBefore(conditionHandle,
-    conditionView.firstChild);
-
-  var lastView = document.body.getAttribute("data-view") || "home";
-  var sheetBackdropView = null;
-  var wasConditionSheetOpen = false;
-  var viewIds = {
-    home: "viewHome", cheongyak: "viewCheongyak", policy: "viewPolicy",
-    search: "viewSearch", condition: "viewCondition"
-  };
-  function clearSheetBackdropView() {
-    if (!sheetBackdropView) return;
-    sheetBackdropView.classList.remove("is-sheet-backdrop-view");
-    sheetBackdropView.removeAttribute("aria-hidden");
-    if ("inert" in sheetBackdropView) sheetBackdropView.inert = false;
-    sheetBackdropView = null;
-  }
-  function syncConditionSheet() {
-    var current = document.body.getAttribute("data-view") || "home";
-    var mobile = window.matchMedia("(max-width: 899px)").matches;
-    if (current === "condition" && mobile) {
-      var origin = lastView !== "condition" ? lastView :
-        (conditionView && conditionView.getAttribute("data-origin")) || "home";
-      var behind = document.getElementById(viewIds[origin] || "viewHome");
-      clearSheetBackdropView();
-      if (behind && behind !== conditionView) {
-        behind.hidden = false;
-        behind.classList.add("is-sheet-backdrop-view");
-        behind.setAttribute("aria-hidden", "true");
-        if ("inert" in behind) behind.inert = true;
-        sheetBackdropView = behind;
-      }
-      document.body.classList.add("condition-sheet-open");
-      if (!wasConditionSheetOpen && conditionView) conditionView.scrollTop = 0;
-      wasConditionSheetOpen = true;
-    } else {
-      if (current === "condition" && sheetBackdropView) {
-        sheetBackdropView.hidden = true;
-      }
-      document.body.classList.remove("condition-sheet-open");
-      wasConditionSheetOpen = false;
-      clearSheetBackdropView();
-      /* 단계 전환 중에는 나가는 조건 화면의 슬라이드를 지우지
-         않는다. 정리는 전환의 transitionend가 한다. */
-      if (conditionView &&
-          !document.body.classList.contains("step-transitioning")) {
-        conditionView.style.transform = "";
-      }
-    }
-    if (current !== "condition") lastView = current;
-    queueEnhanceTabs(false);
-  }
-  conditionBackdrop.addEventListener("click", function () {
-    var back = document.getElementById("conditionBackBtn");
-    if (back) back.click();
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape" ||
-        !document.body.classList.contains("condition-sheet-open")) return;
-    if (!document.getElementById("termBackdrop").hidden ||
-        !document.getElementById("noticeDetailBackdrop").hidden) return;
-    var back = document.getElementById("conditionBackBtn");
-    if (back) back.click();
-  });
-
-  var sheetDrag = null;
-  conditionHandle.addEventListener("pointerdown", function (e) {
-    if (!document.body.classList.contains("condition-sheet-open")) return;
-    sheetDrag = { id: e.pointerId, y: e.clientY, dy: 0 };
-    conditionHandle.setPointerCapture(e.pointerId);
-    if (conditionView) conditionView.style.transition = "none";
-  });
-  conditionHandle.addEventListener("pointermove", function (e) {
-    if (!sheetDrag || e.pointerId !== sheetDrag.id || !conditionView) return;
-    sheetDrag.dy = Math.max(0, e.clientY - sheetDrag.y);
-    conditionView.style.transform = "translateY(" + sheetDrag.dy + "px)";
-  });
-  function endSheetDrag(e) {
-    if (!sheetDrag || e.pointerId !== sheetDrag.id || !conditionView) return;
-    var shouldClose = sheetDrag.dy > 84;
-    sheetDrag = null;
-    conditionView.style.transition =
-      "transform .22s cubic-bezier(.2, .8, .2, 1)";
-    if (shouldClose) {
-      conditionView.style.transform = "translateY(100%)";
-      window.setTimeout(function () {
-        var back = document.getElementById("conditionBackBtn");
-        if (back) back.click();
-        conditionView.style.transition = "";
-        conditionView.style.transform = "";
-      }, reduceMotion.matches ? 0 : 220);
-    } else {
-      conditionView.style.transform = "";
-      window.setTimeout(function () {
-        conditionView.style.transition = "";
-      }, 240);
+  /* ---------- 홈 공유 버튼: 푸터 안 ----------
+     홈에서는 고정 버튼이 카드 문구를 가리지 않게 푸터 흐름
+     안에 두고, 다른 화면에서는 기존 좌측 하단 고정 자리로
+     되돌린다. 버튼 DOM은 옮기기만 해 클릭 동작은 그대로다. */
+  var shareBtnEl = document.getElementById("shareBtn");
+  var footerEl = document.querySelector("footer");
+  function syncSharePlacement() {
+    if (!shareBtnEl || !footerEl) return;
+    var isHome = document.body.getAttribute("data-view") === "home";
+    if (isHome && shareBtnEl.parentElement !== footerEl) {
+      footerEl.appendChild(shareBtnEl);
+    } else if (!isHome && shareBtnEl.parentElement !== document.body) {
+      document.body.appendChild(shareBtnEl);
     }
   }
-  conditionHandle.addEventListener("pointerup", endSheetDrag);
-  conditionHandle.addEventListener("pointercancel", endSheetDrag);
-  window.addEventListener("resize", syncConditionSheet, { passive: true });
 
   /* ---------- 조건 숫자 페이드 ---------- */
   var countSelector = "#stickyCounts, #entryCounts, .summary-pill, " +
@@ -13031,7 +13038,7 @@
         };
       }
       lastStepView = currentStepView;
-      syncConditionSheet();
+      syncSharePlacement();
     } else queueEnhanceTabs(false);
   });
   observer.observe(document.body, {
@@ -13039,7 +13046,7 @@
     attributeFilter: ["data-view", "class", "aria-pressed", "hidden"]
   });
 
-  syncConditionSheet();
+  syncSharePlacement();
   queueEnhanceTabs(true);
 })();
 </script>
