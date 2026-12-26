@@ -4684,6 +4684,24 @@
     #viewCheongyak .agency-card .open-pill { color: #f6b57e; }
     body .start-steps li.is-done .step-num { background: #3a3a42 !important; color: #fff !important; }
   }
+
+  @media (prefers-color-scheme: dark) {
+    .home-search, .searchbar, #viewCheongyak .searchbar, #viewPolicy .searchbar {
+      background: #26262e; border: 1.5px solid rgba(255,255,255,.24);
+      box-shadow: 0 14px 36px rgba(0,0,0,.55);
+    }
+    .start-steps {
+      background: #26262e; border: 1.5px solid rgba(255,255,255,.24);
+      box-shadow: 0 12px 30px rgba(0,0,0,.55);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hero h1 .mixed {
+      background: linear-gradient(90deg, #ffb066 0%, #f5c98a 34%, #a8c8e8 68%, #7cc0ff 100%);
+      -webkit-background-clip: text; background-clip: text;
+    }
+  }
 </style>
 </head>
 <body data-view="home">
