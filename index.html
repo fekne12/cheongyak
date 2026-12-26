@@ -1682,7 +1682,9 @@
     border-top: 1px solid rgba(29, 29, 31, .12);
   }
   footer { margin-top: 56px; padding: 22px 0 36px; color: #86868b; }
-  .bottom-ad { max-width: 728px; margin: 0 auto 40px; text-align: center; }
+  .bottom-ad { display: none; max-width: 728px; margin: 0 auto 40px; text-align: center; }
+  body[data-view="cheongyak"] .bottom-ad,
+  body[data-view="policy"] .bottom-ad { display: block; }
 
   /* 하단 고정 바: 반투명 유리 느낌 */
   .sticky-summary {
@@ -4936,7 +4938,20 @@
          data-ad-format="horizontal"
          data-full-width-responsive="true"></ins>
     <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
+      // 홈에선 광고를 숨기므로, 청약·정책 화면에 처음 들어갈 때만 광고를 불러온다
+      (function () {
+        var pushed = false;
+        function maybePush() {
+          if (pushed) return;
+          var v = document.body.getAttribute("data-view");
+          if (v === "cheongyak" || v === "policy") {
+            pushed = true;
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          }
+        }
+        new MutationObserver(maybePush).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+        maybePush();
+      })();
     </script>
   </div>
 </div>
