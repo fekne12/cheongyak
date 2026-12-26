@@ -3873,6 +3873,110 @@
     backdrop-filter: blur(20px) saturate(1.3);
     -webkit-backdrop-filter: blur(20px) saturate(1.3);
   }
+
+  /* ---------- 단계 스와이프 + 순서 바 탭 ----------
+     청약·정책에서는 순서 바가 상단바 아래에 붙어 따라다니고,
+     지금 보고 있는 단계가 바에 표시된다. 바를 눌러도, 화면을
+     좌우로 밀어도 같은 화면전환으로 단계 사이를 오간다.
+     세로 스크롤은 브라우저가 그대로 맡고(pan-y), 가로로 밀 때만
+     내용이 손가락을 따라 움직인다 */
+  #viewCheongyak, #viewPolicy, #viewCondition { touch-action: pan-y; }
+  #viewCondition input[type="range"] { touch-action: none; }
+  body.step-swiping { overflow-x: clip; }
+  #viewCheongyak .start-steps, #viewPolicy .start-steps {
+    position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 40;
+  }
+  #viewCheongyak .start-steps li, #viewPolicy .start-steps li { padding: 0; }
+  .start-steps .step-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; min-height: 42px; padding: 9px 10px;
+    border: 0; border-radius: 999px; background: transparent;
+    color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
+  }
+  /* 지금 단계만 파트 색으로 채우고, 나머지는 회색으로 되돌린다.
+     조건을 이미 정한 1번의 초록 체크는 그대로 남긴다 */
+  body #viewCheongyak .start-steps.has-current li:not(.is-current),
+  body #viewPolicy .start-steps.has-current li:not(.is-current) {
+    background: transparent; color: #424245; font-weight: 750;
+  }
+  body #viewCheongyak .start-steps.has-current li:not(.is-current):not(:first-child) .step-num,
+  body #viewPolicy .start-steps.has-current li:not(.is-current):not(:first-child) .step-num,
+  body:not(.condition-set) #viewCheongyak .start-steps.has-current li:first-child:not(.is-current) .step-num,
+  body:not(.condition-set) #viewPolicy .start-steps.has-current li:first-child:not(.is-current) .step-num {
+    background: #f0f0f2; color: #424245;
+  }
+  body #viewCheongyak .start-steps.has-current li.is-current,
+  body #viewPolicy .start-steps.has-current li.is-current {
+    background: var(--step-soft); color: var(--step-accent); font-weight: 850;
+  }
+  body #viewCheongyak .start-steps.has-current li.is-current .step-num,
+  body #viewPolicy .start-steps.has-current li.is-current .step-num {
+    background: var(--step-accent); color: #fff;
+  }
+  body.condition-set #viewCheongyak .start-steps.has-current li:first-child.is-current .step-num,
+  body.condition-set #viewPolicy .start-steps.has-current li:first-child.is-current .step-num {
+    background: #0a7a43; color: transparent;
+  }
+  .start-steps li { transition: background-color .25s ease, color .25s ease; }
+  @media (max-width: 640px) {
+    .start-steps .step-btn { gap: 8px; min-height: 40px; padding: 8px 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .start-steps li { transition: none; }
+  }
+
+  /* ---------- 청약 색 또렷하게 ----------
+     정책 파란 면(#f0f7fe → #dcecfb)만큼 색이 보이도록 청약
+     분홍 면의 채도를 한 단계 올린다. 그림자는 회색 그대로 두고,
+     큰 면은 장밋빛으로만 채워 전체가 붉어 보이지는 않게 한다.
+     임대는 장밋빛, 분양은 다홍빛으로 구분은 유지한다 */
+  body[data-view="cheongyak"] {
+    background: linear-gradient(180deg, #fdf1f3 0%, #fbfbfd 520px);
+  }
+  .part-cheongyak {
+    background: linear-gradient(155deg, #fdf0f2 0%, #f9dde2 55%, #f3ccd3 100%);
+    border-color: rgba(134, 32, 47, .16);
+  }
+  #viewCheongyak .start-steps { --step-soft: #f9e2e6; }
+  #viewCheongyak .kind-rent .agency-card {
+    background: linear-gradient(155deg, #fdf0f2 0%, #f9dde2 55%, #f4cdd4 100%);
+  }
+  #viewCheongyak .kind-sale .agency-card {
+    background: linear-gradient(160deg, #fef2ea 0%, #fbe0cf 100%);
+  }
+  #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
+    --kind-line: rgba(134, 32, 47, .18); --kind-panel: #faf0f1;
+    --kind-row-a: #fdf3f4; --kind-row-b: #f6dde1; --kind-row-hover: #f2ccd3;
+    --kind-ring: rgba(134, 32, 47, .55);
+  }
+  #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
+    --kind-line: rgba(205, 68, 38, .18); --kind-panel: rgba(238, 84, 52, .07);
+    --kind-row-a: rgba(238, 84, 52, .07); --kind-row-b: rgba(226, 62, 38, .14);
+    --kind-row-hover: rgba(226, 62, 38, .18);
+    --kind-ring: rgba(205, 68, 38, .45);
+  }
+  #viewCheongyak .saved-entry, #viewCheongyak .region-more,
+  #viewCheongyak .condition-bar button {
+    background: #f9e2e6;
+  }
+  #viewCheongyak .saved-entry:hover, #viewCheongyak .region-more:hover {
+    background: #f3ccd3;
+  }
+  #viewCheongyak .fav-btn[aria-pressed="true"],
+  #viewCheongyak .tag-saved { background: #f9e2e6; }
+  #viewCheongyak .searchbar:focus-within {
+    box-shadow: 0 1px 2px rgba(29, 29, 31, .05),
+      0 8px 20px rgba(29, 29, 31, .08),
+      0 0 0 4px rgba(134, 32, 47, .16);
+  }
+  /* 하단 조건 버튼: 청약 검붉은 배경과 같은 방식으로
+     정책도 파란 배경 + 흰 글자로 통일한다 */
+  body[data-view="policy"] .sticky-summary button {
+    background: #004ea2; color: #fff; border-color: transparent;
+  }
+  body[data-view="policy"] .sticky-summary button:is(:hover, :active, :focus-visible) {
+    background: #00438d; color: #fff;
+  }
 </style>
 </head>
 <body data-view="home">
@@ -3935,10 +4039,10 @@
     <h2>청약</h2>
     <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span> <span class="nowrap">2026년 12월 26일 기준</span></p>
   </header>
-  <ol class="start-steps" aria-label="시작 순서">
-    <li><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</li>
-    <li><span class="step-num" aria-hidden="true">2</span>지역 고르기</li>
-    <li><span class="step-num" aria-hidden="true">3</span>기관 눌러 보기</li>
+  <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
+    <li><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</button></li>
+    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span>지역 고르기</button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span>기관 눌러 보기</button></li>
   </ol>
   <div id="calendarSection" hidden>
     <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
@@ -4084,10 +4188,10 @@
     <h2>정책</h2>
     <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
   </header>
-  <ol class="start-steps" aria-label="시작 순서">
-    <li><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</li>
-    <li><span class="step-num" aria-hidden="true">2</span>종류 고르기</li>
-    <li><span class="step-num" aria-hidden="true">3</span>신청 링크 확인</li>
+  <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
+    <li><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</button></li>
+    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span>종류 고르기</button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span>신청 링크 확인</button></li>
   </ol>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
     <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
@@ -7330,6 +7434,293 @@
   document.querySelectorAll("[data-view-go]").forEach(function (btn) {
     btn.addEventListener("click", function () { showView(btn.getAttribute("data-view-go")); });
   });
+
+  /* ---------- 단계 이동: 순서 바 탭 + 좌우 스와이프 ----------
+     청약(내 조건 → 지역 → 기관)과 정책(내 조건 → 종류 → 신청 링크)은
+     한 화면에 단계가 쌓여 있다. 순서 바를 누르거나 화면을 좌우로 밀면
+     내용이 밀린 방향으로 빠져나가고 다음 단계가 반대쪽에서 들어오는
+     화면전환으로 이동한다. 1번 단계는 '내 조건 작성' 화면이라,
+     그리로 가면 조건 화면이 열리고 거기서 왼쪽으로 밀면 돌아온다.
+     세로 스크롤은 건드리지 않는다 */
+  var stepViews = {
+    cheongyak: { el: document.getElementById("viewCheongyak"), current: 0 },
+    policy: { el: document.getElementById("viewPolicy"), current: 0 }
+  };
+  var stepTransitioning = false;
+  var stepSuppressReset = false;
+  var stepPending = null; /* 전환 중에 누른 단계는 끝나고 이어서 간다 */
+  function stepTargetEl(view, idx) {
+    if (view === "cheongyak") {
+      return idx === 1 ? document.querySelector("#viewCheongyak .notice-tools")
+        : idx === 2 ? document.querySelector("#viewCheongyak .kind-rent") : null;
+    }
+    return idx === 1 ? document.getElementById("policyCards")
+      : idx === 2 ? document.getElementById("checkEntry") : null;
+  }
+  function setStepCurrent(view, idx) {
+    var sv = stepViews[view];
+    if (!sv) return;
+    sv.current = idx;
+    var bar = sv.el.querySelector(".start-steps");
+    if (!bar) return;
+    bar.classList.add("has-current");
+    Array.prototype.forEach.call(bar.children, function (li, i) {
+      li.classList.toggle("is-current", i === idx);
+      var btn = li.querySelector(".step-btn");
+      if (btn) {
+        if (i === idx) btn.setAttribute("aria-current", "step");
+        else btn.removeAttribute("aria-current");
+      }
+    });
+  }
+  /* 스크롤 위치로 지금 단계를 정한다. 단계 제목이 순서 바 아래로
+     올라오면 그 단계로 본다 */
+  function updateStepSpy() {
+    var sv = stepViews[currentView];
+    if (!sv || stepTransitioning) return;
+    var idx = 0;
+    [1, 2].forEach(function (i) {
+      var t = stepTargetEl(currentView, i);
+      if (t && t.getBoundingClientRect().top <= 190) idx = i;
+    });
+    if (idx !== sv.current) setStepCurrent(currentView, idx);
+  }
+  var stepSpyTicking = false;
+  window.addEventListener("scroll", function () {
+    if (stepSpyTicking) return;
+    stepSpyTicking = true;
+    window.requestAnimationFrame(function () {
+      stepSpyTicking = false;
+      updateStepSpy();
+    });
+  }, { passive: true });
+  /* 화면을 새로 열면 맨 위(1번 단계)부터, 자리 유지로 열면 지금 위치대로 */
+  var showViewBase = showView;
+  showView = function (name, scrollTop) {
+    showViewBase(name, scrollTop);
+    if (stepViews[name] && !stepSuppressReset) {
+      if (scrollTop === false) {
+        window.requestAnimationFrame(updateStepSpy);
+      } else {
+        setStepCurrent(name, 0);
+      }
+    }
+  };
+  /* 상단바와 붙어 있는 순서 바 아래에 단계 제목이 오도록 맞춘다 */
+  function scrollToStepTarget(view, idx) {
+    var t = stepTargetEl(view, idx);
+    if (!t) { window.scrollTo(0, 0); return; }
+    var bar = stepViews[view].el.querySelector(".start-steps");
+    var offset = (bar ? bar.getBoundingClientRect().height : 44) + 78;
+    var y = t.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo(0, Math.max(0, y));
+  }
+  /* 상단바·순서 바는 그대로 두고 본문만 밀어낸다 */
+  function stepChildren(viewEl) {
+    return Array.prototype.filter.call(viewEl.children, function (el) {
+      return !el.classList.contains("view-top") &&
+        !el.classList.contains("start-steps");
+    });
+  }
+  function setStepTransform(children, dx, opacity, transition) {
+    children.forEach(function (el) {
+      el.style.transition = transition || "none";
+      el.style.transform = dx ? "translateX(" + dx + "px)" : "";
+      el.style.opacity = opacity == null ? "" : String(opacity);
+    });
+  }
+  function clearStepTransform(children) {
+    children.forEach(function (el) {
+      el.style.transition = "";
+      el.style.transform = "";
+      el.style.opacity = "";
+    });
+  }
+  /* dir 1: 다음 단계로(왼쪽으로 밀림), dir -1: 이전 단계로 */
+  function stepTransition(fromName, toName, dir, navigate) {
+    var fromEl = document.getElementById(viewIds[fromName]);
+    if (reduceMotion.matches || !fromEl) { navigate(); return; }
+    stepTransitioning = true;
+    document.body.classList.add("step-swiping");
+    var fromChildren = stepChildren(fromEl);
+    var travel = Math.min(window.innerWidth, 760);
+    setStepTransform(fromChildren, -dir * travel * 0.94, 0,
+      "transform .24s cubic-bezier(.32, .72, 0, 1), opacity .24s ease");
+    setTimeout(function () {
+      stepSuppressReset = true;
+      navigate();
+      stepSuppressReset = false;
+      var toEl = document.getElementById(viewIds[toName]);
+      var toChildren = toEl ? stepChildren(toEl) : [];
+      if (toEl !== fromEl) clearStepTransform(fromChildren);
+      setStepTransform(toChildren, dir * travel * 0.55, 0, "none");
+      void (toEl && toEl.offsetWidth); /* 들어오는 시작 위치를 확정 */
+      setStepTransform(toChildren, 0, 1,
+        "transform .32s cubic-bezier(.22, .61, .36, 1), opacity .26s ease");
+      setTimeout(function () {
+        clearStepTransform(toChildren);
+        document.body.classList.remove("step-swiping");
+        stepTransitioning = false;
+        updateStepSpy();
+        if (stepPending) {
+          var pending = stepPending;
+          stepPending = null;
+          if (currentView === pending.view) {
+            goToStep(pending.view, pending.idx, pending.dir);
+          }
+        }
+      }, 340);
+    }, 250);
+  }
+  function goToStep(view, idx, dir) {
+    if (!stepViews[view]) return;
+    if (stepTransitioning) {
+      stepPending = { view: view, idx: idx, dir: dir };
+      return;
+    }
+    var current = stepViews[view].current;
+    if (!dir) dir = idx > current ? 1 : -1;
+    if (idx === current && idx !== 0) {
+      /* 이미 그 단계면 제목 위치로만 부드럽게 맞춘다 */
+      var t = stepTargetEl(view, idx);
+      if (t) {
+        var bar = stepViews[view].el.querySelector(".start-steps");
+        var offset = (bar ? bar.getBoundingClientRect().height : 44) + 78;
+        window.scrollTo({
+          top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - offset),
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      }
+      return;
+    }
+    setStepCurrent(view, idx);
+    if (idx === 0) {
+      /* 1번 단계는 조건 작성 화면으로 넘어간다 */
+      stepTransition(view, "condition", dir, openConditionForm);
+    } else {
+      stepTransition(view, view, dir, function () {
+        scrollToStepTarget(view, idx);
+      });
+    }
+  }
+  /* 조건 화면에서 왼쪽으로 밀면 원래 화면의 2번 단계로 돌아온다 */
+  function returnFromConditionBySwipe() {
+    var origin = conditionOrigin;
+    if (!stepViews[origin] || stepTransitioning) return;
+    setStepCurrent(origin, 1);
+    stepTransition("condition", origin, 1, function () {
+      showView(origin, false);
+      scrollToStepTarget(origin, 1);
+    });
+  }
+  Object.keys(stepViews).forEach(function (view) {
+    stepViews[view].el.querySelectorAll("[data-step-go]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        goToStep(view, Number(btn.getAttribute("data-step-go")));
+      });
+    });
+    setStepCurrent(view, 0);
+  });
+
+  /* 좌우 스와이프: 가로로 밀 때만 내용이 손가락을 따라오고,
+     충분히 밀면 단계가 바뀌고, 아니면 제자리로 돌아온다 */
+  var stepDrag = null;
+  var stepSuppressClickUntil = 0;
+  document.addEventListener("click", function (e) {
+    if (Date.now() < stepSuppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  function stepDragRange() {
+    /* 지금 화면에서 앞뒤로 갈 수 있는 단계가 있는지 */
+    if (currentView === "condition") {
+      return { prev: false, next: !!stepViews[conditionOrigin] };
+    }
+    var sv = stepViews[currentView];
+    if (!sv) return null;
+    return { prev: sv.current > 0, next: sv.current < 2 };
+  }
+  function onStepPointerDown(e) {
+    if (stepTransitioning || stepDrag) return;
+    if (e.pointerType === "mouse") return;
+    if (document.body.classList.contains("menu-open") ||
+        document.body.classList.contains("detail-open")) return;
+    if (e.target.closest &&
+        e.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (!stepDragRange()) return;
+    stepDrag = {
+      id: e.pointerId, x: e.clientX, y: e.clientY,
+      dx: 0, locked: false, t: Date.now()
+    };
+  }
+  function onStepPointerMove(e) {
+    if (!stepDrag || e.pointerId !== stepDrag.id) return;
+    var dx = e.clientX - stepDrag.x;
+    var dy = e.clientY - stepDrag.y;
+    if (!stepDrag.locked) {
+      if (Math.abs(dy) > 14 && Math.abs(dy) >= Math.abs(dx)) {
+        stepDrag = null; /* 세로 스크롤로 넘긴다 */
+        return;
+      }
+      if (Math.abs(dx) <= 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      stepDrag.locked = true;
+      document.body.classList.add("step-swiping");
+    }
+    stepDrag.dx = dx;
+    var range = stepDragRange();
+    var effective = dx;
+    if ((dx < 0 && !range.next) || (dx > 0 && !range.prev)) {
+      effective = dx * 0.32; /* 더 갈 단계가 없으면 저항만 준다 */
+    }
+    var viewEl = document.getElementById(viewIds[currentView]);
+    if (viewEl) {
+      setStepTransform(stepChildren(viewEl), effective,
+        1 - Math.min(Math.abs(effective) / window.innerWidth, 0.3), "none");
+    }
+  }
+  function onStepPointerEnd(e) {
+    if (!stepDrag || e.pointerId !== stepDrag.id) return;
+    var drag = stepDrag;
+    stepDrag = null;
+    if (!drag.locked) return;
+    if (Math.abs(drag.dx) > 10) stepSuppressClickUntil = Date.now() + 400;
+    var range = stepDragRange();
+    var velocity = drag.dx / Math.max(1, Date.now() - drag.t);
+    var threshold = Math.min(90, window.innerWidth * 0.18);
+    var goNext = range.next &&
+      (drag.dx < -threshold || (drag.dx < -42 && velocity < -0.45));
+    var goPrev = range.prev &&
+      (drag.dx > threshold || (drag.dx > 42 && velocity > 0.45));
+    if (goNext || goPrev) {
+      if (currentView === "condition") {
+        returnFromConditionBySwipe();
+      } else {
+        var sv = stepViews[currentView];
+        goToStep(currentView, sv.current + (goNext ? 1 : -1), goNext ? 1 : -1);
+      }
+      return;
+    }
+    /* 제자리로 돌아온다 */
+    var viewEl = document.getElementById(viewIds[currentView]);
+    if (!viewEl) { document.body.classList.remove("step-swiping"); return; }
+    var children = stepChildren(viewEl);
+    stepTransitioning = true;
+    setStepTransform(children, 0, 1,
+      "transform .3s cubic-bezier(.22, .61, .36, 1), opacity .25s ease");
+    setTimeout(function () {
+      clearStepTransform(children);
+      document.body.classList.remove("step-swiping");
+      stepTransitioning = false;
+    }, 320);
+  }
+  ["viewCheongyak", "viewPolicy", "viewCondition"].forEach(function (id) {
+    document.getElementById(id)
+      .addEventListener("pointerdown", onStepPointerDown);
+  });
+  window.addEventListener("pointermove", onStepPointerMove, { passive: true });
+  window.addEventListener("pointerup", onStepPointerEnd);
+  window.addEventListener("pointercancel", onStepPointerEnd);
   window.addEventListener("popstate", function () {
     var h = window.location.hash || "";
     if (h.indexOf("#/search/") === 0) {
