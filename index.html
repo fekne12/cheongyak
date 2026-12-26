@@ -10427,6 +10427,7 @@
   var detailReturnFocus = null;
   var detailScrollY = 0;
   var detailScrollLocked = false;
+  var detailSkipScrollRestore = false;
   function lockDetailScroll() {
     if (detailScrollLocked) return;
     detailScrollY = window.scrollY || window.pageYOffset || 0;
@@ -10437,11 +10438,16 @@
   }
   function unlockDetailScroll() {
     if (!detailScrollLocked) return;
+    var skipScrollRestore = detailSkipScrollRestore;
+    detailSkipScrollRestore = false;
     detailScrollLocked = false;
     document.documentElement.classList.remove("detail-open");
     document.body.classList.remove("detail-open");
     document.body.style.top = "";
-    window.scrollTo(0, detailScrollY);
+    /* 조건 화면으로 바로 이동할 때는 공고를 보던 위치로 되돌리지
+       않고 맨 위에 둔다. 닫힘 애니메이션이 조건 화면 전환보다
+       늦게 끝나도 이 값이 마지막 스크롤 위치를 확정한다. */
+    window.scrollTo(0, skipScrollRestore ? 0 : detailScrollY);
   }
   function householdText(n) {
     var m = (n.meta || "").match(/([\d,]+)\s*(세대|호)/);
@@ -10462,6 +10468,8 @@
   function openNoticeDetail(id, trigger) {
     var n = findNoticeById(id);
     if (!n) return;
+    /* 닫히는 도중 다시 열면 이전 이동용 스크롤 예외를 버린다 */
+    detailSkipScrollRestore = false;
     detailReturnFocus = trigger || document.activeElement;
     clearSelectedNotice();
     var selectedRow = trigger && trigger.closest
@@ -10539,16 +10547,23 @@
     lockDetailScroll();
     var setBtn = document.getElementById("detailSetCondition");
     if (setBtn) setBtn.addEventListener("click", function () {
-      closeNoticeDetail();
+      closeNoticeDetail(false, {
+        skipScrollRestore: true,
+        skipReturnFocus: true
+      });
       whenOverlayHistorySettled(function () { openConditionForm(); });
     });
     document.getElementById("noticeDetailClose").focus();
   }
-  function closeNoticeDetail(fromHistory) {
+  function closeNoticeDetail(fromHistory, options) {
     var backdrop = document.getElementById("noticeDetailBackdrop");
     if (backdrop.hidden || backdrop.classList.contains("is-closing")) return;
     if (!fromHistory) releaseOverlayHistory("notice");
-    var returnFocus = detailReturnFocus;
+    if (options && options.skipScrollRestore) {
+      detailSkipScrollRestore = true;
+    }
+    var returnFocus = options && options.skipReturnFocus
+      ? null : detailReturnFocus;
     detailReturnFocus = null;
     closeBackdropAnimated(backdrop, function () {
       unlockDetailScroll();
