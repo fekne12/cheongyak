@@ -3176,13 +3176,37 @@
     .condition-check.is-just-done { animation: none; }
   }
 
-  /* ---------- 우측 상단 메뉴 ----------
-     뒤로가기는 왼쪽 그대로, 메뉴 버튼은 오른쪽 빈 공간에 둔다.
-     패널은 주요 이동 여섯 개만 담은 흰 카드 하나로, 기존
-     색 규칙(청약 검붉은색 · 정책 파란색) 안에서만 움직인다 */
+  /* ---------- 상단바 + 메뉴 (애플 홈페이지 방식) ----------
+     맨 위 상단바는 스크롤해도 상시 보인다. 뒤로가기는 왼쪽,
+     메뉴 버튼은 오른쪽. 메뉴를 누르면 큰 글자만 담긴 면이
+     위에서 스르륵 내려오고, 뒤 화면은 블러 처리된다.
+     동그란 버튼·동그란 점은 쓰지 않는다 */
+  :root { --topbar-h: calc(52px + env(safe-area-inset-top, 0px)); }
+  html { scroll-padding-top: calc(var(--topbar-h) + 16px); }
+  body { padding-top: var(--topbar-h); }
+  body.menu-open { overflow: hidden; }
+  /* 화면 전환 페이드에서 상단바만 빼서 바는 늘 그대로 있게 한다 */
+  .view:not([hidden]) { animation: none; }
+  .view:not([hidden]) > *:not(.view-top) { animation: view-fade .4s ease-out; }
+
   .view-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+    height: var(--topbar-h);
     display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; position: relative; z-index: 40;
+    gap: 12px;
+    padding: env(safe-area-inset-top, 0px) max(24px, calc(50vw - 556px)) 0;
+    background: rgba(251, 251, 253, .72);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border-bottom: 1px solid rgba(29, 29, 31, .08);
+    transition: background-color .3s ease, border-color .3s ease;
+  }
+  #viewCheongyak .view-top, #viewPolicy .view-top,
+  #viewSearch .view-top, .home-view .view-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  @media (max-width: 640px) {
+    .view-top { padding-left: 18px; padding-right: 18px; }
   }
   .view-top .back-btn { width: auto; flex: none; }
   #viewSearch .back-btn {
@@ -3191,103 +3215,137 @@
     font-size: 15px; font-weight: 700; color: #5b2a56;
   }
   #viewSearch .back-btn:hover { background: transparent; }
-  .home-view .view-top { justify-content: flex-end; padding-top: 14px; }
-  #viewSearch .view-top { padding-top: 14px; }
-  .home-view .hero { padding-top: 16px; }
-  @media (max-width: 640px) { .home-view .hero { padding-top: 6px; } }
+  /* 첫 화면 왼쪽: 동그란 로고 대신 글자만 */
+  .topbar-brand {
+    flex: none; border: 0; background: transparent; box-shadow: none;
+    padding: 10px 2px; min-height: 44px;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #1d1d1f;
+  }
+  .home-view .hero { padding-top: 28px; }
+  @media (max-width: 640px) { .home-view .hero { padding-top: 14px; } }
+  /* 메뉴가 열리면 상단바는 메뉴 면과 한 몸이 되고, 뒤로가기는 사라진다 */
+  body.menu-open .view-top {
+    background: transparent; border-bottom-color: transparent;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .view-top .back-btn, .topbar-brand { transition: opacity .25s ease; }
+  body.menu-open .view-top .back-btn,
+  body.menu-open .topbar-brand { opacity: 0; pointer-events: none; }
+  /* 공고 요약 시트가 열려 있을 때는 상단바가 시트 뒤로 물러난다 */
+  body.detail-open .view-top { z-index: 40; }
+
+  /* 메뉴 버튼: 동그라미 없이 두 줄만, 열리면 ×로 바뀐다 */
   .menu-btn {
-    flex: none; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid rgba(29, 29, 31, .08);
-    background: rgba(255, 255, 255, .88);
-    backdrop-filter: blur(14px) saturate(1.6);
-    -webkit-backdrop-filter: blur(14px) saturate(1.6);
-    color: #424245; display: grid; place-items: center;
-    box-shadow: 0 6px 20px rgba(29, 29, 31, .08);
+    flex: none; width: 44px; height: 44px; margin-right: -10px;
+    border: 0; border-radius: 0; background: transparent; box-shadow: none;
+    color: #1d1d1f; display: grid; place-items: center;
   }
   #viewCheongyak .menu-btn { color: #86202f; }
   #viewPolicy .menu-btn { color: #004ea2; }
   #viewSearch .menu-btn { color: #5b2a56; }
   #viewCheongyak .menu-btn:focus-visible { outline-color: #86202f; }
   .menu-btn .menu-bars {
-    display: flex; flex-direction: column; align-items: center; gap: 4.5px;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
   }
   .menu-btn .menu-bars span {
-    display: block; width: 18px; height: 2px; border-radius: 2px;
+    display: block; width: 20px; height: 1.8px; border-radius: 2px;
     background: currentColor;
-    transition: transform .22s ease, opacity .18s ease;
+    transition: transform .3s cubic-bezier(.32, .72, 0, 1);
   }
   .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1) {
-    transform: translateY(6.5px) rotate(45deg);
+    transform: translateY(4.4px) rotate(45deg);
   }
-  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2) { opacity: 0; }
-  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3) {
-    transform: translateY(-6.5px) rotate(-45deg);
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2) {
+    transform: translateY(-4.4px) rotate(-45deg);
   }
-  .main-menu {
-    position: fixed; z-index: 50;
-    top: 66px; right: max(18px, calc(50vw - 580px));
-    width: min(302px, calc(100vw - 36px));
-    padding: 8px; border-radius: 22px;
-    background: rgba(255, 255, 255, .94);
-    backdrop-filter: blur(20px) saturate(1.8);
-    -webkit-backdrop-filter: blur(20px) saturate(1.8);
-    border: 1px solid rgba(29, 29, 31, .08);
-    box-shadow: 0 24px 56px rgba(29, 29, 31, .18);
+
+  /* 메뉴 뒤 화면 블러 */
+  .menu-scrim {
+    position: fixed; inset: 0; z-index: 61;
+    background: rgba(251, 251, 253, .38);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
     opacity: 0; visibility: hidden; pointer-events: none;
-    transform: translateY(-6px) scale(.98);
-    transform-origin: top right;
-    transition: opacity .22s ease,
-      transform .22s cubic-bezier(.22, .61, .36, 1),
-      visibility 0s linear .22s;
+    transition: opacity .35s ease, visibility 0s linear .35s;
+  }
+  .menu-scrim.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity .35s ease, visibility 0s;
+  }
+
+  /* 메뉴 면: 위에서 스르륵 내려온다 */
+  .main-menu {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 65;
+    max-height: 100dvh; overflow-y: auto;
+    padding: calc(var(--topbar-h) + 26px) max(24px, calc(50vw - 556px)) 42px;
+    background: rgba(251, 251, 253, .88);
+    backdrop-filter: blur(28px) saturate(1.8);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    border-bottom: 1px solid rgba(29, 29, 31, .08);
+    box-shadow: 0 32px 64px rgba(29, 29, 31, .14);
+    visibility: hidden; pointer-events: none;
+    transform: translateY(-102%);
+    transition: transform .45s cubic-bezier(.32, .72, 0, 1),
+      visibility 0s linear .45s;
   }
   .main-menu.is-open {
-    opacity: 1; visibility: visible; pointer-events: auto;
+    visibility: visible; pointer-events: auto;
     transform: none;
-    transition: opacity .22s ease,
-      transform .22s cubic-bezier(.22, .61, .36, 1),
+    transition: transform .45s cubic-bezier(.32, .72, 0, 1),
       visibility 0s;
   }
+  @media (max-width: 640px) {
+    .main-menu { padding-left: 18px; padding-right: 18px; }
+  }
+  /* 항목은 글자만 크게. 청약·정책은 기존 색으로 구분한다 */
   .menu-item {
-    display: flex; align-items: center; gap: 11px; width: 100%;
+    display: flex; align-items: center; gap: 12px; width: 100%;
     border: 0; background: transparent; text-align: left;
-    padding: 11px 12px; border-radius: 15px; min-height: 54px;
+    padding: 9px 0; min-height: 0;
     color: #1d1d1f;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .3s ease, transform .3s ease;
   }
-  .menu-item:hover { background: #f5f5f7; }
-  .menu-item .menu-dot {
-    flex: none; width: 8px; height: 8px; border-radius: 50%;
-    background: #86868b;
+  .main-menu.is-open .menu-item {
+    opacity: 1; transform: none;
+    transition: opacity .38s ease calc(60ms + var(--i, 0) * 40ms),
+      transform .38s cubic-bezier(.32, .72, 0, 1) calc(60ms + var(--i, 0) * 40ms);
   }
-  .menu-item[data-menu-go="cheongyak"] .menu-dot { background: #86202f; }
-  .menu-item[data-menu-go="policy"] .menu-dot { background: #004ea2; }
-  .menu-item[data-menu-go="saved"] .menu-dot { background: #d9a441; }
-  .menu-item[data-menu-go="calendar"] .menu-dot { background: #e8590c; }
-  .menu-item[data-menu-go="condition"] .menu-dot { background: #0a7a43; }
   .menu-item .menu-text { flex: 1; min-width: 0; }
   .menu-item .menu-label {
-    display: block; font-size: 15.5px; font-weight: 800;
-    letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap;
+    display: block;
+    font-size: clamp(27px, 5.4vw, 32px); font-weight: 750;
+    letter-spacing: -0.025em; line-height: 1.22; white-space: nowrap;
+    transition: opacity .2s ease;
   }
+  .menu-item[data-menu-go="cheongyak"] .menu-label { color: #86202f; }
+  .menu-item[data-menu-go="policy"] .menu-label { color: #004ea2; }
   .menu-item .menu-sub {
-    display: block; margin-top: 1px; font-size: 12.5px;
+    display: block; margin-top: 2px; font-size: 13px;
     font-weight: 600; color: #86868b; line-height: 1.4; white-space: nowrap;
   }
-  .menu-item .menu-chevron {
-    flex: none; font-size: 19px; font-weight: 700; line-height: 1;
-    color: #c7c7cc; transition: transform .2s ease;
-  }
   @media (hover: hover) {
-    .menu-item:hover .menu-chevron { transform: translateX(2px); }
+    .menu-item:hover .menu-label { opacity: .55; }
   }
-  .menu-item.is-current { background: #f5f5f7; }
-  .menu-item.is-current .menu-chevron { color: #0a7a43; font-size: 14px; }
+  /* 지금 보고 있는 화면만 작은 체크 하나로 표시 */
+  .menu-item .menu-chevron {
+    flex: none; font-size: 19px; font-weight: 800; line-height: 1;
+    color: #0a7a43;
+  }
   .menu-divider {
-    margin: 6px 12px; border-top: 1px solid rgba(29, 29, 31, .08);
+    margin: 16px 0; border-top: 1px solid rgba(29, 29, 31, .1);
+    opacity: 0; transition: opacity .3s ease;
+  }
+  .main-menu.is-open .menu-divider {
+    opacity: 1; transition: opacity .38s ease 180ms;
   }
   @media (prefers-reduced-motion: reduce) {
-    .main-menu, .menu-btn .menu-bars span, .menu-item .menu-chevron {
-      transition: none;
-    }
+    .view:not([hidden]) > *:not(.view-top) { animation: none; }
+    .main-menu, .menu-scrim, .menu-item, .menu-divider,
+    .menu-btn .menu-bars span, .view-top,
+    .view-top .back-btn, .topbar-brand { transition: none; }
+    .menu-item { opacity: 1; transform: none; }
+    .main-menu { transform: none; }
   }
 
   /* 접수 일정 달력: 청약 화면 맨 아래에서는 빼고 우측 상단 메뉴에서만 연다.
@@ -3308,7 +3366,8 @@
 
   <div class="view home-view" id="viewHome">
     <div class="view-top">
-      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <button type="button" class="topbar-brand" data-view-go="home">청년·신혼 청약</button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
@@ -3344,7 +3403,7 @@
   <div class="view" id="viewCheongyak" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
@@ -3496,7 +3555,7 @@
   <div class="view" id="viewPolicy" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
@@ -3687,7 +3746,7 @@
   <div class="view" id="viewSearch" hidden>
     <div class="view-top">
       <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <div class="search-view-head">
       <h2 id="unifiedSearchTitle">통합 검색 결과</h2>
@@ -3707,7 +3766,7 @@
   </div>
 
   <footer>
-    <p>공공기관 사이트가 아닙니다. 자격 판정은 참고용이며, 공고는 2026년 12월 26일 기준입니다. 신청 전 공식 공고문을 확인하세요.</p>
+    <p>자격 판정은 참고용이며, 공고는 2026년 12월 26일 기준입니다. 신청 전 공식 공고문을 확인하세요.</p>
   </footer>
 </div>
 
@@ -3727,35 +3786,31 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
 </button>
 
+<div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
+
 <nav class="main-menu" id="mainMenu" aria-label="주요 이동 메뉴" aria-hidden="true">
-  <button type="button" class="menu-item" data-menu-go="home">
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:0" data-menu-go="home">
     <span class="menu-text"><span class="menu-label">홈</span><span class="menu-sub">첫 화면으로</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
-  <button type="button" class="menu-item" data-menu-go="cheongyak">
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:1" data-menu-go="cheongyak">
     <span class="menu-text"><span class="menu-label">청약</span><span class="menu-sub">임대·분양 공고</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
-  <button type="button" class="menu-item" data-menu-go="policy">
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:2" data-menu-go="policy">
     <span class="menu-text"><span class="menu-label">정책</span><span class="menu-sub">대출·월세·적금·출산</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
   <div class="menu-divider" aria-hidden="true"></div>
-  <button type="button" class="menu-item" data-menu-go="saved">
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:3" data-menu-go="saved">
     <span class="menu-text"><span class="menu-label">관심 공고</span><span class="menu-sub" id="menuSavedSub">★ 저장한 공고</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
-  <button type="button" class="menu-item" id="menuCalendarItem" data-menu-go="calendar" aria-controls="calendarSection" aria-expanded="false" hidden>
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:4" id="menuCalendarItem" data-menu-go="calendar" aria-controls="calendarSection" aria-expanded="false" hidden>
     <span class="menu-text"><span class="menu-label">접수 일정 달력</span><span class="menu-sub" id="menuCalendarSub">접수 시작·마감 일정</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
-  <button type="button" class="menu-item" data-menu-go="condition">
-    <span class="menu-dot" aria-hidden="true"></span>
+  <button type="button" class="menu-item" style="--i:5" data-menu-go="condition">
     <span class="menu-text"><span class="menu-label">내 조건 설정</span><span class="menu-sub">신청 가능성 표시 기준</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
@@ -5803,8 +5858,8 @@
     if (!el || el.hidden) return;
     flashOpened(el);
     var top = el.getBoundingClientRect().top, vh = window.innerHeight;
-    if (top >= 0 && top <= vh - 120) return; /* 시작이 이미 보임: 화면 그대로 */
-    scrollByDelta(top > vh - 120 ? top - (vh - 180) : top - 14);
+    if (top >= 68 && top <= vh - 120) return; /* 시작이 이미 보임: 화면 그대로 */
+    scrollByDelta(top > vh - 120 ? top - (vh - 180) : top - 76);
   }
   /* '결과 보기'처럼 목적지가 분명한 이동용: 이미 보이면 그대로,
      멀면 긴 부드러운 이동 대신 바로 가서 위쪽 맥락을 남기고 강조 */
@@ -7179,11 +7234,14 @@
 
   /* ---------- 우측 상단 메뉴 ---------- */
   var mainMenu = document.getElementById("mainMenu");
+  var menuScrim = document.getElementById("menuScrim");
   var menuBtns = document.querySelectorAll(".menu-btn");
   var lastMenuBtn = null;
   function setMenuOpen(open, btn) {
     if (btn) lastMenuBtn = btn;
     mainMenu.classList.toggle("is-open", open);
+    menuScrim.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
     mainMenu.setAttribute("aria-hidden", String(!open));
     menuBtns.forEach(function (b) {
       b.setAttribute("aria-expanded", String(open));
@@ -7202,7 +7260,7 @@
         item.classList.toggle("is-current", isCurrent);
         if (isCurrent) item.setAttribute("aria-current", "page");
         else item.removeAttribute("aria-current");
-        item.querySelector(".menu-chevron").textContent = isCurrent ? "✓" : "›";
+        item.querySelector(".menu-chevron").textContent = isCurrent ? "✓" : "";
       });
       document.getElementById("menuSavedSub").textContent =
         "★ 저장한 공고 " + document.getElementById("savedCount").textContent;
