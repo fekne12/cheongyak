@@ -6279,6 +6279,17 @@
     }
   }
 
+
+  /* 스와이프 전환 중 고정 바 겹침 방지: 하단 바·공유·맨위로 버튼은
+     전환이 끝날 때까지 숨겨 이전/새 화면 위에 겹쳐 보이지 않게 한다. */
+  body.step-swiping :is(.sticky-summary, .share-btn, .scroll-top-btn),
+  body.step-transitioning :is(.sticky-summary, .share-btn, .scroll-top-btn) {
+    opacity: 0 !important; pointer-events: none !important;
+    transition: opacity .12s ease !important;
+  }
+  body.step-transitioning .view:not([hidden]) > *:not(.view-top) {
+    will-change: transform, opacity;
+  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -11059,11 +11070,22 @@
     }
     if (reduceMotion.matches || !children.length) { finishStep(); return; }
     stepTransitioning = true;
-    setStepTransform(children, (dir < 0 ? -44 : 44), 0.25, "none");
+    setStepTransform(children, (dir < 0 ? -28 : 28), 0.85, "none");
     void (toEl && toEl.offsetWidth);
-    setStepTransform(children, 0, 1,
-      "transform .25s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.2, .8, .2, 1)");
-    setTimeout(finishStep, 260);
+    /* 다음 프레임에 전환을 시작해 초기 위치가 먼저 그려지게 하고,
+       타이머로 끊지 않고 transitionend 뒤 한 프레임 쉬어 정리한다. */
+    window.requestAnimationFrame(function () {
+      setStepTransform(children, 0, 1,
+        "transform .25s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.2, .8, .2, 1)");
+    });
+    var finished = false;
+    function finishOnce() {
+      if (finished) return;
+      finished = true;
+      window.requestAnimationFrame(finishStep);
+    }
+    if (children[0]) children[0].addEventListener("transitionend", finishOnce, { once: true });
+    setTimeout(finishOnce, 340);
   }
   function goToStep(view, idx, dir, keepPosition) {
     if (!stepViews[view]) return;
@@ -11223,7 +11245,7 @@
        제스처 판정만 하고, 넘어갈 때는 시트 움직임만 남긴다. */
     if (viewEl && !isMobileConditionSheet(currentView)) {
       setStepTransform(stepChildren(viewEl), effective,
-        1 - Math.min(Math.abs(effective) / window.innerWidth, 0.3), "none");
+        1 - Math.min(Math.abs(effective) / window.innerWidth, 0.15), "none");
     }
   }
   function onStepPointerEnd(e) {
