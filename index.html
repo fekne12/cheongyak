@@ -4842,6 +4842,86 @@
       0 8px 20px rgba(29, 29, 31, .08),
       0 0 0 4px rgba(221, 124, 29, .16);
   }
+
+  /* ---------- 용어 팝업 · 카드 공유 · 내 조건 URL 복사 ---------- */
+  .term-link {
+    position: relative; z-index: 2; border: 0; background: none; padding: 0;
+    font: inherit; color: inherit; font-weight: 850; cursor: pointer;
+    text-decoration: underline dotted rgba(173,84,15,.55);
+    text-underline-offset: 3px;
+  }
+  .term-link:hover { color: #ad540f; }
+  .term-chip {
+    position: relative; z-index: 2; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; padding: 4px 9px; white-space: nowrap;
+    background: #fdf0e2; color: #ad540f;
+  }
+  .term-chip:hover { background: #f7e3cf; }
+  .term-backdrop {
+    position: fixed; inset: 0; z-index: 80; display: grid;
+    place-items: end center; padding: 16px;
+    padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: rgba(29,29,31,.34);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    backdrop-filter: blur(10px) saturate(1.15);
+  }
+  .term-backdrop[hidden] { display: none; }
+  .term-popup {
+    position: relative; width: min(520px, 100%); max-height: 82dvh; overflow-y: auto;
+    background: #fff; border-radius: 26px; padding: 24px 24px 22px;
+    box-shadow: 0 24px 64px rgba(29,29,31,.28); overscroll-behavior: contain;
+  }
+  @media (min-width: 720px) { .term-backdrop { place-items: center; } }
+  .term-popup-close {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    border: 0; border-radius: 50%; background: #f5f5f7; color: #424245;
+    font-size: 17px; font-weight: 800; display: grid; place-items: center;
+  }
+  .term-popup-kind { font-size: 12.5px; font-weight: 900; color: #ad540f; }
+  .term-popup h3 { margin: 5px 44px 0 0; font-size: 21px; font-weight: 850; color: #1d1d1f; }
+  .term-popup p { margin: 12px 0 0; font-size: 14.5px; line-height: 1.65; color: #424245; word-break: keep-all; }
+  .card-share-btn {
+    position: relative; z-index: 2; flex: none; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border-radius: 999px; background: rgba(255,255,255,.92); color: #6e6e73;
+    font-size: 12.5px; font-weight: 850; padding: 8px 12px; min-height: 36px;
+    box-shadow: 0 1px 3px rgba(29,29,31,.08); white-space: nowrap;
+  }
+  .card-share-btn:hover { color: #ad540f; background: #fff; }
+  .notice-share-btn { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
+  @media (max-width: 640px) { .notice-share-btn { width: 34px; height: 34px; } }
+  .policy-card-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .policy-card-wrap > .policy-card { flex: 1; width: 100%; }
+  .policy-card-wrap > .card-share-btn { align-self: flex-end; color: #004ea2; }
+  .program-row-wrap { position: relative; }
+  .program-row-wrap > .program-row { width: 100%; padding-bottom: 48px; }
+  .program-row-wrap > .card-share-btn { position: absolute; right: 12px; bottom: 10px; color: #004ea2; }
+  .detail-share { border: 0; background: #fdf0e2; color: #ad540f; cursor: pointer; font: inherit; }
+  .detail-share:hover { background: #f7e3cf; }
+  .rc-share-btn {
+    border: 1.5px solid rgba(0,78,162,.35); background: rgba(255,255,255,.85);
+    color: #004ea2; border-radius: 999px; padding: 8px 13px;
+    font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .rc-share-btn:hover { background: #fff; }
+  .condition-copy-url {
+    display: flex; width: 100%; align-items: center; justify-content: center; gap: 7px;
+    margin-top: 10px; border: 0; border-radius: 16px; padding: 14px 16px;
+    background: #f5f5f7; color: #424245; font-size: 15px; font-weight: 850; cursor: pointer;
+  }
+  .condition-copy-url:hover:not(:disabled) { background: #efeff1; }
+  .condition-copy-url:disabled { opacity: .45; cursor: default; }
+  .condition-copy-note { margin: 8px 2px 0; font-size: 12.5px; line-height: 1.55; color: #86868b; }
+  .share-toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 8px); z-index: 90; max-width: min(92vw, 520px);
+    background: rgba(29,29,31,.92); color: #fff; border-radius: 999px;
+    padding: 11px 18px; font-size: 13.5px; font-weight: 800; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+    word-break: break-all;
+  }
+  .share-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -5256,6 +5336,8 @@
         </div>
 
         <div class="derived" id="derivedBox"></div>
+        <button type="button" class="condition-copy-url" id="conditionCopyUrlBtn" disabled>내 조건 URL로 복사</button>
+        <p class="condition-copy-note">복사한 주소를 다른 기기에서 열면 지금 조건이 그대로 적용돼요. 조건이 주소에 들어가니 아는 사람에게만 보내세요.</p>
         <button type="button" class="condition-done" id="conditionDoneBtn">조건 없이 공고 보기</button>
       </div>
     </section>
@@ -5272,7 +5354,6 @@
     <p class="search-hint" id="searchHint"></p>
       <div class="summary-bar" id="summaryBar"></div>
       <div id="resultCards"></div>
-      <div class="ad-slot">광고 영역 (시제품)</div>
     </section>
   </div>
   </div>
@@ -5328,6 +5409,17 @@
     <div id="noticeDetailContent"></div>
   </section>
 </div>
+
+<div class="term-backdrop" id="termBackdrop" hidden>
+  <section class="term-popup" role="dialog" aria-modal="true" aria-labelledby="termPopupTitle">
+    <button type="button" class="term-popup-close" id="termPopupClose" aria-label="용어 설명 닫기">✕</button>
+    <div class="term-popup-kind" id="termPopupKind"></div>
+    <h3 id="termPopupTitle"></h3>
+    <p id="termPopupBody"></p>
+  </section>
+</div>
+
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 
 <div class="sticky-summary">
   <div class="counts" id="stickyCounts"></div>
@@ -5413,6 +5505,51 @@
         JSON.stringify({ conditionSet: true, state: state }));
     } catch (e) { /* 저장 실패해도 화면 동작은 그대로 */ }
   }
+  /* 내 조건 URL 복사: 조건을 주소 해시에 담아 다른 기기·브라우저에서도
+     같은 조건으로 열리게 한다. 주소로 들어온 조건은 저장된 조건보다 먼저다 */
+  var CONDITION_STRING_VALUES = {
+    marital: ["single", "soon", "married"],
+    housing: ["none", "bunyang", "own"],
+    residence: ["wolse", "jeonse", "own", "parents"],
+    history: ["none", "yes"],
+    tax5: ["yes", "no"]
+  };
+  var CONDITION_NUMBER_RANGES = {
+    age: [15, 80], marriageYears: [0, 40], incomeSelf: [0, 100000],
+    incomeSpouse: [0, 100000], assets: [0, 1000000], children: [0, 10],
+    bankbookMonths: [0, 600], nohouseYears: [0, 60]
+  };
+  function encodeConditionParam() {
+    var json = JSON.stringify(state);
+    var b64 = window.btoa(unescape(encodeURIComponent(json)));
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function conditionShareUrl() {
+    return "https://cheongyakhannune.kr/#/condition?c=" + encodeConditionParam();
+  }
+  (function applyConditionFromUrl() {
+    var m = (window.location.hash || "").match(/[?&]c=([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    try {
+      var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var parsed = JSON.parse(decodeURIComponent(escape(window.atob(b64))));
+      if (!parsed || typeof parsed !== "object") return;
+      Object.keys(state).forEach(function (k) {
+        var v = parsed[k];
+        if (CONDITION_NUMBER_RANGES[k]) {
+          if (typeof v === "number" && isFinite(v)) {
+            var range = CONDITION_NUMBER_RANGES[k];
+            state[k] = Math.min(range[1], Math.max(range[0], v));
+          }
+        } else if (CONDITION_STRING_VALUES[k]) {
+          if (CONDITION_STRING_VALUES[k].indexOf(v) !== -1) state[k] = v;
+        }
+      });
+      conditionSet = true;
+      persistCondition();
+    } catch (e) { /* 주소가 깨졌으면 저장된 조건 그대로 쓴다 */ }
+  })();
 
   var presets = {
     newlywed: { age: 31, marital: "married", marriageYears: 2, incomeSelf: 4200, incomeSpouse: 3200, assets: 18000, housing: "none", residence: "jeonse", children: 0, bankbookMonths: 60, nohouseYears: 3, history: "none", tax5: "yes" },
@@ -6903,6 +7040,99 @@
     if (diff <= 7) return { diff: diff, label: "D-" + diff, cls: "tag-soon", urgent: false };
     return { diff: diff, label: "D-" + diff, cls: "", urgent: false };
   }
+  /* 공고 태그를 누르면 뜨는 용어 설명. 아래 청약 용어 설명과 같은 내용의 요약이다 */
+  var TERM_DEFS = {
+    haengbok: { name: "행복주택", kind: "빌려 사는 집", body: "청년·신혼부부·대학생처럼 젊은 층을 위해 지은 공공임대예요. 주변 시세의 60~80% 임대료로 빌려 살고, 신혼부부는 자녀가 있으면 최장 14년까지 살 수 있어요. 내 집이 되지는 않습니다." },
+    heemang: { name: "신혼희망타운", kind: "기존 승인 단지만", body: "신혼부부 전용 단지로 공공분양과 행복주택이 함께 있어요. 신규 승인이 없어 사실상 종료 수순이라 지금 공고는 이미 승인된 기존 단지만이에요. 분양은 전용 60㎡ 이하이고, 분양가가 총자산 기준을 넘는 단지는 수익공유형 모기지에 의무 가입해 팔 때 시세차익 일부를 기금과 나눠요." },
+    gonggongImdae: { name: "공공임대", kind: "빌려 사는 집 (넓은 말)", body: "나라·LH·SH·GH 같은 공공기관이 시세보다 싸게 빌려주는 집 전체를 부르는 말이에요. 행복주택·국민임대·영구임대·매입임대가 모두 공공임대의 종류입니다." },
+    gukmin: { name: "국민임대", kind: "빌려 사는 집", body: "소득이 낮은 무주택 가구를 위한 임대예요. 시세의 60~80% 수준으로 최장 30년까지 오래 빌려 살 수 있어요. 분양으로 바뀌지는 않습니다." },
+    yeonggu: { name: "영구임대", kind: "빌려 사는 집", body: "기초생활수급자·고령자 등 가장 도움이 필요한 분을 위한 임대예요. 임대료가 가장 싸고, 자격을 유지하면 사실상 계속 살 수 있어요." },
+    tonghap: { name: "통합공공임대", kind: "빌려 사는 집", body: "영구·국민·행복주택으로 나뉘어 있던 임대를 하나로 합친 새 방식이에요. 소득에 따라 임대료가 달라지고, 청년·신혼부부도 신청할 수 있어요." },
+    maeip: { name: "매입임대", kind: "빌려 사는 집", body: "LH·SH·GH가 이미 지어진 빌라·오피스텔을 사들여 청년·신혼부부에게 싸게 빌려주는 집이에요. 청년용, 신혼·신생아용으로 나뉘고, 전세형(Ⅱ)은 보증금이 큰 대신 월세가 거의 없어요." },
+    janggiJeonse: { name: "장기전세 · 미리내집", kind: "전세로 빌려 사는 집", body: "서울 SH의 전세형 임대예요. 월세 없이 전세보증금만 내고 최장 20년 살아요. 미리내집은 신혼부부용 장기전세로, 아이를 낳으면 거주 기간이 늘고 나중에 그 집을 시세보다 싸게 살 기회도 생겨요." },
+    gonggongBunyang: { name: "공공분양", kind: "사서 내 집", body: "LH·SH·GH가 지어 시세보다 싸게 파는 집이에요. 당첨되면 분양가를 내고 내 집이 됩니다. 청년·신혼부부·생애최초 같은 특별공급 물량이 따로 있어요." },
+    newHome: { name: "뉴:홈", kind: "새 공공분양 세 유형", body: "신혼희망타운 뒤를 잇는 공공분양이에요. 일반형은 바로 내 집이 되고 차익도 전부 내 것이에요. 나눔형은 더 싸게 사는 대신 처분할 때 공공주택사업자가 환매하고 손익을 나눠요. 선택형은 6년 빌려 산 뒤 분양받을지 고를 수 있어요. 유형마다 소득·자산 기준이 달라 공고문 확인이 필요해요." },
+    newbornTeuk: { name: "신생아 특별공급", kind: "2세 미만 자녀 가구", body: "공고일 현재 2세 미만 자녀(태아 포함)가 있는 무주택 가구를 위한 특별공급이에요. 뉴:홈 물량 중 일반형 20%·선택형 30%·나눔형 35%가 배정되고, 혼인 기간 요건은 없어요. 소득·자산 기준은 공고문을 확인하세요." },
+    teukgong: { name: "특별공급 (특공)", kind: "분양의 우선 물량", body: "분양 물량 중 신혼부부·생애최초·청년 등 정해진 대상에게 먼저 나눠주는 몫이에요. 일반공급과 경쟁 방식이 다르고, 평생 한 차례만 당첨될 수 있어요." },
+    yebi: { name: "예비입주자", kind: "대기 순번", body: "지금 빈집이 아니라, 빈집이 생기면 순서대로 들어갈 대기 순번을 뽑는 모집이에요. 입주까지 시간이 걸릴 수 있어요." },
+    wanhwa: { name: "입주자격완화", kind: "기준을 낮춘 공고", body: "신청이 적었던 단지가 소득·자산 기준을 낮춰 다시 모집하는 공고예요. 평소 기준에 조금 못 미쳤어도 신청할 수 있는 경우가 많아요." }
+  };
+  var TERM_PATTERNS = [
+    ["입주자격완화", "wanhwa"], ["자격완화", "wanhwa"],
+    ["뉴:홈", "newHome"], ["신혼희망타운", "heemang"],
+    ["신생아 특별공급", "newbornTeuk"], ["특별공급", "teukgong"],
+    ["통합공공임대", "tonghap"], ["장기전세", "janggiJeonse"],
+    ["미리내집", "janggiJeonse"], ["행복주택", "haengbok"],
+    ["매입임대", "maeip"], ["국민임대", "gukmin"], ["영구임대", "yeonggu"],
+    ["공공분양", "gonggongBunyang"], ["공공임대", "gonggongImdae"],
+    ["예비입주자", "yebi"]
+  ];
+  function termKeyForText(text) {
+    if (!text) return null;
+    for (var i = 0; i < TERM_PATTERNS.length; i++) {
+      if (text.indexOf(TERM_PATTERNS[i][0]) !== -1) return TERM_PATTERNS[i][1];
+    }
+    return null;
+  }
+  function detectedTermKeys(n, excludeKey) {
+    var hay = (n.title || "") + " " + (n.meta || "");
+    var keys = [];
+    TERM_PATTERNS.forEach(function (pair) {
+      if (pair[1] === excludeKey || keys.indexOf(pair[1]) !== -1) return;
+      /* 예비입주자는 거의 모든 공고에 있어 태그로 붙이면 시끄럽다 */
+      if (pair[1] === "yebi") return;
+      if (hay.indexOf(pair[0]) !== -1) keys.push(pair[1]);
+    });
+    return keys.slice(0, 2);
+  }
+  function termChipHtml(key) {
+    var def = TERM_DEFS[key];
+    if (!def) return "";
+    return '<button type="button" class="term-chip" data-term="' + key +
+      '" aria-label="' + escapeHtml(def.name) + ' 용어 설명 보기">' +
+      escapeHtml(def.name) + " ?</button>";
+  }
+  function termTypeHtml(n) {
+    var label = n.type === "분양" ? "민간 분양" : n.type;
+    var key = termKeyForText(label);
+    if (!key) return escapeHtml(label);
+    return '<button type="button" class="term-link" data-term="' + key +
+      '" aria-label="' + escapeHtml(label) + ' 용어 설명 보기">' +
+      escapeHtml(label) + "</button>";
+  }
+  var termReturnFocus = null;
+  function openTermPopup(key, trigger) {
+    var def = TERM_DEFS[key];
+    if (!def) return;
+    termReturnFocus = trigger || document.activeElement;
+    document.getElementById("termPopupKind").textContent = def.kind;
+    document.getElementById("termPopupTitle").textContent = def.name;
+    document.getElementById("termPopupBody").textContent = def.body;
+    document.getElementById("termBackdrop").hidden = false;
+    document.getElementById("termPopupClose").focus();
+  }
+  function closeTermPopup() {
+    var backdrop = document.getElementById("termBackdrop");
+    if (backdrop.hidden) return;
+    backdrop.hidden = true;
+    if (termReturnFocus && termReturnFocus.focus) {
+      try { termReturnFocus.focus({ preventScroll: true }); }
+      catch (e) { termReturnFocus.focus(); }
+    }
+    termReturnFocus = null;
+  }
+  var SHARE_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7 4.5-4 4.5 4"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>';
+  function noticeShareBtnHtml(n, withLabel) {
+    return '<button type="button" class="card-share-btn' + (withLabel ? "" : " notice-share-btn") +
+      '" data-share-notice="' + escapeHtml(noticeId(n)) +
+      '" aria-label="' + escapeHtml(n.title) + ' 공유하기" title="이 공고 공유하기">' +
+      SHARE_ICON_SVG + (withLabel ? "<span>공유</span>" : "") + "</button>";
+  }
+  function policyShareBtnHtml(id, name) {
+    return '<button type="button" class="card-share-btn" data-share-policy="' +
+      escapeHtml(id) + '" aria-label="' + escapeHtml(name) + ' 공유하기" title="이 정책 공유하기">' +
+      SHARE_ICON_SVG + "<span>공유</span></button>";
+  }
   function noticeTags(n) {
     var tags = [];
     if (isNewNotice(n)) tags.push('<span class="n-tag tag-new">NEW</span>');
@@ -7262,7 +7492,7 @@
       ? " deadline-date " + (info.urgent ? "is-urgent" : "is-soon") : "";
     document.getElementById("noticeDetailContent").innerHTML =
       '<div class="detail-eyebrow">' + escapeHtml(n.agency) + " · " +
-        escapeHtml(n.type === "분양" ? "민간 분양" : n.type) + " · " +
+        termTypeHtml(n) + " · " +
         escapeHtml(n.region || "") + "</div>" +
       '<h3 id="noticeDetailTitle">' + escapeHtml(n.title) + "</h3>" +
       '<div class="detail-tags">' + noticeBadge(n) +
@@ -7270,6 +7500,7 @@
         (info ? '<span class="n-tag ' + (info.cls || "tag-soon") + '">' +
           (info.diff < 0 ? info.label : "마감까지 " + info.label.replace("마감 임박 ", "")) +
           "</span>" : "") +
+        detectedTermKeys(n, termKeyForText(n.type)).map(termChipHtml).join("") +
       "</div>" +
       '<div class="detail-grid">' +
         '<div class="detail-cell"><span class="d-label">세대수</span>' +
@@ -7296,6 +7527,8 @@
         '<button type="button" class="detail-fav" data-fav-id="' + escapeHtml(noticeId(n)) +
           '" aria-pressed="' + isSavedNotice(n) + '">' +
           (isSavedNotice(n) ? "★ 관심 저장됨" : "☆ 관심 공고 저장") + "</button>" +
+        '<button type="button" class="detail-fav detail-share" data-share-notice="' +
+          escapeHtml(noticeId(n)) + '">이 공고 공유하기</button>' +
         '<a class="detail-official" href="' + escapeHtml(n.url) +
           '" target="_blank" rel="noopener">공식 공고문 보기 ↗</a>' +
       "</div>";
@@ -7334,8 +7567,14 @@
       if (Date.now() < suppressDetailClickUntil) return;
       if (e.target === e.currentTarget) closeNoticeDetail();
     });
+  document.getElementById("termPopupClose")
+    .addEventListener("click", closeTermPopup);
+  document.getElementById("termBackdrop")
+    .addEventListener("click", function (e) {
+      if (e.target === e.currentTarget) closeTermPopup();
+    });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeNoticeDetail();
+    if (e.key === "Escape") { closeTermPopup(); closeNoticeDetail(); }
   });
   /* 공고 줄·달력 일정 클릭은 상세 요약으로, 별 버튼은 관심 저장으로.
      목록이 다시 그려져도 동작하도록 문서 전체에서 한 번만 연결한다.
@@ -7369,6 +7608,51 @@
   document.addEventListener("pointercancel", function () { detailTap = null; },
     { passive: true });
   document.addEventListener("click", function (e) {
+    var termBtn = e.target.closest ? e.target.closest("[data-term]") : null;
+    if (termBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      openTermPopup(termBtn.getAttribute("data-term"), termBtn);
+      return;
+    }
+    var shareNoticeBtn = e.target.closest ? e.target.closest("[data-share-notice]") : null;
+    if (shareNoticeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var sn = findNoticeById(shareNoticeBtn.getAttribute("data-share-notice"));
+      if (sn) {
+        shareContent(sn.title,
+          sn.agency + " " + (sn.type === "분양" ? "민간 분양" : sn.type) + " · " +
+            (sn.region || "") + (sn.deadline ? " · 마감 " + sn.deadline : "") +
+            "\n청년·신혼 청약 한눈에에서 확인하세요",
+          "https://cheongyakhannune.kr/#/notice/" + encodeURIComponent(noticeId(sn)));
+      }
+      return;
+    }
+    var sharePolicyBtn = e.target.closest ? e.target.closest("[data-share-policy]") : null;
+    if (sharePolicyBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var pid = sharePolicyBtn.getAttribute("data-share-policy");
+      var prog = programs.filter(function (pr) { return pr.id === pid; })[0];
+      if (prog) {
+        shareContent(prog.name,
+          prog.benefit + "\n청년·신혼 청약 한눈에에서 확인하세요",
+          "https://cheongyakhannune.kr/#/policy/" + encodeURIComponent(pid));
+      }
+      return;
+    }
+    var shareRegionBtn = e.target.closest ? e.target.closest("[data-share-region]") : null;
+    if (shareRegionBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var rName = shareRegionBtn.getAttribute("data-share-region");
+      shareContent(rName,
+        (shareRegionBtn.getAttribute("data-share-benefit") || "") +
+          "\n공식 페이지: " + (shareRegionBtn.getAttribute("data-share-url") || ""),
+        "https://cheongyakhannune.kr/#/region-policy/" + encodeURIComponent(rName));
+      return;
+    }
     var fav = e.target.closest ? e.target.closest("[data-fav-id]") : null;
     if (fav) {
       e.preventDefault();
@@ -7664,15 +7948,21 @@
   }
   function noticeRow(n) {
     var tags = noticeTags(n);
+    var termChips = detectedTermKeys(n, termKeyForText(n.type)).map(termChipHtml).join("");
+    if (termChips) {
+      tags = tags
+        ? tags.replace("</span>", termChips + "</span>")
+        : '<span class="n-tags">' + termChips + "</span>";
+    }
     return '<div class="notice-row' + (n.closed ? " is-closed" : "") + '">' +
       '<span class="n-title"><button type="button" class="n-title-btn" data-notice-detail="' +
         escapeHtml(noticeId(n)) + '" aria-label="' + escapeHtml(n.title) + ' 상세 요약 보기">' +
         escapeHtml(n.title) + '</button></span>' +
-      '<span class="n-side">' + noticeBadge(n) + favButtonHtml(n) +
+      '<span class="n-side">' + noticeBadge(n) + noticeShareBtnHtml(n, false) + favButtonHtml(n) +
         '<span class="n-arrow" aria-hidden="true">›</span></span>' +
       '<span class="n-meta">' +
       (tags || "") +
-      '<span><span class="n-type">' + n.agency + " " + (n.type === "분양" ? "민간 분양" : n.type) + '</span> · ' + n.region + '</span>' +
+      '<span><span class="n-type">' + n.agency + " " + termTypeHtml(n) + '</span> · ' + n.region + '</span>' +
       '<span><span class="n-status' + (n.closed ? " closed" : "") + '">● ' + n.status + '</span> · ' + noticeMetaHtml(n) + '</span>' +
       '<span class="n-basis"><b>' + (conditionSet ? "내 조건" : "판정 기준") + '</b> · ' + basisText[n.target] + '</span>' +
       '</span></div>';
@@ -7955,7 +8245,7 @@
         '<section class="policy-cat-body ' + (policyCatTints[cat] || "tint-blue") + '" id="policyCatBody' + catIdx + '" aria-label="' + cat + ' 정책 목록"' + (isOpen ? "" : " hidden") + '>' +
         '<div class="policy-cat-body-head"><h3>' + cat + '</h3>' + badges + '</div>' +
         '<div class="policy-cat-grid">' + items.map(function (x) {
-          return '<button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + x.p.id + '" aria-label="' + x.p.name + ' 상세와 공식 신청 페이지 보기">' +
+          return '<div class="policy-card-wrap"><button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + x.p.id + '" aria-label="' + x.p.name + ' 상세와 공식 신청 페이지 보기">' +
             (conditionSet
               ? '<span class="status-dot pill-' + x.status + '">' + statusText[x.status] + '</span>'
               : '<span class="status-dot pill-pending">조건 입력 전</span>') +
@@ -7963,7 +8253,8 @@
             '<span class="now-box"><span class="now-label' + (/공고 중|지금 신청/.test(x.p.nowLabel) ? " is-open" : "") + '">' + x.p.nowLabel + '</span>' +
             '<span class="now-text">' + x.p.nowText + '</span>' +
             '<span class="apply-period"' + (x.p.applyPeriod ? "" : ' aria-hidden="true"') + '>' +
-            (x.p.applyPeriod ? "<b>신청 기간</b>" + x.p.applyPeriod : "") + '</span></span></button>';
+            (x.p.applyPeriod ? "<b>신청 기간</b>" + x.p.applyPeriod : "") + '</span></span></button>' +
+            policyShareBtnHtml(x.p.id, x.p.name) + '</div>';
         }).join("") + '</div></section>';
       return { card: card, body: body };
     });
@@ -8026,6 +8317,7 @@
         (conditionSet
           ? '<span class="status-pill st-' + x.status + '">' + statusText[x.status] + '</span>'
           : '<span class="status-pill st-pending">조건 입력 전</span>') +
+        policyShareBtnHtml(x.p.id, x.p.name) +
         '<button type="button" class="detail-btn" data-detail="' + x.p.id + '" aria-expanded="' + isOpen + '" aria-controls="detail-' + x.p.id + '">' +
         '<span class="detail-label">' + (isOpen ? "접기" : "상세") + '</span>' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>' +
@@ -8061,6 +8353,7 @@
     });
     /* 지울 조건이 없을 때는 초기화 버튼을 비활성화한다 */
     document.getElementById("conditionResetBtn").disabled = !conditionSet;
+    document.getElementById("conditionCopyUrlBtn").disabled = !conditionSet;
     /* 초기화·입력으로 조건 유무가 바뀌면 완료 버튼 문구도 바로 바꾼다 */
     updateConditionDoneLabel();
     document.getElementById("homeConditionTitle").textContent =
@@ -8920,9 +9213,19 @@
       document.getElementById("unifiedSearchInput").value = lastUnifiedQuery;
       renderUnifiedResults(lastUnifiedQuery);
       showView("search");
-    } else if (h === "#/cheongyak") showView("cheongyak");
+    } else if (h.indexOf("#/notice/") === 0) {
+      showView("cheongyak", false);
+      openNoticeDetail(decodeURIComponent(h.slice(9)), null);
+    }
+    else if (h.indexOf("#/policy/") === 0) gotoCard(decodeURIComponent(h.slice(9)));
+    else if (h.indexOf("#/region-policy/") === 0) {
+      showView("policy", false);
+      var regionSection = document.querySelector(".region-policy");
+      if (regionSection) goToStart(regionSection);
+    }
+    else if (h === "#/cheongyak") showView("cheongyak");
     else if (h === "#/policy") showView("policy");
-    else if (h === "#/condition") { conditionOrigin = "home"; showView("condition"); }
+    else if (h.indexOf("#/condition") === 0) { conditionOrigin = "home"; showView("condition"); }
     else showView("home");
   });
 
@@ -8985,7 +9288,7 @@
     html += matchedPrograms.length
       ? '<div class="notice-list">' + matchedPrograms.map(function (pr) {
           var st = lastStatus[pr.id] || "check";
-          return '<button type="button" class="program-row" data-program-go="' + pr.id + '">' +
+          return '<div class="program-row-wrap"><button type="button" class="program-row" data-program-go="' + pr.id + '">' +
             '<span class="n-title">' + pr.name + '</span>' +
             '<span class="n-side">' + (conditionSet
               ? '<span class="notice-badge nb-' + st + '">' + statusText[st] + "</span>"
@@ -8993,7 +9296,8 @@
             '<span class="n-arrow" aria-hidden="true">›</span></span>' +
             '<span class="n-meta"><span><span class="n-type">' + pr.category + "</span> · " + pr.benefit + "</span>" +
             "<span>" + pr.nowLabel + " · " + pr.nowText +
-            (pr.applyPeriod ? " · 신청 기간 " + pr.applyPeriod : "") + "</span></span></button>";
+            (pr.applyPeriod ? " · 신청 기간 " + pr.applyPeriod : "") + "</span></span></button>" +
+            policyShareBtnHtml(pr.id, pr.name) + "</div>";
         }).join("") + "</div>"
       : emptySoftHtml({
           compact: true, blue: true,
@@ -9297,7 +9601,7 @@
         html += '<div class="policy-search-group ' + (policyCatTints[cat] || "tint-blue") + '"><h4>' + cat + '<span>' + items.length + '개</span></h4>' +
           '<div class="policy-cat-grid">' + items.map(function (pr) {
             var st = lastStatus[pr.id] || "check";
-            return '<button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + pr.id +
+            return '<div class="policy-card-wrap"><button type="button" class="policy-card ' + (policyCatTints[cat] || "tint-blue") + '" data-goto="' + pr.id +
               '" aria-label="' + pr.name + ' 상세와 공식 신청 페이지 보기">' +
               (conditionSet
                 ? '<span class="status-dot pill-' + st + '">' + statusText[st] + '</span>'
@@ -9307,7 +9611,8 @@
               (/공고 중|지금 신청/.test(pr.nowLabel) ? " is-open" : "") + '">' + pr.nowLabel + '</span>' +
               '<span class="now-text">' + pr.nowText + '</span>' +
               '<span class="apply-period"' + (pr.applyPeriod ? "" : ' aria-hidden="true"') + '>' +
-              (pr.applyPeriod ? "<b>신청 기간</b>" + pr.applyPeriod : "") + '</span></span></button>';
+              (pr.applyPeriod ? "<b>신청 기간</b>" + pr.applyPeriod : "") + '</span></span></button>' +
+              policyShareBtnHtml(pr.id, pr.name) + '</div>';
           }).join("") + '</div></div>';
       });
     }
@@ -9500,7 +9805,7 @@
      못 여는 안드로이드에서는 시스템 공유 창으로 넘기고, 그래도
      안 되는 환경에서만 주소를 복사해 준다. 복사도 안 되면 버튼에
      주소를 그대로 보여준다 */
-  var SITE_URL = "http://cheongyakhannune.kr/";
+  var SITE_URL = "https://cheongyakhannune.kr/";
   var shareBtn = document.getElementById("shareBtn");
   var shareLabel = document.getElementById("shareLabel");
   var shareFeedbackTimer = null;
@@ -9515,10 +9820,21 @@
       shareBtn.classList.remove("is-feedback", "is-url");
     }, isUrl ? 4000 : 1600);
   }
-  function copySiteUrl() {
+  var shareToastTimer = null;
+  function showShareToast(text) {
+    var toast = document.getElementById("shareToast");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    if (shareToastTimer) clearTimeout(shareToastTimer);
+    shareToastTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 2600);
+  }
+  function copyText(text) {
     function legacyCopy() {
       var ta = document.createElement("textarea");
-      ta.value = SITE_URL;
+      ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
@@ -9530,13 +9846,61 @@
       return ok;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(SITE_URL).then(
+      return navigator.clipboard.writeText(text).then(
         function () { return true; },
         function () { return legacyCopy(); }
       );
     }
     return Promise.resolve(legacyCopy());
   }
+  function copySiteUrl() { return copyText(SITE_URL); }
+  /* 카드 공유: 기본 공유 창(카톡 등)을 먼저 열고, 안 되면 링크를 복사한다 */
+  function shareContent(title, text, url) {
+    var shareData = { title: title, text: text, url: url };
+    function copyFallback() {
+      copyText(url).then(function (ok) {
+        showShareToast(ok ? "공유 링크가 복사됐어요" : url);
+      });
+    }
+    function androidShareFallback() {
+      if (!/Android/i.test(navigator.userAgent || "")) return false;
+      var body = title + "\n" + text + "\n" + url;
+      var intent = "intent:#Intent;action=android.intent.action.SEND;type=text/plain;" +
+        "S.android.intent.extra.SUBJECT=" + encodeURIComponent(title) + ";" +
+        "S.android.intent.extra.TEXT=" + encodeURIComponent(body) + ";end";
+      var opened = false;
+      function markOpened() { opened = true; }
+      document.addEventListener("visibilitychange", markOpened, { once: true });
+      window.addEventListener("pagehide", markOpened, { once: true });
+      window.location.href = intent;
+      window.setTimeout(function () {
+        document.removeEventListener("visibilitychange", markOpened);
+        window.removeEventListener("pagehide", markOpened);
+        if (!opened && !document.hidden) copyFallback();
+      }, 1400);
+      return true;
+    }
+    var canWebShare = !!navigator.share &&
+      (!navigator.canShare || navigator.canShare(shareData));
+    if (canWebShare) {
+      navigator.share(shareData).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        if (!androidShareFallback()) copyFallback();
+      });
+    } else if (!androidShareFallback()) {
+      copyFallback();
+    }
+  }
+  document.getElementById("conditionCopyUrlBtn")
+    .addEventListener("click", function () {
+      if (!conditionSet) return;
+      var url = conditionShareUrl();
+      copyText(url).then(function (ok) {
+        showShareToast(ok
+          ? "내 조건 URL이 복사됐어요. 다른 기기에서 열면 조건이 적용돼요"
+          : url);
+      });
+    });
   if (shareBtn) {
     shareBtn.addEventListener("click", function () {
       var shareData = {
@@ -9587,9 +9951,19 @@
   render();
   (function () {
     var h = window.location.hash || "";
-    if (h === "#/cheongyak") showView("cheongyak", false);
+    if (h.indexOf("#/notice/") === 0) {
+      showView("cheongyak", false);
+      openNoticeDetail(decodeURIComponent(h.slice(9)), null);
+    }
+    else if (h.indexOf("#/policy/") === 0) gotoCard(decodeURIComponent(h.slice(9)));
+    else if (h.indexOf("#/region-policy/") === 0) {
+      showView("policy", false);
+      var regionSection = document.querySelector(".region-policy");
+      if (regionSection) goToStart(regionSection);
+    }
+    else if (h === "#/cheongyak") showView("cheongyak", false);
     else if (h === "#/policy") showView("policy", false);
-    else if (h === "#/condition") { conditionOrigin = "home"; showView("condition", false); }
+    else if (h.indexOf("#/condition") === 0) { conditionOrigin = "home"; showView("condition", false); }
     else if (h.indexOf("#/search/") === 0 && h.length > 9) {
       lastUnifiedQuery = decodeURIComponent(h.slice(9));
       document.getElementById("homeSearchInput").value = lastUnifiedQuery;
@@ -9862,7 +10236,10 @@
       '<p class="rc-who">' + x.who + '</p>' +
       '<p class="rc-when"><b>신청 기간</b> ' + x.when + '</p>' +
       '<div class="rc-actions"><a href="' + x.url + '" target="_blank" rel="noopener">공식 페이지에서 확인</a>' +
-      '<button type="button" class="rc-detail-btn" data-region-detail="' + encodedKey + '" aria-expanded="' + isOpen + '" aria-controls="' + detailId + '">' + (isOpen ? "접기" : "상세") + '</button></div>' +
+      '<button type="button" class="rc-detail-btn" data-region-detail="' + encodedKey + '" aria-expanded="' + isOpen + '" aria-controls="' + detailId + '">' + (isOpen ? "접기" : "상세") + '</button>' +
+      '<button type="button" class="rc-share-btn" data-share-region="' + x.name.replace(/"/g, "&quot;") +
+      '" data-share-benefit="' + String(x.benefit || "").replace(/"/g, "&quot;") +
+      '" data-share-url="' + x.url + '">공유</button></div>' +
       '<div class="rc-detail" id="' + detailId + '"' + (isOpen ? "" : " hidden") + '>' + detailBody + '</div></article>';
   }
   function regionNotice(name) {
