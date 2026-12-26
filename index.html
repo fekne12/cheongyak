@@ -2887,16 +2887,9 @@
   }
   /* 지금 할 차례만 파트 색으로 강조한다 */
   .start-steps li:first-child { background: var(--step-soft); color: var(--step-accent); }
-  /* 조건을 이미 정했으면 1번은 체크로 바뀌고 2번이 강조된다 */
+  /* 조건을 이미 정했으면 2번이 강조된다 */
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:first-child {
     background: transparent; color: #86868b;
-  }
-  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:first-child .step-num {
-    background: #0a7a43; color: transparent;
-  }
-  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:first-child .step-num::after {
-     position: absolute; inset: 0; display: grid; place-items: center;
-    color: #fff; font-weight: 900;
   }
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2) {
     background: var(--step-soft); color: var(--step-accent);
@@ -3020,9 +3013,6 @@
   }
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2) .step-num {
     background: var(--step-accent); color: #fff;
-  }
-  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:first-child .step-num::after {
-    font-size: 12.5px;
   }
 
   /* 조건 입력 그룹 번호도 접힌 그룹까지 모두 채워
@@ -3222,7 +3212,7 @@
     color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer;
   }
   /* 지금 단계만 파트 색으로 채우고, 나머지는 회색으로 되돌린다.
-     조건을 이미 정한 1번의 초록 체크는 그대로 남긴다 */
+     완료한 단계도 번호는 그대로 둔다 */
   body #viewCheongyak .start-steps.has-current li:not(.is-current),
   body #viewPolicy .start-steps.has-current li:not(.is-current) {
     background: transparent; color: #424245; font-weight: 750;
@@ -3240,10 +3230,6 @@
   body #viewCheongyak .start-steps.has-current li.is-current .step-num,
   body #viewPolicy .start-steps.has-current li.is-current .step-num {
     background: var(--step-accent); color: #fff;
-  }
-  body.condition-set #viewCheongyak .start-steps.has-current li:first-child.is-current .step-num,
-  body.condition-set #viewPolicy .start-steps.has-current li:first-child.is-current .step-num {
-    background: #0a7a43; color: transparent;
   }
   .start-steps li { transition: background-color .25s ease, color .25s ease; }
   
@@ -3372,7 +3358,7 @@
      바뀌지 않는다. 청약·정책 화면에 들어온 순간 이미 고른 1번은
      완료로, 지금 보고 있는 3번이 현재 단계로 표시된다 —
      내 조건(2번)이 현재처럼 보이지 않게 한다.
-     완료된 단계도 번호는 그대로 두고 초록 원으로만 표시한다 */
+     완료된 단계도 번호는 그대로 둔다 */
   .start-steps li { white-space: normal; }
   .start-steps .step-static {
     display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -3451,9 +3437,8 @@
       min-height: calc(1.65em * 2);
     }
   }
-  /* 현재 단계만 파트 색으로 채운다. 이미 고른 1번과 조건을 이미
-     정한 2번은 현재가 아닐 때 초록 번호로만 완료를 표시하고,
-     칸 배경까지 물들거나 번호가 체크로 바뀌지 않게 한다 */
+  /* 현재 단계만 파트 색으로 채운다. 완료한 단계도 번호는
+     그대로 두고, 칸 배경까지 물들지 않게 한다 */
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li,
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) { font-weight: 750;
   }
@@ -3472,7 +3457,7 @@
      조건(2번)을 정하지 않은 채 3번(공고·정책 보기)에 와 있으면,
      2번 칸 전체를 회색으로 죽이고 번호 자리에 회색 ✕를 띄워
      아직 안 했다는 게 바로 보이게 한다. 조건을 정하면 위 규칙대로
-     초록 번호(완료)로 돌아오고, 2번 화면에 들어가 있는 동안이나
+     숫자 2로 돌아오고, 2번 화면에 들어가 있는 동안이나
      첫 화면(아직 건너뛰기 전)에서는 ✕를 띄우지 않는다.
      칸은 그대로 눌러서 조건을 정하러 갈 수 있다 */
   body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
@@ -3484,43 +3469,6 @@
   body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
     .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) .step-num::after { position: absolute; inset: 0;
     display: grid; place-items: center; font-size: 11.5px; font-weight: 900; line-height: 1;
-  }
-  /* 완료한 단계는 번호 대신 초록 원에 흰 체크만:
-     1번은 청약·정책에 들어온 순간부터, 2번은 조건을 정한 뒤부터.
-     안 한 2번의 회색 ✕와 짝을 이뤄 한눈에 갈린다.
-     앞선 has-current 규칙이 완료 번호 색을 흰색으로 되돌려
-     숫자가 체크와 겹쳐 보였으므로, 그 규칙과 같은 선택자로
-     다시 덮고 숫자 글자 자체도 지워 체크만 남긴다 */
-  body :is(#viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li.is-done:not(.is-current) .step-num,
-  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li.is-done:not(.is-current) .step-num,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li.is-done:not(.is-current) .step-num,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps li:nth-child(2):not(.is-current) .step-num,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li:nth-child(2):not(.is-current) .step-num {
-    background: #0a7a43; color: transparent; border: 0;
-    -webkit-text-fill-color: transparent; font-size: 0;
-  }
-  body :is(#viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li.is-done:not(.is-current) .step-num::after,
-  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li.is-done:not(.is-current) .step-num::after,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li.is-done:not(.is-current) .step-num::after,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps li:nth-child(2):not(.is-current) .step-num::after,
-  body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps.has-current li:nth-child(2):not(.is-current) .step-num::after {
-    /* 글자 ✓는 작은 원에서 뭉개져 보이므로, 흰 테두리 두 변을
-       45도 돌려 체크 모양을 직접 그린다 */
-    content: ""; position: absolute; display: block;
-    left: 50%; top: 50%; width: 27%; height: 50%;
-    border: solid #fff; border-width: 0 2.4px 2.4px 0;
-    border-radius: 1px;
-    transform: translate(-50%, -58%) rotate(45deg);
   }
   /* ---------- 스크롤 중에는 순서 바를 비운다 ----------
      순서 바는 상단바 아래에 붙어 따라오느라 그 아래로 지나가는
@@ -4150,7 +4098,7 @@
     color: var(--body-text) !important;
   }
 
-  /* 순서 바: 현재 단계만 네이비 번호, 완료도 네이비 체크 */
+  /* 순서 바: 현재 단계만 진한 번호 */
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li,
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) {
     background: transparent;
@@ -6027,7 +5975,7 @@
   .detail-actions .detail-cal { white-space: nowrap; }
 
   /* 순서 바 2번: 조건 없이 바로 들어와도 빨간 ✕로 겁주지 않는다.
-     아직 안 한 단계는 회색 번호 그대로 두고, 완료만 체크로 갈린다. */
+     아직 안 한 단계는 회색 번호 그대로 두고, 번호는 그대로 둔다. */
   body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
     .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) {
     background: transparent;
@@ -6884,34 +6832,10 @@
     }
   }
 
-  /* ---------- 순서 바 숫자 복구 + 유리 투명도 하향 최종 ----------
-     완료 단계도 체크 대신 숫자를 그대로 보여주고 원 배경색만
-     초록으로 구분한다. 유리는 배경 0.38(스크롤 중 0.22)까지
-     낮춰 뒤 화면이 은은하게 비치게 한다. */
-  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li.is-done .step-num,
-  body.condition-set :is(#viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li:first-child .step-num {
-    font-size: 11.5px !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: #067647 !important;
-    border-color: #067647 !important;
-  }
-  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li.is-done .step-num::after,
-  body.condition-set :is(#viewCheongyak, #viewPolicy, #viewCondition)
-      .start-steps li:first-child .step-num::after {
-    content: none !important;
-  }
-  @media (max-width: 640px) {
-    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
-        .start-steps li.is-done .step-num,
-    body.condition-set :is(#viewCheongyak, #viewPolicy, #viewCondition)
-        .start-steps li:first-child .step-num {
-      font-size: 10.5px !important;
-    }
-  }
+  /* ---------- 유리 투명도 하향 최종 ----------
+     유리는 배경 0.38(스크롤 중 0.22)까지 낮춰 뒤 화면이
+     은은하게 비치게 한다. 순서 바 동그라미 색은 맨 아래
+     최종 통일 규칙이 맡는다. */
   body .view-top,
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps,
@@ -7059,11 +6983,11 @@
     55% { transform: translate3d(3px, 0, 0); }
     80% { transform: translate3d(-2px, 0, 0); }
   }
-  body :is(#viewCheongyak, #viewPolicy) .start-steps li.is-step-end-shaking {
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-step-end-shaking {
     animation: step-end-shake .25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @media (prefers-reduced-motion: reduce) {
-    body :is(#viewCheongyak, #viewPolicy) .start-steps li.is-step-end-shaking {
+    body :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-step-end-shaking {
       animation: none;
     }
   }
@@ -7143,7 +7067,7 @@
     <div class="home-steps-wrap">
       <ol class="start-steps" aria-label="시작 순서">
         <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
         <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
       </ol>
       <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
@@ -11856,7 +11780,20 @@
     });
   });
 
-  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
+  /* 첫 화면 순서 바 2번(내 조건 정하기)은 청약·정책을 고르기
+     전에도 바로 들어갈 수 있다. 스와이프와 같은 슬라이드로 간다 */
+  document.querySelectorAll("[data-home-step-go]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (currentView !== "home") return;
+      if (typeof slideToView === "function") {
+        slideToView("condition", 1, function () { openConditionForm(); });
+      } else {
+        openConditionForm();
+      }
+    });
+  });
+
+  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 3번을 눌러
      넘어가려 하면, 누른 단계 칸만 살짝 떨리고 알림이 잠깐 뜬다.
      다시 누르면 떨림과 알림 시간이 처음부터 다시 시작된다 */
   var homeStepAlert = document.getElementById("homeStepAlert");
@@ -12344,11 +12281,10 @@
       } else if (stepViews[conditionOrigin]) {
         returnFromCondition(false);
       } else {
-        /* 첫 화면에서 바로 조건을 쓰러 왔으면 3번은 첫 화면에서
-           청약·정책을 골라야 시작된다 */
-        stepTransition("condition", "home", 1, function () {
-          showView("home");
-        });
+        /* 첫 화면에서 바로 조건을 쓰러 왔으면 갈 3번이 아직 없다.
+           1번으로 강제 이동시키지 않고, 끝 단계처럼 살짝 저항하다
+           돌아오며 3번 칸 떨림과 안내만 보여준다 */
+        showConditionStepBlocked();
       }
     });
   });
@@ -12453,6 +12389,31 @@
     if (drag.fromTop) drag.fromTop.style.opacity = String(1 - progress);
     if (drag.toTop) drag.toTop.style.opacity = String(progress);
   }
+  function shakeStepEndItem(viewEl) {
+    var third = viewEl && viewEl.querySelector(".start-steps li:nth-child(3)");
+    if (!third || reduceMotion.matches) return;
+    third.classList.remove("is-step-end-shaking");
+    void third.offsetWidth;
+    third.classList.add("is-step-end-shaking");
+    window.setTimeout(function () {
+      third.classList.remove("is-step-end-shaking");
+    }, 300);
+  }
+  function showConditionStepBlocked() {
+    showShareToast("1번에서 청약이나 정책을 먼저 선택해 주세요");
+    var viewEl = document.getElementById("viewCondition");
+    if (reduceMotion.matches || stepTransitioning) {
+      shakeStepEndItem(viewEl);
+      return;
+    }
+    var drag = { dx: -90, dir: 1, blocked: true, needsChoice: false,
+      parkedTops: [] };
+    if (prepareRubberBand(drag)) {
+      window.requestAnimationFrame(function () { releaseRubberBand(drag); });
+    } else {
+      shakeStepEndItem(viewEl);
+    }
+  }
   function prepareRubberBand(drag) {
     var fromEl = document.getElementById(viewIds[currentView]);
     if (!fromEl) return false;
@@ -12503,22 +12464,20 @@
     stepTransitioning = false;
   }
   function releaseRubberBand(drag) {
-    if (!drag.fromEl) return;
+    if (drag.needsChoice) {
+      showShareToast("1번에서 청약이나 정책을 먼저 선택해 주세요");
+    }
+    if (!drag.fromEl) {
+      shakeStepEndItem(document.getElementById(viewIds[currentView]));
+      return;
+    }
     stepTransitioning = true;
     var fromEl = drag.fromEl;
-    var third = fromEl.querySelector(".start-steps li:nth-child(3)");
     fromEl.style.transition =
       "transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1)";
     void fromEl.offsetWidth;
     fromEl.style.transform = "translate3d(0px, 0px, 0px)";
-    if (third && !reduceMotion.matches) {
-      third.classList.remove("is-step-end-shaking");
-      void third.offsetWidth;
-      third.classList.add("is-step-end-shaking");
-      window.setTimeout(function () {
-        third.classList.remove("is-step-end-shaking");
-      }, 300);
-    }
+    shakeStepEndItem(fromEl);
     var done = false;
     function finish() {
       if (done) return;
@@ -12642,12 +12601,16 @@
       if (Math.abs(dx) <= 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
       var dir = dx < 0 ? 1 : -1;
       var toName = stepDragTarget(dir);
-      var blocked = !toName && dir > 0 && !!stepViews[currentView];
+      var needsChoice = !toName && dir > 0 &&
+        currentView === "condition" && !stepViews[conditionOrigin];
+      var blocked = !toName && dir > 0 &&
+        (!!stepViews[currentView] || needsChoice);
       if (!toName && !blocked) { stepDrag = null; return; }
       stepDrag.locked = true;
       stepDrag.dir = dir;
       stepDrag.toName = toName;
       stepDrag.blocked = blocked;
+      stepDrag.needsChoice = needsChoice;
       stepDrag.dx = dx;
       if (!reduceMotion.matches &&
           !(blocked ? prepareRubberBand(stepDrag)
