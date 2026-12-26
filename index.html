@@ -3332,21 +3332,25 @@
     display: block; margin-top: 2px; font-size: 13px;
     font-weight: 600; color: #86868b; line-height: 1.4; white-space: nowrap;
   }
-  /* 보조 항목(관심 공고·접수 일정 달력)은
+  /* 보조 항목(관심 공고·접수 일정 달력·공유하기)은
      홈·청약·정책·내 조건 작성보다 한 단계 작게 둬 위계를 만든다 */
   .menu-item[data-menu-go="saved"],
-  .menu-item[data-menu-go="calendar"] { padding: 7px 0; }
+  .menu-item[data-menu-go="calendar"],
+  .menu-item[data-menu-go="share"] { padding: 7px 0; }
   .menu-item[data-menu-go="saved"] .menu-label,
-  .menu-item[data-menu-go="calendar"] .menu-label {
+  .menu-item[data-menu-go="calendar"] .menu-label,
+  .menu-item[data-menu-go="share"] .menu-label {
     font-size: clamp(19px, 3.8vw, 22px); font-weight: 650;
     letter-spacing: -0.02em;
   }
   .menu-item[data-menu-go="saved"] .menu-sub,
-  .menu-item[data-menu-go="calendar"] .menu-sub {
+  .menu-item[data-menu-go="calendar"] .menu-sub,
+  .menu-item[data-menu-go="share"] .menu-sub {
     margin-top: 1px; font-size: 12px;
   }
   .menu-item[data-menu-go="saved"] .menu-chevron,
-  .menu-item[data-menu-go="calendar"] .menu-chevron { font-size: 16px; }
+  .menu-item[data-menu-go="calendar"] .menu-chevron,
+  .menu-item[data-menu-go="share"] .menu-chevron { font-size: 16px; }
   @media (hover: hover) {
     .menu-item:hover .menu-label { opacity: .55; }
   }
@@ -3390,12 +3394,22 @@
      강조색은 파트 메인 색을 따른다(청약 주황색, 정책 파란색) */
   .form-card { --cond-accent: #004ea2; --cond-soft: #eaf3fd; }
   #viewCheongyak .form-card { --cond-accent: #ad540f; --cond-soft: #fdf0e2; }
+  /* 예시 불러오기 라벨과 버튼 세 개는 한 줄로 둔다.
+     넓은 화면에서 조건 카드가 400px 열로 좁아져도 마지막 버튼만
+     다음 줄로 떨어지지 않도록 간격·여백·글자를 그 폭에 맞췄다 */
   .form-card .presets {
-    align-items: center; gap: 7px; margin-bottom: 4px;
+    flex-wrap: nowrap; align-items: center; gap: 5px; margin-bottom: 4px;
     padding-bottom: 16px; border-bottom: 1px solid rgba(29, 29, 31, .08);
   }
-  .form-card .presets .label { width: auto; margin-right: 2px; }
-  .form-card .preset-btn { padding: 8px 12px; min-height: 38px; font-size: 13px; }
+  .form-card .presets .label {
+    flex: none; width: auto; margin-right: 0;
+    font-size: 12px; white-space: nowrap;
+  }
+  .form-card .preset-btn {
+    flex: 0 1 auto; min-width: 0; white-space: nowrap;
+    padding: 8px 7px; min-height: 38px;
+    font-size: 12.5px; letter-spacing: -0.02em;
+  }
   .cond-group { border-bottom: 1px solid rgba(29, 29, 31, .08); }
   .cond-group-head {
     display: flex; align-items: center; gap: 12px; width: 100%;
@@ -3454,11 +3468,16 @@
   .condition-reset:disabled { opacity: .35; cursor: default; }
   .condition-reset:disabled:hover { background: #f5f5f7; }
   @media (max-width: 640px) {
-    /* 예시 버튼 세 개가 한 줄 3열로 딱 맞게 (넘침 방지) */
-    .form-card .presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .form-card .presets .label { grid-column: 1 / -1; }
+    /* 폰에서는 라벨을 윗줄에 두고 예시 버튼 세 개만 한 줄 3열로 둔다.
+       화면 폭에 맞춰 글자를 줄여 마지막 버튼이 떨어지지 않게 한다 */
+    .form-card .presets {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px;
+    }
+    .form-card .presets .label {
+      grid-column: 1 / -1; font-size: clamp(10px, 2.9vw, 12px);
+    }
     .form-card .preset-btn {
-      width: 100%; padding: 8px 2px; font-size: 12.5px; letter-spacing: -0.02em;
+      padding: 8px 4px; font-size: clamp(10px, 3vw, 12.5px);
     }
     .cond-group-head { gap: 10px; padding: 14px 0; min-height: 60px; }
     .cond-group-title { font-size: 16px; }
@@ -4271,19 +4290,35 @@
     display: grid; place-items: center;
     color: #86868b; font-size: 11.5px; font-weight: 900; line-height: 1;
   }
-  /* 완료한 단계는 번호 대신 초록 원에 흰 체크:
+  /* 완료한 단계는 번호 대신 초록 원에 흰 체크만:
      1번은 청약·정책에 들어온 순간부터, 2번은 조건을 정한 뒤부터.
-     안 한 2번의 회색 ✕와 짝을 이뤄 한눈에 갈린다 */
+     안 한 2번의 회색 ✕와 짝을 이뤄 한눈에 갈린다.
+     앞선 has-current 규칙이 완료 번호 색을 흰색으로 되돌려
+     숫자가 체크와 겹쳐 보였으므로, 그 규칙과 같은 선택자로
+     다시 덮고 숫자 글자 자체도 지워 체크만 남긴다 */
   body :is(#viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps li.is-done:not(.is-current) .step-num,
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+      .start-steps.has-current li.is-done:not(.is-current) .step-num,
   body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps li:nth-child(2):not(.is-current) .step-num {
+      .start-steps.has-current li.is-done:not(.is-current) .step-num,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps li:nth-child(2):not(.is-current) .step-num,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps.has-current li:nth-child(2):not(.is-current) .step-num {
     background: #0a7a43; color: transparent; border: 0;
+    -webkit-text-fill-color: transparent; font-size: 0;
   }
   body :is(#viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps li.is-done:not(.is-current) .step-num::after,
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+      .start-steps.has-current li.is-done:not(.is-current) .step-num::after,
   body.condition-set :is(#viewCheongyak, #viewPolicy)
-      .start-steps li:nth-child(2):not(.is-current) .step-num::after {
+      .start-steps.has-current li.is-done:not(.is-current) .step-num::after,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps li:nth-child(2):not(.is-current) .step-num::after,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps.has-current li:nth-child(2):not(.is-current) .step-num::after {
     /* 글자 ✓는 작은 원에서 뭉개져 보이므로, 흰 테두리 두 변을
        45도 돌려 체크 모양을 직접 그린다 */
     content: ""; position: absolute; display: block;
@@ -4819,6 +4854,10 @@
   </button>
   <button type="button" class="menu-item" style="--i:5" id="menuCalendarItem" data-menu-go="calendar" aria-controls="calendarSection" aria-expanded="false" hidden>
     <span class="menu-text"><span class="menu-label">접수 일정 달력</span><span class="menu-sub" id="menuCalendarSub">접수 시작·마감 일정</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <button type="button" class="menu-item" style="--i:6" id="menuShareItem" data-menu-go="share">
+    <span class="menu-text"><span class="menu-label">공유하기</span><span class="menu-sub" id="menuShareSub">cheongyakhannune.kr 주소 보내기</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
 </nav>
@@ -8833,6 +8872,7 @@
   mainMenu.querySelectorAll(".menu-item").forEach(function (item) {
     item.addEventListener("click", function () {
       var go = item.getAttribute("data-menu-go");
+      if (go === "share") return; /* 공유는 아래에서 따로 처리한다 */
       setMenuOpen(false);
       if (go === "home" || go === "cheongyak" || go === "policy") {
         showView(go);
@@ -8859,6 +8899,72 @@
       }
     });
   });
+
+  /* 공유하기: 사이트 주소를 공유한다. 지금 실제로 열리는 주소가
+     http라 그 주소를 보낸다(인증서가 붙으면 https로 바꿀 것).
+     공유 창을 못 여는 환경에서는 주소를 복사해 주고,
+     복사도 안 되면 주소를 그대로 보여준다 */
+  var SITE_URL = "http://cheongyakhannune.kr/";
+  var shareItem = document.getElementById("menuShareItem");
+  var shareSub = document.getElementById("menuShareSub");
+  var shareSubDefault = shareSub ? shareSub.textContent : "";
+  var shareFeedbackTimer = null;
+  function showShareFeedback(text, closeAfter) {
+    if (!shareSub) return;
+    shareSub.textContent = text;
+    if (shareFeedbackTimer) clearTimeout(shareFeedbackTimer);
+    shareFeedbackTimer = setTimeout(function () {
+      shareSub.textContent = shareSubDefault;
+      if (closeAfter) setMenuOpen(false);
+    }, closeAfter ? 1000 : 4000);
+  }
+  function copySiteUrl() {
+    function legacyCopy() {
+      var ta = document.createElement("textarea");
+      ta.value = SITE_URL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(SITE_URL).then(
+        function () { return true; },
+        function () { return legacyCopy(); }
+      );
+    }
+    return Promise.resolve(legacyCopy());
+  }
+  if (shareItem) {
+    shareItem.addEventListener("click", function () {
+      var shareData = {
+        title: "청년·신혼 청약 한눈에",
+        text: "청년·신혼 청약·정책 공고를 한눈에 모았어요",
+        url: SITE_URL
+      };
+      if (navigator.share) {
+        setMenuOpen(false);
+        navigator.share(shareData).catch(function (err) {
+          if (err && err.name === "AbortError") return; /* 사용자가 취소 */
+          copySiteUrl().then(function (ok) {
+            setMenuOpen(true);
+            if (ok) showShareFeedback("주소가 복사됐어요", true);
+            else showShareFeedback(SITE_URL, false);
+          });
+        });
+      } else {
+        copySiteUrl().then(function (ok) {
+          if (ok) showShareFeedback("주소가 복사됐어요", true);
+          else showShareFeedback(SITE_URL, false);
+        });
+      }
+    });
+  }
 
   syncInputs();
   render();
