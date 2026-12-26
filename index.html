@@ -4022,6 +4022,53 @@
   #viewCheongyak .agency-card strong {
     justify-content: flex-start; text-align: left;
   }
+
+  /* ---------- 첫 화면 단계 건너뛰기 방지 ----------
+     첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
+     넘어가려 하면, 누른 단계 칸만 살짝 떨리고 순서 바 바로 아래에
+     '청약이나 정책을 먼저 선택하세요' 알림이 잠깐 뜬다.
+     알림은 순서 바 위에 겹쳐 띄워 아래 카드가 밀리지 않게 한다 */
+  .home-steps-wrap {
+    position: relative; max-width: 720px; margin: 18px auto 0;
+  }
+  .home-view .home-steps-wrap .start-steps { margin-top: 0; }
+  .home-view .start-steps li:not(:first-child) { padding: 0; }
+  .home-view .start-steps .step-btn:focus-visible { outline-color: #5b2a56; }
+  @keyframes home-step-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(3px); }
+  }
+  .home-view .start-steps li.is-shaking {
+    background: var(--step-soft); color: var(--step-accent);
+    animation: home-step-shake .45s ease;
+  }
+  .home-step-alert {
+    position: absolute; top: calc(100% + 10px); left: 50%; z-index: 30;
+    margin: 0; padding: 11px 18px; border-radius: 999px;
+    background: #1d1d1f; color: #fff;
+    font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    box-shadow: 0 12px 28px rgba(29, 29, 31, .22);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate(-50%, -4px);
+    transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+  }
+  .home-step-alert.is-visible {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  @media (max-width: 640px) {
+    .home-steps-wrap { margin-top: 14px; }
+    .home-view .start-steps .step-btn { min-height: 38px; }
+    .home-step-alert { padding: 10px 15px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-view .start-steps li.is-shaking { animation: none; }
+    .home-step-alert { transform: translate(-50%, 0); transition: opacity .22s ease, visibility 0s linear .22s; }
+    .home-step-alert.is-visible { transition: opacity .22s ease; }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -4045,11 +4092,14 @@
     <div class="closed-exclude-row">
       <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
     </div>
-    <ol class="start-steps" aria-label="시작 순서">
-      <li><span class="step-num" aria-hidden="true">1</span>청약·정책 선택</li>
-      <li><span class="step-num" aria-hidden="true">2</span>내 조건 정하기</li>
-      <li><span class="step-num" aria-hidden="true">3</span>가능성 확인하기</li>
-    </ol>
+    <div class="home-steps-wrap">
+      <ol class="start-steps" aria-label="시작 순서">
+        <li aria-current="step"><span class="step-num" aria-hidden="true">1</span>청약·정책 선택</li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span>내 조건 정하기</button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span>가능성 확인하기</button></li>
+      </ol>
+      <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
+    </div>
     <div class="part-grid">
       <button type="button" class="part-card part-cheongyak" data-view-go="cheongyak">
         <span class="part-tag">집 구하기</span>
@@ -7478,6 +7528,29 @@
   }
   document.querySelectorAll("[data-view-go]").forEach(function (btn) {
     btn.addEventListener("click", function () { showView(btn.getAttribute("data-view-go")); });
+  });
+
+  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
+     넘어가려 하면, 누른 단계 칸만 살짝 떨리고 알림이 잠깐 뜬다.
+     다시 누르면 떨림과 알림 시간이 처음부터 다시 시작된다 */
+  var homeStepAlert = document.getElementById("homeStepAlert");
+  var homeStepAlertTimer = null;
+  document.querySelectorAll("[data-home-step-guard]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest("li") || btn;
+      item.classList.remove("is-shaking");
+      void item.offsetWidth; /* 떨림을 다시 재생할 수 있게 확정 */
+      item.classList.add("is-shaking");
+      item.addEventListener("animationend", function () {
+        item.classList.remove("is-shaking");
+      }, { once: true });
+      homeStepAlert.classList.add("is-visible");
+      clearTimeout(homeStepAlertTimer);
+      homeStepAlertTimer = setTimeout(function () {
+        homeStepAlert.classList.remove("is-visible");
+        item.classList.remove("is-shaking");
+      }, 2400);
+    });
   });
 
   /* ---------- 단계 이동: 순서 바 탭 + 좌우 스와이프 ----------
