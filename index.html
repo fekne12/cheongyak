@@ -617,7 +617,7 @@
   .part-card h2 { margin: 16px 0 6px; font-weight: 850;  line-height: 1.1; }
   .part-card p { margin: 0; font-weight: 600; }
   .part-meta { display: flex; gap: 7px; margin-top: auto; }
-  .part-meta span { border-radius: 999px;    font-size: 13px; font-weight: 800;  font-variant-numeric: tabular-nums;
+  .part-meta > span { border-radius: 999px;    font-size: 13px; font-weight: 800;  font-variant-numeric: tabular-nums;
   }
   .part-go {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(16,24,38,.10);
@@ -735,7 +735,7 @@
   .part-tag, .area-tag, .open-pill, .open-count, .notice-badge, .ev-kind,
   .status-pill, .summary-pill, .detail-btn, .filter-btn, .back-btn,
   .condition-bar button, .condition-bar-main strong, .chip, .preset-btn,
-  .search-chips button, .part-meta span, .part-go, .programs-entry span,
+  .search-chips button, .part-meta > span, .part-go, .programs-entry span,
   .check-entry .entry-counts, .calendar-legend span, .calendar-day .d-count,
   .type-row .t-count, .type-row .t-count small, .sticky-summary .counts,
   .sticky-summary button, .explorer-pending button, .calendar-filter button,
@@ -755,7 +755,7 @@
   .searchbar { padding-left: 20px; }
   .searchbar input::placeholder { font-size: 15px; letter-spacing: -0.01em; }
   .part-meta { flex-wrap: nowrap; }
-  .part-meta span { letter-spacing: -0.02em; }
+  .part-meta > span { letter-spacing: -0.02em; }
 
   /* 정책·제도 카드: 아래 박스를 카드 바닥에 맞춰 행 높이를 통일 */
   .policy-card { display: flex; flex-direction: column; height: 100%; }
@@ -771,7 +771,7 @@
   @media (max-width: 640px) {
     .part-card p { min-height: calc(1.55em * 2); }
     .part-meta { gap: 5px; }
-    .part-meta span { font-size: 11.5px;  }
+    .part-meta > span { font-size: 11.5px;  }
     .condition-bar { gap: 8px; }
     .condition-bar button { padding: 10px 12px; font-size: 13px; }
     /* 자주 찾는 공고: 들쭉날쭉한 줄바꿈 대신 3열 고정 */
@@ -1337,7 +1337,7 @@
   .part-card h2 {   letter-spacing: -0.03em; }
   .part-card p { font-size: 16px; line-height: 1.65;  }
   .part-meta { padding-top: 28px; }
-  .part-meta span {  padding: 8px 14px; }
+  .part-meta > span {  padding: 8px 14px; }
   .part-go { margin-top: 20px; padding-top: 20px; border-top-color: rgba(29, 29, 31, .08); }
 
   /* 파트 화면 머리글도 크게, 여백 넉넉히 */
@@ -4080,7 +4080,7 @@
   /* 정보성 태그·배지는 전부 연회색 */
   body :is(.area-tag, .kind-total, .term-kind,
     .cat-count, .timing-tag, .cat-tag, .term-chip,
-    .badge-private, .part-meta span, .check-entry .entry-counts,
+    .badge-private, .part-meta > span, .check-entry .entry-counts,
     .type-row .t-count, .num-badge, .ev-start),
   body #viewCheongyak :is(.kind-rent .kind-total, .kind-sale .kind-total),
   body #viewPolicy :is(.cat-count, .policy-cat-body-head .cat-count) {
@@ -4634,7 +4634,7 @@
       }
   
   
-  body .part-card .part-meta span {    border: 1px solid transparent;  }
+  body .part-card .part-meta > span {    border: 1px solid transparent;  }
   body .home-condition-go {
       border-radius: 999px;
     padding: 10px 14px;
@@ -4767,7 +4767,7 @@
     border: 1px solid var(--ink) !important;
     color: var(--ink) !important; box-shadow: none !important;
   }
-  body .part-card .part-meta span {    border-color: transparent !important; box-shadow: none !important;
+  body .part-card .part-meta > span {    border-color: transparent !important; box-shadow: none !important;
   }
   body .part-card .part-go, body .menu-item .menu-label,
   body .menu-item[data-menu-go="cheongyak"] .menu-label,
@@ -6124,7 +6124,7 @@
   body[data-view="home"] #viewHome .part-meta {
     margin-top: auto; padding-top: 16px; gap: 6px;
   }
-  body[data-view="home"] #viewHome .part-meta span {
+  body[data-view="home"] #viewHome .part-meta > span {
     background: #f2f4f6; color: #4e5968;
     padding: 6px 10px; font-size: 12.5px;
   }
@@ -6781,6 +6781,106 @@
     body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
         .start-steps {
       transition: none;
+    }
+  }
+
+  /* ---------- 배지 정렬 + 유리(글래스) 질감 최종 ----------
+     스크롤 중 요소 전체를 흐리는 opacity 방식은 걷어내고,
+     글자·아이콘은 선명하게 둔 채 배경만 반투명 유리로 바꾼다.
+     메뉴·상세 시트가 열렸을 때 공유 버튼을 숨기는 규칙만 예외다. */
+  body .part-meta {
+    align-items: center;
+  }
+  body .part-meta > span {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+  }
+  body .part-meta #todayDeadlineText {
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body .part-meta .today-pulse-dot {
+    padding: 0 !important;
+  }
+
+  body .view-top,
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps,
+  body .sticky-summary,
+  body .share-btn#shareBtn {
+    opacity: 1 !important;
+    background: rgba(255, 255, 255, 0.72) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 8px 24px rgba(15, 23, 42, 0.08) !important;
+    transition: background-color .3s ease, border-color .3s ease,
+      box-shadow .3s ease, transform .2s ease, visibility 0s;
+  }
+  /* 헤더는 화면 폭 전체라 옆·위 테두리 대신 아래 유리 경계만 */
+  body .view-top {
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 8px 24px rgba(15, 23, 42, 0.06) !important;
+  }
+  /* 스크롤 중에는 배경만 더 투명하게, 글자는 그대로 선명하게 */
+  body.is-scrolling:not(.menu-open):not(.detail-open) .view-top,
+  body.is-scrolling:not(.menu-open):not(.detail-open)
+      :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps,
+  body.is-scrolling-bottom .sticky-summary,
+  body.is-scrolling-bottom .share-btn#shareBtn,
+  body.is-scrolling-bottom footer .share-btn#shareBtn {
+    opacity: 1 !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+  }
+  /* 메뉴·상세 시트에서는 공유 버튼 숨김이 유리 규칙보다 우선 */
+  body.menu-open .share-btn#shareBtn,
+  body.detail-open .share-btn#shareBtn,
+  body.menu-open footer .share-btn#shareBtn,
+  body.detail-open footer .share-btn#shareBtn {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  /* 스와이프 전환 중에는 유리 블러가 합성 비용을 키우므로 잠시 끈다 */
+  body.step-transitioning
+      :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition).step-slide
+      .start-steps {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  /* 첫 화면 청약·정책 카드: 화살표만 오른쪽으로 살짝 */
+  body[data-view="home"] #viewHome .part-card .part-arrow {
+    display: inline-block;
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body[data-view="home"] #viewHome .part-card:is(:hover, :active, :focus-visible)
+      .part-arrow {
+    transform: translateX(4px);
+  }
+
+  /* 순서 바 알림: 제목 위에 확실히 뜨고 그림자로 분리 */
+  body .home-step-alert {
+    z-index: 60;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28),
+      0 4px 12px rgba(15, 23, 42, 0.18);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body[data-view="home"] #viewHome .part-card .part-arrow {
+      transition: none;
+    }
+    body[data-view="home"] #viewHome .part-card:is(:hover, :active, :focus-visible)
+        .part-arrow {
+      transform: none;
     }
   }
 </style>
@@ -11513,7 +11613,7 @@
       homeStepAlertTimer = setTimeout(function () {
         homeStepAlert.classList.remove("is-visible");
         item.classList.remove("is-shaking");
-      }, 2400);
+      }, 1800);
     });
   });
 
