@@ -6496,6 +6496,44 @@
     box-shadow: 0 8px 24px rgba(24, 24, 27, .08) !important;
   }
   body .share-toast { background: rgba(24, 24, 27, .95) !important; color: #ffffff !important; }
+
+  /* ---------- 카드 구분감: 미세한 틴트 배경 + 테두리 ----------
+     큰 면은 거의 흰색으로 두고, 청약은 딥 코발트, 정책은
+     테라코타 코랄 계열의 옅은 틴트로만 나눈다. */
+  body .part-cheongyak {
+    background: #f6f9fe !important;
+    border: 1px solid #dce6f7 !important;
+  }
+  body .part-policy {
+    background: #fef7f5 !important;
+    border: 1px solid #f8dfd8 !important;
+  }
+  body .part-cheongyak :is(.part-tag, .part-go, .part-arrow) {
+    color: #2f5ea8 !important;
+  }
+  body .part-policy :is(.part-tag, .part-go, .part-arrow) {
+    color: #d95f43 !important;
+  }
+  body .home-condition {
+    background: #ffffff !important;
+    border: 1px solid #d6d3d1 !important;
+  }
+
+  /* 청약 내부 섹션도 같은 틴트로 잇고, 좌측 4px 선으로 성격을 표시한다. */
+  body #viewCheongyak .cheongyak-kind {
+    border-radius: var(--card-radius);
+    padding: var(--card-padding);
+  }
+  body #viewCheongyak .kind-rent {
+    background: #f6f9fe !important;
+    border: 1px solid #dce6f7;
+    border-left: 4px solid #2f5ea8;
+  }
+  body #viewCheongyak .kind-sale {
+    background: #fef7f5 !important;
+    border: 1px solid #f8dfd8;
+    border-left: 4px solid #d95f43;
+  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
