@@ -6293,6 +6293,27 @@
      않게 아래로 내린다. */
   body.step-transitioning #viewCondition { animation: none; }
   body.step-transitioning .condition-sheet-backdrop { z-index: 9; }
+  /* 고정 헤더(.view-top)는 전환에서 제외한다. transform이 걸린
+     뷰 안에서는 position: fixed가 뷰를 기준으로 잡혀, 들어오는
+     화면 헤더가 상단바 높이만큼 내려온 자리에서 옆으로 밀리다
+     끝나면 위로 튀어 오른다. 그래서 전환 동안 두 헤더를 뷰 밖
+     (body)으로 빼서 제자리(y=0)에 고정하고, 본문만 슬라이드하는
+     동안 헤더끼리만 같은 속도로 교차 페이드한다. 끝나면 원래
+     자리로 돌려놓는다(JS의 parkTop/restoreTops). */
+  body.step-transitioning .view-top.step-parked-top {
+    z-index: 71; pointer-events: none;
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* 뷰 밖으로 나가면 #viewPolicy .view-top .back-btn 같은 화면
+     한정 규칙이 풀리므로, 뒤로가기 모양만 같은 값으로 유지한다 */
+  body.step-transitioning .view-top.step-parked-top .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: auto; min-height: 40px; padding: 8px 2px;
+    border-radius: 0; background: transparent;
+    border: 0; box-shadow: none;
+    font-size: 14.5px; font-weight: 750;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
   body .start-steps .micro-tab-pill {
     transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
       width 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -11051,6 +11072,37 @@
       return;
     }
     var scrollAfter = window.scrollY;
+    /* 고정 헤더는 슬라이드에서 제외한다. transform이 걸린 뷰
+       안의 fixed 헤더는 뷰를 기준으로 잡혀 상단바 높이만큼
+       내려와 옆으로 밀리므로, 전환 동안 두 헤더를 body로 빼서
+       제자리에 두고 교차 페이드만 한다. 헤더는 fixed라 흐름
+       밖에 있어 빼도 본문 배치는 변하지 않는다. */
+    var parkedTops = [];
+    function parkTop(el, startOpacity) {
+      var top = el.querySelector(":scope > .view-top");
+      if (!top) return null;
+      parkedTops.push({ top: top, parent: el, next: top.nextSibling });
+      top.classList.add("step-parked-top");
+      top.style.transition = "none";
+      top.style.opacity = startOpacity;
+      top.setAttribute("aria-hidden", "true");
+      if ("inert" in top) top.inert = true;
+      document.body.appendChild(top);
+      return top;
+    }
+    function restoreTops() {
+      parkedTops.forEach(function (rec) {
+        rec.top.classList.remove("step-parked-top");
+        rec.top.style.transition = "";
+        rec.top.style.opacity = "";
+        rec.top.removeAttribute("aria-hidden");
+        if ("inert" in rec.top) rec.top.inert = false;
+        rec.parent.insertBefore(rec.top, rec.next);
+      });
+      parkedTops = [];
+    }
+    var fromTop = parkTop(fromEl, "1");
+    var toTop = parkTop(toEl, "0");
     /* 나가는 화면: hidden을 바로 주지 않고 absolute inset 0
        자리(보이던 위치 그대로)에 띄운다. 스크롤이 바뀌어도
        보이던 조각이 그대로 보이게 세로로만 보정한다. */
@@ -11085,11 +11137,16 @@
     toEl.style.transform = "translateX(" + inX + ")";
     void toEl.offsetWidth; /* 시작 위치를 먼저 확정한다 */
     var finished = false;
+    /* transitionend가 어떤 이유로든 오지 않으면 헤더가 body에
+       남으므로, 전환 시간보다 늦은 안전장치로만 한 번 더 부른다 */
+    var finishFallback = window.setTimeout(finish, 500);
     function finish() {
       if (finished) return;
       finished = true;
+      window.clearTimeout(finishFallback);
       toEl.removeEventListener("transitionend", onEnd);
       toEl.removeEventListener("transitioncancel", onEnd);
+      restoreTops();
       fromEl.classList.remove("step-slide", "step-slide-out");
       toEl.classList.remove("step-slide", "step-slide-in");
       ["position", "top", "left", "width", "height", "margin",
@@ -11135,6 +11192,15 @@
       fromEl.style.transform =
         "translate(" + outX + ", " + shiftY + "px)";
       toEl.style.transform = "translateX(0)";
+      /* 헤더는 제자리에서 본문과 같은 속도로 교차 페이드만 한다 */
+      if (fromTop) {
+        fromTop.style.transition = "";
+        fromTop.style.opacity = "0";
+      }
+      if (toTop) {
+        toTop.style.transition = "";
+        toTop.style.opacity = "1";
+      }
     });
   }
   function goToStep(view, idx, dir, keepPosition) {
