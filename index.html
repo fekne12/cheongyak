@@ -4638,6 +4638,52 @@
   @media (prefers-color-scheme: dark) {
     #viewPolicy h3 { color: #f5f5f7; }
   }
+
+  @media (prefers-color-scheme: dark) {
+    /* 박스는 투명도 없이 단단하게 */
+    .view-top { background: #141418; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .main-menu, .menu-panel { background: #1c1c21; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .menu-scrim { background: #0a0a0d; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .back-btn { background: #232329; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .saved-entry, #viewCheongyak .saved-entry { background: #232329; }
+    .start-steps { background: #1e1e24; }
+    body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps { opacity: 1; }
+    .sticky-summary, body[data-view="cheongyak"] .sticky-summary { background: #17171c; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.is-scrolling-bottom .sticky-summary { opacity: 1; background: #17171c; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.is-scrolling-bottom .share-btn { opacity: 1; }
+    .share-btn, .scroll-top-btn { background: #26262d; }
+    .part-cheongyak .part-meta span { background: #4a3421; }
+    .part-policy .part-meta span { background: #24405e; }
+    .policy-card .now-box { background: #26262d; }
+    .policy-cat-toggle .cat-count, .policy-cat-body-head .cat-count { background: #2c2c33; }
+    .policy-cat-toggle .cat-expand { background: #2c2c33; }
+    .badge-private, .check-entry .entry-counts { background: #2c2c33; }
+    .sort-toggle { background: #232329; }
+    .explorer-empty { background: #1a1a1f; }
+    /* 초록 줄이기 */
+    .open-pill { color: #f6b57e; }
+    .open-dot { background: #f0a35e; }
+    .open-count { color: #f5f5f7; }
+    .now-label.is-open { color: #8fc4f5 !important; }
+    .n-status { color: #f6b57e; }
+    .nb-ok, .pill-ok, .mark-pass, .ev-start { background: #2e2013; color: #f6b57e; border-color: rgba(240,163,94,.35); }
+    .st-ok { background: #c96a1e; }
+    .sticky-summary .counts .c-ok { color: #f6b57e; }
+    body .start-steps li.is-done:not(.is-current) .step-num,
+    body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) .step-num { background: #3a3a42; color: #fff; }
+    .condition-bar.is-set, #viewCheongyak .condition-bar.is-set, #viewPolicy .condition-bar.is-set {
+      background: #232329; border-color: rgba(255,255,255,.14);
+    }
+    .tint-mint { background: linear-gradient(160deg, #1e2a24, #16201b); --cat-accent: #93b8a4; }
+    .calendar-group-head.g-ok { background: #2e2013; color: #f6b57e; }
+    .calendar-group-head.g-ok span { color: #f6b57e !important; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    #viewCheongyak .agency-card .open-count { color: #f5f5f7; }
+    #viewCheongyak .agency-card .open-pill { color: #f6b57e; }
+    body .start-steps li.is-done .step-num { background: #3a3a42 !important; color: #fff !important; }
+  }
 </style>
 </head>
 <body data-view="home">
