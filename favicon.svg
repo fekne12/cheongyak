@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 미니멀 지붕 & 체크: 정책 파랑 지붕과 청약 주황 체크만 남긴 픽토그램 -->
-  <path fill="none" stroke="#004ea2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M9 35 32 13l17 16"/>
-  <path fill="none" stroke="#f28c28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m27 42 11 11 19-22"/>
+  <!-- 미니멀 지붕 & 체크: 딥블랙 지붕과 코랄 체크만 남긴 픽토그램 -->
+  <path fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M9 35 32 13l17 16"/>
+  <path fill="none" stroke="#f43f5e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m27 42 11 11 19-22"/>
 </svg>
