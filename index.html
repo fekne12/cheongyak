@@ -6166,9 +6166,12 @@
     .notice-tools-head strong) { color: var(--ink) !important; }
   body .hero h1 .mixed, body .hero h1 .blue,
   body .hero h1 .mixed-a, body .hero h1 .mixed-b {
-    background: linear-gradient(90deg, var(--cheongyak), var(--policy)) !important;
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent !important; -webkit-text-fill-color: transparent;
+    /* background 단축 속성에 !important를 붙이면 background-clip까지
+       border-box로 초기화돼 그라데이션 네모가 글자를 덮는다.
+       그래서 background-image만 지정하고 clip에도 !important를 붙인다. */
+    background-image: linear-gradient(90deg, var(--cheongyak), var(--policy)) !important;
+    -webkit-background-clip: text !important; background-clip: text !important;
+    color: transparent !important; -webkit-text-fill-color: transparent !important;
   }
   body :is(.hero p, .part-head p, .area-head p, .section-sub, .part-card p,
     .agency-card small, .agency-card .mine, .type-row .t-gloss,
