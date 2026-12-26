@@ -3254,14 +3254,26 @@
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #1d1d1f;
   }
   .home-view .hero { padding-top: 28px; }
-  /* 대표 아이콘은 슬로건 위에 따로 두지 않고 "한눈에" 글자 옆에
-     로고처럼 붙인다. 크기를 em으로 잡아 제목 글자 크기를 따라간다 */
+  /* 대표 아이콘은 글자 옆에 딱 붙는 로고가 아니라,
+     "한눈에" 뒤 위쪽에 작게 얹히는 포인트 정도로만 둔다 */
   .hero-line {
-    display: inline-flex; align-items: center; gap: .16em;
+    display: inline-flex; align-items: flex-start;
     max-width: 100%;
   }
   .hero-icon {
-    flex: none; width: .86em; height: .86em;
+    flex: none; width: .5em; height: .5em;
+    margin: .06em .04em 0 .07em;
+  }
+  .hero-line .mixed-b { margin-left: .16em; }
+  /* 아이콘이 글자 사이에 들어가 그라데이션을 두 조각으로 나눈다.
+     주황에서 파랑으로 넘어가는 기존 톤은 그대로 유지 */
+  .hero h1 .mixed-a {
+    background: linear-gradient(90deg, #bc5a12 0%, #c98a3d 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero h1 .mixed-b {
+    background: linear-gradient(90deg, #5b7fa6 0%, #004ea2 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   @media (max-width: 640px) {
     .home-view .hero { padding-top: 14px; }
@@ -4843,7 +4855,7 @@
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="hero">
-      <h1>청년·신혼 청약,<br /><span class="hero-line"><img class="hero-icon" src="favicon.svg" alt="" aria-hidden="true" /><span class="mixed">한눈에 모았어요</span></span></h1>
+      <h1>청년·신혼 청약,<br /><span class="hero-line"><span class="mixed mixed-a">한눈에</span><img class="hero-icon" src="favicon.svg" alt="" aria-hidden="true" /><span class="mixed mixed-b">모았어요</span></span></h1>
       <p>집이 필요하면 청약, 지원이 필요하면 정책을 고르세요.</p>
     </header>
     <form class="searchbar home-search" id="homeSearchForm" role="search">
