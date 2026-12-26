@@ -2058,7 +2058,7 @@
     background: #fff; color: #1d1d1f; font-size: 16px; font-weight: 750;
     box-shadow: 0 14px 36px rgba(29, 29, 31, .05);
   }
-  #viewCheongyak #calendarEntry { margin-top: 40px; }
+  #viewCheongyak #glossaryEntry { margin-top: 40px; }
   #viewCheongyak .programs-entry svg { color: #86202f; }
 
   /* 정책: 카테고리 색은 유지하되 훨씬 옅은 그라데이션으로 */
@@ -2221,7 +2221,7 @@
       padding: 16px; border-radius: 18px;
     }
     #viewCheongyak .programs-entry { padding: 17px 18px; border-radius: 20px; }
-    #viewCheongyak #calendarEntry { margin-top: 32px; }
+    #viewCheongyak #glossaryEntry { margin-top: 32px; }
     #viewPolicy .policy-cat-toolbar { margin-top: 40px; }
     .policy-cat-list { gap: 12px; }
     #viewPolicy .policy-cat-toggle { padding: 16px; border-radius: 24px; }
@@ -3058,27 +3058,6 @@
     }
   }
 
-  /* ---------- 댓글 (라이브리) ----------
-     공고·정책 목록 아래, 사이트 맨 끝에 전체 댓글창 하나로 둔다.
-     아래 여백은 폰 하단 바·고정 요약 바에 가려지지 않을 만큼 확보한다 */
-  footer { padding-bottom: 24px; }
-  .comment-section {
-    max-width: 880px; margin: 0 auto;
-    padding: 30px 0 calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    border-top: 1px solid rgba(29, 29, 31, .10);
-  }
-  .comment-section h2 {
-    margin: 0 0 16px; font-size: 22px; font-weight: 850;
-    letter-spacing: -0.01em; color: #1d1d1f;
-  }
-  .comment-section livere-comment {
-    display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 240px;
-  }
-  @media (max-width: 640px) {
-    .comment-section { padding-top: 24px; }
-    .comment-section h2 { font-size: 20px; margin-bottom: 12px; }
-  }
-
   /* ---------- 오늘 마감 · 신청 기간 · 공고 정렬 ---------- */
   .part-meta .today-deadline { font-variant-numeric: tabular-nums; }
   .part-meta .today-deadline.is-due { background: #f9e8ea; color: #86202f; }
@@ -3105,12 +3084,232 @@
   }
   .sort-toggle button[aria-pressed="true"] { background: #86202f; color: #fff; }
 
+  /* ---------- 작은 디테일 2: 맨 위로 버튼 · 카드 눌림 · 조건 완료 체크 ----------
+     기존 색 규칙(청약 검붉은색 · 정책 파란색) 안에서만 움직이고,
+     레이아웃은 건드리지 않는다(transform·opacity만) */
+  .scroll-top-btn {
+    position: fixed; z-index: 30;
+    right: max(18px, calc(50vw - 580px));
+    bottom: calc(92px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid rgba(29, 29, 31, .08);
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    color: #424245; display: grid; place-items: center;
+    box-shadow: 0 10px 28px rgba(29, 29, 31, .14);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(10px) scale(.92);
+    transition: opacity .28s ease,
+      transform .28s cubic-bezier(.22, .61, .36, 1),
+      visibility 0s linear .28s,
+      background-color .2s ease, color .2s ease;
+  }
+  .scroll-top-btn.is-visible {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: none;
+    transition: opacity .28s ease,
+      transform .28s cubic-bezier(.22, .61, .36, 1),
+      visibility 0s,
+      background-color .2s ease, color .2s ease;
+  }
+  body[data-view="cheongyak"] .scroll-top-btn { color: #86202f; }
+  body[data-view="policy"] .scroll-top-btn { color: #004ea2; }
+  body[data-view="search"] .scroll-top-btn { color: #5b2a56; }
+  body[data-view="cheongyak"] .scroll-top-btn:focus-visible { outline-color: #86202f; }
+  /* 첫 화면·검색 화면은 하단 고정 바가 없어 더 아래에 붙는다 */
+  body[data-view="home"] .scroll-top-btn,
+  body[data-view="search"] .scroll-top-btn {
+    bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  /* 공고 요약 시트가 열려 있는 동안은 시트 뒤로 숨긴다 */
+  body.detail-open .scroll-top-btn {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(10px) scale(.92);
+  }
+  @media (min-width: 900px) {
+    .scroll-top-btn,
+    body[data-view="home"] .scroll-top-btn,
+    body[data-view="search"] .scroll-top-btn { bottom: 28px; }
+    /* 조건 입력 중 떠 있는 요약 카드와 겹치지 않게 그 위로 */
+    body.check-open .scroll-top-btn { bottom: 118px; }
+  }
+  @media (hover: hover) {
+    .scroll-top-btn.is-visible:hover { transform: translateY(-2px); background: #fff; }
+  }
+  .scroll-top-btn.is-visible:active { transform: scale(.94); transition-duration: .09s; }
+
+  /* 카드 눌림: 누르는 동안만 살짝 작아지고 그림자가 얕아진다.
+     관심 별을 누를 때는 카드 전체가 눌리지 않는다 */
+  .notice-row:active:not(:has(.fav-btn:active)),
+  .calendar-event:active,
+  .program-row:active,
+  .policy-card:active,
+  .agency-card:active,
+  .type-row:active {
+    transform: scale(.985);
+    box-shadow: 0 2px 10px rgba(29, 29, 31, .06);
+    transition: transform .09s ease, box-shadow .09s ease,
+      background-color .25s ease, border-color .25s ease,
+      color .25s ease, filter .25s ease, opacity .25s ease;
+  }
+
+  /* 조건 완료 체크: 조건 바 제목 앞 작은 초록 원.
+     입력이 끝나는 순간에만 살짝 튀어오른다 */
+  .condition-check {
+    display: inline-grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #0a7a43; color: #fff;
+    font-size: 12px; font-weight: 900; line-height: 1;
+    margin-right: 7px; vertical-align: -4px;
+  }
+  .condition-check.is-just-done {
+    animation: condition-check-pop .5s cubic-bezier(.22, .61, .36, 1) .2s both;
+  }
+  @keyframes condition-check-pop {
+    0% { opacity: 0; transform: scale(.4); }
+    55% { opacity: 1; transform: scale(1.22); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-top-btn { transition: none; }
+    .condition-check.is-just-done { animation: none; }
+  }
+
+  /* ---------- 우측 상단 메뉴 ----------
+     뒤로가기는 왼쪽 그대로, 메뉴 버튼은 오른쪽 빈 공간에 둔다.
+     패널은 주요 이동 여섯 개만 담은 흰 카드 하나로, 기존
+     색 규칙(청약 검붉은색 · 정책 파란색) 안에서만 움직인다 */
+  .view-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; position: relative; z-index: 40;
+  }
+  .view-top .back-btn { width: auto; flex: none; }
+  #viewSearch .back-btn {
+    background: transparent; border: 0; box-shadow: none;
+    padding: 10px 4px; min-height: 44px;
+    font-size: 15px; font-weight: 700; color: #5b2a56;
+  }
+  #viewSearch .back-btn:hover { background: transparent; }
+  .home-view .view-top { justify-content: flex-end; padding-top: 14px; }
+  #viewSearch .view-top { padding-top: 14px; }
+  .home-view .hero { padding-top: 16px; }
+  @media (max-width: 640px) { .home-view .hero { padding-top: 6px; } }
+  .menu-btn {
+    flex: none; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(29, 29, 31, .08);
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    color: #424245; display: grid; place-items: center;
+    box-shadow: 0 6px 20px rgba(29, 29, 31, .08);
+  }
+  #viewCheongyak .menu-btn { color: #86202f; }
+  #viewPolicy .menu-btn { color: #004ea2; }
+  #viewSearch .menu-btn { color: #5b2a56; }
+  #viewCheongyak .menu-btn:focus-visible { outline-color: #86202f; }
+  .menu-btn .menu-bars {
+    display: flex; flex-direction: column; align-items: center; gap: 4.5px;
+  }
+  .menu-btn .menu-bars span {
+    display: block; width: 18px; height: 2px; border-radius: 2px;
+    background: currentColor;
+    transition: transform .22s ease, opacity .18s ease;
+  }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .menu-bars span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .main-menu {
+    position: fixed; z-index: 50;
+    top: 66px; right: max(18px, calc(50vw - 580px));
+    width: min(302px, calc(100vw - 36px));
+    padding: 8px; border-radius: 22px;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid rgba(29, 29, 31, .08);
+    box-shadow: 0 24px 56px rgba(29, 29, 31, .18);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(-6px) scale(.98);
+    transform-origin: top right;
+    transition: opacity .22s ease,
+      transform .22s cubic-bezier(.22, .61, .36, 1),
+      visibility 0s linear .22s;
+  }
+  .main-menu.is-open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: none;
+    transition: opacity .22s ease,
+      transform .22s cubic-bezier(.22, .61, .36, 1),
+      visibility 0s;
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 11px; width: 100%;
+    border: 0; background: transparent; text-align: left;
+    padding: 11px 12px; border-radius: 15px; min-height: 54px;
+    color: #1d1d1f;
+  }
+  .menu-item:hover { background: #f5f5f7; }
+  .menu-item .menu-dot {
+    flex: none; width: 8px; height: 8px; border-radius: 50%;
+    background: #86868b;
+  }
+  .menu-item[data-menu-go="cheongyak"] .menu-dot { background: #86202f; }
+  .menu-item[data-menu-go="policy"] .menu-dot { background: #004ea2; }
+  .menu-item[data-menu-go="saved"] .menu-dot { background: #d9a441; }
+  .menu-item[data-menu-go="calendar"] .menu-dot { background: #e8590c; }
+  .menu-item[data-menu-go="condition"] .menu-dot { background: #0a7a43; }
+  .menu-item .menu-text { flex: 1; min-width: 0; }
+  .menu-item .menu-label {
+    display: block; font-size: 15.5px; font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap;
+  }
+  .menu-item .menu-sub {
+    display: block; margin-top: 1px; font-size: 12.5px;
+    font-weight: 600; color: #86868b; line-height: 1.4; white-space: nowrap;
+  }
+  .menu-item .menu-chevron {
+    flex: none; font-size: 19px; font-weight: 700; line-height: 1;
+    color: #c7c7cc; transition: transform .2s ease;
+  }
+  @media (hover: hover) {
+    .menu-item:hover .menu-chevron { transform: translateX(2px); }
+  }
+  .menu-item.is-current { background: #f5f5f7; }
+  .menu-item.is-current .menu-chevron { color: #0a7a43; font-size: 14px; }
+  .menu-divider {
+    margin: 6px 12px; border-top: 1px solid rgba(29, 29, 31, .08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .main-menu, .menu-btn .menu-bars span, .menu-item .menu-chevron {
+      transition: none;
+    }
+  }
+
+  /* 접수 일정 달력: 청약 화면 맨 아래에서는 빼고 우측 상단 메뉴에서만 연다.
+     열리면 청약 제목 바로 아래에 펼쳐지고, 닫으면 흔적 없이 사라져
+     화면이 길어지지 않는다. 달력 메뉴 항목도 청약 화면에서만 보인다 */
+  .menu-item[hidden] { display: none; }
+  #viewCheongyak #calendarSection { margin-top: 26px; }
+  #viewCheongyak #calendarSection .calendar-box { margin-top: 0; }
+  .calendar-nav button.calendar-close { margin-left: 4px; font-size: 20px; line-height: 1; }
+  @media (max-width: 640px) {
+    #viewCheongyak #calendarSection { margin-top: 20px; }
+  }
+
 </style>
 </head>
 <body data-view="home">
 <div class="wrap">
 
   <div class="view home-view" id="viewHome">
+    <div class="view-top">
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    </div>
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
       <p>공공 청약 공고와 청년·신혼 지원 정책을 모았습니다.</p>
@@ -3145,11 +3344,34 @@
   <div class="view" id="viewCheongyak" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
     <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span> <span class="nowrap">2026년 12월 26일 기준</span></p>
   </header>
+  <div id="calendarSection" hidden>
+    <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
+      <div class="calendar-head">
+        <h3 id="calendarTitle"></h3>
+        <div class="calendar-nav">
+          <button type="button" id="calendarPrev" aria-label="이전 달">‹</button>
+          <button type="button" id="calendarNext" aria-label="다음 달">›</button>
+          <button type="button" class="calendar-close" id="calendarClose" aria-label="달력 닫기">×</button>
+        </div>
+      </div>
+      <div class="calendar-filter" id="calendarFilter"></div>
+      <div class="calendar-legend">
+        <span><span class="dot dot-start"></span>접수 시작</span>
+        <span><span class="dot dot-end"></span>접수 마감</span>
+        <span><span class="dot dot-today"></span>오늘</span>
+        <span>숫자 = 일정 수</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="calendar-list" id="calendarList"></div>
+      <p class="calendar-foot">LH는 마감일, SH·GH·청약홈은 접수 시작·마감일 기준입니다. 청약홈 분양은 대표 공고만 실었으니 전체 일정은 청약홈 분양정보를 확인하세요. (2026년 12월 26일 확인)</p>
+    </section>
+  </div>
   <form class="searchbar notice-search" id="noticeSearchForm" role="search">
     <input id="noticeSearchInput" type="search" placeholder="행복주택, 신혼, 매입임대" aria-label="공고 검색" autocomplete="off" />
     <button class="go" type="submit" aria-label="공고 검색">
@@ -3219,31 +3441,6 @@
     </div>
   </section>
   <section class="explorer" id="explorer" hidden aria-label="공고 탐색"></section>
-  <button type="button" class="programs-entry" id="calendarEntry" aria-expanded="false" aria-controls="calendarSection">
-    <span>접수 일정 달력</span>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
-  </button>
-  <div id="calendarSection" hidden>
-    <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
-      <div class="calendar-head">
-        <h3 id="calendarTitle"></h3>
-        <div class="calendar-nav">
-          <button type="button" id="calendarPrev" aria-label="이전 달">‹</button>
-          <button type="button" id="calendarNext" aria-label="다음 달">›</button>
-        </div>
-      </div>
-      <div class="calendar-filter" id="calendarFilter"></div>
-      <div class="calendar-legend">
-        <span><span class="dot dot-start"></span>접수 시작</span>
-        <span><span class="dot dot-end"></span>접수 마감</span>
-        <span><span class="dot dot-today"></span>오늘</span>
-        <span>숫자 = 일정 수</span>
-      </div>
-      <div class="calendar-grid" id="calendarGrid"></div>
-      <div class="calendar-list" id="calendarList"></div>
-      <p class="calendar-foot">LH는 마감일, SH·GH·청약홈은 접수 시작·마감일 기준입니다. 청약홈 분양은 대표 공고만 실었으니 전체 일정은 청약홈 분양정보를 확인하세요. (2026년 12월 26일 확인)</p>
-    </section>
-  </div>
   <button type="button" class="programs-entry" id="glossaryEntry" aria-expanded="false" aria-controls="glossarySection">
     <span>청약 용어 설명</span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
@@ -3299,6 +3496,7 @@
   <div class="view" id="viewPolicy" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
@@ -3489,6 +3687,7 @@
   <div class="view" id="viewSearch" hidden>
     <div class="view-top">
       <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
     </div>
     <div class="search-view-head">
       <h2 id="unifiedSearchTitle">통합 검색 결과</h2>
@@ -3510,12 +3709,6 @@
   <footer>
     <p>공공기관 사이트가 아닙니다. 자격 판정은 참고용이며, 공고는 2026년 12월 26일 기준입니다. 신청 전 공식 공고문을 확인하세요.</p>
   </footer>
-
-  <section class="comment-section" aria-label="댓글">
-    <h2>댓글</h2>
-    <livere-comment client-id="Hjv0VvVUw04kXNwrMpON"></livere-comment>
-    <script type="module" src="https://www.livere.org/livere-widget.js"></script>
-  </section>
 </div>
 
 <div class="notice-detail-backdrop" id="noticeDetailBackdrop" hidden>
@@ -3529,6 +3722,44 @@
   <div class="counts" id="stickyCounts"></div>
   <button type="button" id="stickyGo">결과 보기</button>
 </div>
+
+<button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="맨 위로 가기" aria-hidden="true" tabindex="-1">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+</button>
+
+<nav class="main-menu" id="mainMenu" aria-label="주요 이동 메뉴" aria-hidden="true">
+  <button type="button" class="menu-item" data-menu-go="home">
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">홈</span><span class="menu-sub">첫 화면으로</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <button type="button" class="menu-item" data-menu-go="cheongyak">
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">청약</span><span class="menu-sub">임대·분양 공고</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <button type="button" class="menu-item" data-menu-go="policy">
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">정책</span><span class="menu-sub">대출·월세·적금·출산</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <div class="menu-divider" aria-hidden="true"></div>
+  <button type="button" class="menu-item" data-menu-go="saved">
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">관심 공고</span><span class="menu-sub" id="menuSavedSub">★ 저장한 공고</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <button type="button" class="menu-item" id="menuCalendarItem" data-menu-go="calendar" aria-controls="calendarSection" aria-expanded="false" hidden>
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">접수 일정 달력</span><span class="menu-sub" id="menuCalendarSub">접수 시작·마감 일정</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+  <button type="button" class="menu-item" data-menu-go="condition">
+    <span class="menu-dot" aria-hidden="true"></span>
+    <span class="menu-text"><span class="menu-label">내 조건 설정</span><span class="menu-sub">신청 가능성 표시 기준</span></span>
+    <span class="menu-chevron" aria-hidden="true">›</span>
+  </button>
+</nav>
 
 <script>
 (function () {
@@ -5587,6 +5818,29 @@
     else scrollByDelta(delta);
   }
 
+  /* 맨 위로 가기: 어느 정도 내려갔을 때만 살짝 나타난다 */
+  var scrollTopBtn = document.getElementById("scrollTopBtn");
+  var scrollTopTicking = false;
+  function updateScrollTopBtn() {
+    var show = window.scrollY > 600;
+    scrollTopBtn.classList.toggle("is-visible", show);
+    scrollTopBtn.setAttribute("aria-hidden", String(!show));
+    scrollTopBtn.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener("scroll", function () {
+    if (scrollTopTicking) return;
+    scrollTopTicking = true;
+    window.requestAnimationFrame(function () {
+      scrollTopTicking = false;
+      updateScrollTopBtn();
+    });
+  }, { passive: true });
+  scrollTopBtn.addEventListener("click", function () {
+    scrollTopBtn.blur();
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  });
+  updateScrollTopBtn();
+
   var explorer = { mode: null, agency: null, type: null, query: "", only: false };
   var noticeSort = "deadline"; /* 마감순이 기본, 최신순으로 바꿀 수 있다 */
   function sortNotices(list) {
@@ -6075,7 +6329,12 @@
       ["policyConditionBar", "policyConditionBarTitle", "policyConditionBarSub", "policyConditionBarBtn", "입력하면 정책마다 신청 가능성이 표시됩니다."]
     ].forEach(function (bar) {
       document.getElementById(bar[0]).classList.toggle("is-set", conditionSet);
-      document.getElementById(bar[1]).textContent = conditionSet ? "✓ 내 조건 적용 중" : "① 내 조건 먼저 정하기";
+      var barTitle = document.getElementById(bar[1]);
+      if (conditionSet) {
+        barTitle.innerHTML = '<span class="condition-check" aria-hidden="true">✓</span>내 조건 적용 중';
+      } else {
+        barTitle.textContent = "① 내 조건 먼저 정하기";
+      }
       document.getElementById(bar[2]).innerHTML = conditionSet
         ? '<span class="seg">' + maritalText + '</span> · <span class="seg">연소득 ' + fmtMan(d.incomeSum) + '</span> · <span class="seg">' + housingText + "</span>"
         : bar[4];
@@ -6206,6 +6465,12 @@
       ? document.getElementById("policyConditionBar")
       : (explorer.mode ? document.getElementById("explorer") : document.getElementById("conditionBar"));
     goToStart(target);
+    /* 입력 완료 체크가 살짝 튀어오르게 (두 조건 바 모두) */
+    document.querySelectorAll(".condition-check").forEach(function (badge) {
+      badge.classList.remove("is-just-done");
+      void badge.offsetWidth;
+      badge.classList.add("is-just-done");
+    });
   }
   document.getElementById("conditionBarBtn").addEventListener("click", openConditionForm);
   document.getElementById("policyConditionBarBtn").addEventListener("click", openConditionForm);
@@ -6354,14 +6619,17 @@
           "<span>" + g.items.length + "건</span></h5>" + g.items.map(eventRow).join("");
       }).join("");
   }
+  /* 달력은 청약 화면 맨 아래에 두지 않는다. 우측 상단 메뉴에서만 열고,
+     열리면 청약 제목 바로 아래에 펼쳐진다 */
   var calendarSection = document.getElementById("calendarSection");
-  var calendarEntry = document.getElementById("calendarEntry");
-  calendarEntry.addEventListener("click", function () {
-    var willOpen = calendarSection.hidden;
-    calendarSection.hidden = !willOpen;
-    calendarEntry.setAttribute("aria-expanded", String(willOpen));
-    calendarEntry.querySelector("span").textContent = willOpen ? "접수 일정 달력 접기" : "접수 일정 달력";
-    if (willOpen) { renderCalendar(); revealStart(calendarSection.querySelector(".calendar-box") || calendarSection); }
+  function setCalendarOpen(open) {
+    calendarSection.hidden = !open;
+    document.getElementById("menuCalendarItem")
+      .setAttribute("aria-expanded", String(open));
+    if (open) renderCalendar();
+  }
+  document.getElementById("calendarClose").addEventListener("click", function () {
+    setCalendarOpen(false);
   });
   document.getElementById("calendarPrev").addEventListener("click", function () {
     if (calendarIdx > 0) { calendarIdx--; renderCalendar(); }
@@ -6907,6 +7175,86 @@
     placeCheckSection("policy");
     setCheckOpen(true);
     goToStart(document.getElementById("results"));
+  });
+
+  /* ---------- 우측 상단 메뉴 ---------- */
+  var mainMenu = document.getElementById("mainMenu");
+  var menuBtns = document.querySelectorAll(".menu-btn");
+  var lastMenuBtn = null;
+  function setMenuOpen(open, btn) {
+    if (btn) lastMenuBtn = btn;
+    mainMenu.classList.toggle("is-open", open);
+    mainMenu.setAttribute("aria-hidden", String(!open));
+    menuBtns.forEach(function (b) {
+      b.setAttribute("aria-expanded", String(open));
+      b.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    });
+    if (open) {
+      /* 지금 보고 있는 화면 표시 + 관심 공고 건수 */
+      mainMenu.querySelectorAll(".menu-item").forEach(function (item) {
+        /* 달력은 청약 전용이라 청약 화면 메뉴에서만 보인다 */
+        if (item.getAttribute("data-menu-go") === "calendar") {
+          item.hidden = currentView !== "cheongyak";
+          document.getElementById("menuCalendarSub").textContent =
+            calendarSection.hidden ? "접수 시작·마감 일정" : "열려 있어요 · 눌러서 접기";
+        }
+        var isCurrent = item.getAttribute("data-menu-go") === currentView;
+        item.classList.toggle("is-current", isCurrent);
+        if (isCurrent) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+        item.querySelector(".menu-chevron").textContent = isCurrent ? "✓" : "›";
+      });
+      document.getElementById("menuSavedSub").textContent =
+        "★ 저장한 공고 " + document.getElementById("savedCount").textContent;
+    }
+  }
+  function menuIsOpen() { return mainMenu.classList.contains("is-open"); }
+  menuBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () { setMenuOpen(!menuIsOpen(), btn); });
+  });
+  document.addEventListener("click", function (e) {
+    if (!menuIsOpen()) return;
+    if (mainMenu.contains(e.target)) return;
+    if (e.target.closest && e.target.closest(".menu-btn")) return;
+    setMenuOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menuIsOpen()) {
+      setMenuOpen(false);
+      if (lastMenuBtn) lastMenuBtn.focus();
+    }
+  });
+  window.addEventListener("scroll", function () {
+    if (menuIsOpen()) setMenuOpen(false);
+  }, { passive: true });
+  mainMenu.querySelectorAll(".menu-item").forEach(function (item) {
+    item.addEventListener("click", function () {
+      var go = item.getAttribute("data-menu-go");
+      setMenuOpen(false);
+      if (go === "home" || go === "cheongyak" || go === "policy") {
+        showView(go);
+      } else if (go === "saved") {
+        if (currentView !== "cheongyak") showView("cheongyak", false);
+        if (explorer.mode !== "saved") {
+          explorer.mode = "saved";
+          explorer.agency = null;
+          explorer.type = null;
+          explorer.query = "";
+          document.getElementById("noticeSearchInput").value = "";
+        }
+        openExplorer();
+      } else if (go === "calendar") {
+        if (currentView !== "cheongyak") showView("cheongyak", false);
+        if (calendarSection.hidden) {
+          setCalendarOpen(true);
+          revealStart(calendarSection.querySelector(".calendar-box") || calendarSection);
+        } else {
+          setCalendarOpen(false);
+        }
+      } else if (go === "condition") {
+        openConditionForm();
+      }
+    });
   });
 
   syncInputs();
