@@ -2708,7 +2708,7 @@
     display: block; margin-top: 2px; font-size: 13px;
     font-weight: 600;  line-height: 1.4; white-space: nowrap;
   }
-  /* 보조 항목(내 조건 작성·관심 공고·접수 일정 달력)은
+  /* 보조 항목(내 조건 정하기·관심 공고·접수 일정 달력)은
      홈·청약·정책보다 한 단계 작게 둬 위계를 만든다 */
   .menu-item[data-menu-go="condition"],
   .menu-item[data-menu-go="saved"],
@@ -3051,7 +3051,7 @@
   }
 
   /* ---------- 조건 작성 탭 + 작은 진입 ----------
-     조건 작성은 맨 앞(첫 화면)과 메뉴의 '내 조건 작성' 탭으로 빼고,
+     조건 작성은 맨 앞(첫 화면)과 메뉴의 '내 조건 정하기' 탭으로 빼고,
      청약·정책 화면에는 큰 색 박스 대신 한 줄짜리 작은 진입만 남긴다.
      눌러서 조건 탭으로 가고, 다 쓰면 원래 화면으로 돌아온다 */
   .home-condition {
@@ -6337,8 +6337,8 @@
     border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1),
-      opacity .2s cubic-bezier(.22, 1, .36, 1);
+    transition: grid-template-rows .22s ease-out,
+      opacity .22s ease-out, margin-top .22s ease-out;
   }
   body .panel-motion.is-panel-open {
     grid-template-rows: 1fr;
@@ -6351,8 +6351,8 @@
   }
   body .panel-motion-content { display: block; }
   #viewCheongyak .explorer.is-saved-motion {
-    transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1),
-      opacity .2s cubic-bezier(.22, 1, .36, 1);
+    transition: grid-template-rows .22s ease-out,
+      opacity .22s ease-out, margin-top .22s ease-out;
   }
   @media (prefers-reduced-motion: reduce) {
     body .panel-motion,
@@ -6723,6 +6723,66 @@
   }
   /* 추가 조건 그룹은 선택 항목이라 번호 대신 + 로 표시 */
   .cond-group[data-cond-group="extra"] .cond-step { font-weight: 800; }
+
+  /* ---------- 팝업 블러·스크롤 투명화·기관 목록 닫힘 ----------
+     공고 요약·용어 팝업·메뉴 뒤는 다시 블러로 비우고,
+     스크롤 중 상단 헤더·단계 바는 .25, 하단 바·공유 버튼은
+     .3까지 옅어졌다가 멈추면 부드럽게 돌아온다. */
+  body .notice-detail-backdrop,
+  body .term-backdrop,
+  body .menu-scrim {
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+  body .view-top {
+    transition: opacity .45s cubic-bezier(.4, 0, .2, 1),
+      background-color .3s ease, border-color .3s ease;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    transition: opacity .45s cubic-bezier(.4, 0, .2, 1);
+  }
+  body.is-scrolling:not(.menu-open):not(.detail-open)
+      .view-top:not(:has(:focus-visible)),
+  body.is-scrolling:not(.menu-open):not(.detail-open)
+      :is(#viewHome, #viewCheongyak, #viewPolicy,
+      #viewCondition) .start-steps:not(:has(:focus-visible)) {
+    opacity: .25;
+    transition-duration: .3s;
+  }
+  body.is-scrolling-bottom .sticky-summary:not(:has(:focus-visible)),
+  body.is-scrolling-bottom .share-btn#shareBtn:not(:focus-visible),
+  body.is-scrolling-bottom footer .share-btn#shareBtn:not(:focus-visible) {
+    opacity: .3;
+  }
+  /* 메뉴·상세 시트가 열리면 공유 버튼 숨김이 스크롤 투명화보다 우선 */
+  body.menu-open .share-btn#shareBtn,
+  body.detail-open .share-btn#shareBtn,
+  body.menu-open footer .share-btn#shareBtn,
+  body.detail-open footer .share-btn#shareBtn {
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  /* 기관 목록 등 패널: 패딩·테두리·배경은 안쪽 래퍼
+     (.panel-motion-content)가 들고, 바깥은 높이·투명도·
+     위쪽 간격만 .22s로 한 번에 접힌 뒤 hidden이 된다.
+     margin-top이 마지막에 툭 사라지지 않게 같이 줄인다 */
+  body .panel-motion:not(.is-panel-open) {
+    margin-top: 0 !important;
+  }
+  body .panel-motion > .panel-motion-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  #viewCheongyak .explorer.is-saved-motion:not(.is-open) {
+    margin-top: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body .view-top,
+    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+        .start-steps {
+      transition: none;
+    }
+  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -6774,7 +6834,7 @@
     </div>
     <button type="button" class="home-condition" id="homeConditionEntry" aria-controls="viewCondition">
       <span class="home-condition-main">
-        <strong id="homeConditionTitle">내 조건 작성</strong>
+        <strong id="homeConditionTitle">내 조건 정하기</strong>
         <span id="homeConditionSub">한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.</span>
       </span>
       <span class="home-condition-go" id="homeConditionGo">작성하기 ›</span>
@@ -7308,7 +7368,7 @@
       <li><button type="button" class="step-btn" data-cond-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
     </ol>
     <header class="part-head">
-      <h2>내 조건 작성</h2>
+      <h2>내 조건 정하기</h2>
       <p>한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.</p>
     </header>
     <div id="conditionTabBody"></div>
@@ -7390,7 +7450,7 @@
   </button>
   <div class="menu-divider" aria-hidden="true"></div>
   <button type="button" class="menu-item" style="--i:3" data-menu-go="condition">
-    <span class="menu-text"><span class="menu-label">내 조건 작성</span><span class="menu-sub" id="menuConditionSub">신청 가능성 표시 기준</span></span>
+    <span class="menu-text"><span class="menu-label">내 조건 정하기</span><span class="menu-sub" id="menuConditionSub">신청 가능성 표시 기준</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
   <button type="button" class="menu-item" style="--i:4" data-menu-go="saved">
@@ -9432,7 +9492,7 @@
         if (el._panelMotionToken !== token) return;
         el._panelMotionTimer = null;
         el.hidden = true;
-      }, 380);
+      }, 290);
     }
   }
   /* 지역 정책 스크립트에서도 같은 패널 모션을 쓴다 */
@@ -10514,6 +10574,12 @@
     renderRegionTools();
     updateNoticeCounts();
     var box = document.getElementById("explorer");
+    /* 닫는 동안 기관 카드의 선택 표시(배지·나머지 회색)를 먼저
+       풀면 패널 축소와 겹쳐 두 번 튀어 보인다. 닫힘이 끝난
+       뒤에 풀도록 지금 펼쳐진 카드를 기억해 둔다 */
+    var closingAgencyBtn = (!explorer.mode && !box.hidden && box.innerHTML)
+      ? document.querySelector('[data-agency][aria-expanded="true"]')
+      : null;
     document.querySelectorAll("[data-agency]").forEach(function (b) {
       var openType = b.getAttribute("data-open-type");
       b.setAttribute("aria-expanded", String(explorer.mode !== "search" &&
@@ -10540,15 +10606,23 @@
         return;
       }
       if (!box.hidden && box.innerHTML) {
-        /* 닫힐 때도 짧게 접히며 사라진다 */
+        /* 닫힐 때도 한 번에 접히며 사라진다. 내용이 애니메이션
+           도중에 지워지면 높이가 툭 꺾이므로, .22s 전환이 끝난
+           뒤에만 비우고 기관 카드 선택 표시도 그때 푼다 */
         var closingBox = box;
+        if (closingAgencyBtn) {
+          closingAgencyBtn.setAttribute("aria-expanded", "true");
+        }
         animatePanel(closingBox, false);
         window.setTimeout(function () {
           if (!explorer.mode) {
             closingBox.innerHTML = "";
             closingBox.classList.remove("is-rent", "is-sale");
+            if (closingAgencyBtn) {
+              closingAgencyBtn.setAttribute("aria-expanded", "false");
+            }
           }
-        }, motionReduceQuery.matches ? 0 : 210);
+        }, motionReduceQuery.matches ? 0 : 300);
       } else {
         box.hidden = true; box.innerHTML = "";
         box.classList.remove("is-rent", "is-sale");
@@ -10582,6 +10656,9 @@
       explorer.mode !== "search" && explorer.mode !== "saved" &&
       explorer.agency === "청약홈");
     var explorerWasHidden = box.hidden;
+    var explorerWasClosing = !box.hidden &&
+      box.classList.contains("panel-motion") &&
+      !box.classList.contains("is-panel-open");
     var savedWasOpen = explorer.mode === "saved" && !box.hidden &&
       box.classList.contains("is-open");
     if (explorer.mode === "saved") {
@@ -10725,7 +10802,9 @@
       else openSavedExplorerMotion(box);
     } else {
       box.innerHTML = html + explorerFoot();
-      if (explorerWasHidden) { box.hidden = true; animatePanel(box, true); }
+      if (explorerWasHidden || explorerWasClosing) {
+        box.hidden = true; animatePanel(box, true);
+      }
     }
     var back = document.getElementById("explorerBack");
     if (back) back.addEventListener("click", function () {
@@ -10944,7 +11023,7 @@
     /* 초기화·입력으로 조건 유무가 바뀌면 완료 버튼 문구도 바로 바꾼다 */
     updateConditionDoneLabel();
     document.getElementById("homeConditionTitle").textContent =
-      conditionSet ? "내 조건 적용 중" : "내 조건 작성";
+      conditionSet ? "내 조건 적용 중" : "내 조건 정하기";
     document.getElementById("homeConditionSub").innerHTML = conditionSet
       ? '<span class="seg">' + maritalText + '</span> · <span class="seg">연소득 ' + fmtMan(d.incomeSum) + '</span> · <span class="seg">' + housingText + "</span>"
       : "한 번 작성하면 청약·정책 모두 신청 가능성이 표시됩니다.";
@@ -11066,7 +11145,7 @@
         : conditionOrigin === "home" ? "첫 화면으로" : "공고 보기")
       : (conditionSet ? "조건 바꾸기" : "조건 작성");
   }
-  /* 조건 폼 자리: 청약·정책 화면 안이 아니라 '내 조건 작성' 탭 안에 둔다.
+  /* 조건 폼 자리: 청약·정책 화면 안이 아니라 '내 조건 정하기' 탭 안에 둔다.
      어느 진입으로 왔든 같은 조건을 쓰고, 다 쓰면 원래 화면으로 돌아간다. */
   /* 완료 버튼 문구: 실제로 입력한 조건이 있을 때만 '이 조건으로',
      초기화했거나 아직 입력 전이면 '조건 없이'로 보여준다 */
@@ -11770,7 +11849,7 @@
           ? stepSavedScroll.home : 0);
       });
     } else if (idx === 1) {
-      /* 2번 단계는 내 조건 작성 화면이다 */
+      /* 2번 단계는 내 조건 정하기 화면이다 */
       stepTransition(view, "condition", dir, function () {
         var restoreY = keepPosition && stepSavedScroll.condition != null
           ? stepSavedScroll.condition : null;
