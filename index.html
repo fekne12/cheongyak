@@ -4353,10 +4353,10 @@
 
   /* ---------- 공유하기: 상단 메뉴가 아니라 화면 좌측 하단 ----------
      버튼은 하나만 둔다. 하단 '조건 바꾸기' 바가 있는 화면
-     (청약·정책·내 조건)의 폰에서는 그 바 왼쪽 끝에 아이콘으로
-     들어가 본문을 가리지 않고, 바가 없는 첫 화면·검색과
-     넓은 화면에서는 좌측 하단 모서리의 작은 알약으로 보인다.
-     면·그림자는 맨 위로 버튼과 같은 흰 유리 + 회색 그림자 */
+     (청약·정책·내 조건)의 폰에서는 그 바 왼쪽 끝에 원형 박스·
+     그림자 없이 아이콘만으로 들어가 본문을 가리지 않고, 바가
+     없는 첫 화면·검색과 넓은 화면에서는 좌측 하단 모서리의
+     작은 알약으로 보인다 */
   .share-btn {
     position: fixed; z-index: 30;
     left: 18px;
@@ -4389,17 +4389,33 @@
       left: 16px;
       bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       width: 46px; padding: 0; justify-content: center;
+      /* 바 안에 또 원형 박스를 넣지 않는다: 아이콘만 보인다.
+         터치 영역(46px)은 그대로 둔다 */
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
+    body[data-view="cheongyak"] .share-btn svg,
+    body[data-view="policy"] .share-btn svg,
+    body[data-view="condition"] .share-btn svg { width: 20px; height: 20px; }
     body[data-view="cheongyak"] .share-btn:not(.is-feedback):not(.is-url) .share-label,
     body[data-view="policy"] .share-btn:not(.is-feedback):not(.is-url) .share-label,
     body[data-view="condition"] .share-btn:not(.is-feedback):not(.is-url) .share-label {
       display: none;
     }
-    /* 복사 결과·주소를 보여줄 때만 알약으로 넓어진다 */
+    /* 복사 결과·주소를 보여줄 때만 글자만큼 넓어진다(박스 없이 바 위에).
+       그 동안 건수 글자는 비켜서 겹치지 않게 한다 */
     body[data-view="cheongyak"] .share-btn:is(.is-feedback, .is-url),
     body[data-view="policy"] .share-btn:is(.is-feedback, .is-url),
     body[data-view="condition"] .share-btn:is(.is-feedback, .is-url) {
-      width: auto; padding: 0 17px;
+      width: auto; padding: 0 4px;
+    }
+    body[data-view="cheongyak"]:has(.share-btn:is(.is-feedback, .is-url)) .sticky-summary .counts,
+    body[data-view="policy"]:has(.share-btn:is(.is-feedback, .is-url)) .sticky-summary .counts,
+    body[data-view="condition"]:has(.share-btn:is(.is-feedback, .is-url)) .sticky-summary .counts {
+      opacity: 0;
     }
     body[data-view="cheongyak"] .sticky-summary,
     body[data-view="policy"] .sticky-summary,
