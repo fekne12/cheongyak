@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 프레임 앤 하우스: 집 모양 틀 안에 주황·파랑 겹친 면과 체크.
-       네모 배경 없이 투명하게 둔다 -->
-  <path fill="#f28c28" fill-opacity="0.9" d="M33 54C21.5 54 16.5 46 16.5 32.5c9.5 0 16.5 8 16.5 21.5Z"/>
-  <path fill="#2f7fc4" fill-opacity="0.85" d="M33 54c11.5 0 16.5-8 16.5-21.5-9.5 0-16.5 8-16.5 21.5Z"/>
-  <path fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="m25.5 43.5 5.2 5.2L40 39"/>
-  <path fill="none" stroke="#004ea2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M13.5 42V30.5L32 12.5l18.5 18V42M13.5 49v5.5A1.5 1.5 0 0 0 15 56h9M50.5 49v5.5A1.5 1.5 0 0 1 49 56h-9"/>
+  <!-- 미니멀 지붕 & 체크: 정책 파랑 지붕과 청약 주황 체크만 남긴 픽토그램 -->
+  <path fill="none" stroke="#004ea2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M9 35 32 13l17 16"/>
+  <path fill="none" stroke="#f28c28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="m27 42 11 11 19-22"/>
 </svg>
