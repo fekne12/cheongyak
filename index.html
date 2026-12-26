@@ -4739,6 +4739,27 @@
   #viewPolicy .theme-btn { color: #004ea2; }
   html.theme-dark #viewCheongyak .theme-btn { color: #f6b57e; }
   html.theme-dark #viewPolicy .theme-btn { color: #8fc4f5; }
+
+  /* 어둡게 모드 박스 밝게 + 전환 부드럽게 */
+  html.theme-dark .part-cheongyak { background: linear-gradient(160deg, #5a3d22, #45301c); }
+  html.theme-dark .part-policy { background: linear-gradient(160deg, #26507c, #1c3d60); }
+  html.theme-dark #viewCheongyak .agency-card { background: linear-gradient(160deg, #543a20, #402c18); }
+  html.theme-dark .tint-blue { background: linear-gradient(160deg, #2a4a6e, #1f3a58); }
+  html.theme-dark .tint-peach { background: linear-gradient(160deg, #5c3f24, #47301c); }
+  html.theme-dark .tint-mint { background: linear-gradient(160deg, #2c463a, #21362c); }
+  html.theme-dark .tint-lav { background: linear-gradient(160deg, #403a63, #302c4e); }
+  html.theme-dark .home-search, html.theme-dark .searchbar,
+  html.theme-dark #viewCheongyak .searchbar, html.theme-dark #viewPolicy .searchbar,
+  html.theme-dark .start-steps { background: #30303a; }
+  html.theme-dark .policy-card, html.theme-dark .notice-row,
+  html.theme-dark .check-entry, html.theme-dark .detail-sheet,
+  html.theme-dark .calendar-sheet { background: #26262e; }
+  html.theme-dark .region-chip, html.theme-dark .saved-entry,
+  html.theme-dark #viewCheongyak .saved-entry { background: #2c2c34; }
+  html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+    transition: background-color .45s ease, color .45s ease, border-color .45s ease,
+      fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
+  }
 </style>
 <script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
 </head>
@@ -9421,7 +9442,9 @@
 document.addEventListener("click", function (e) {
   var b = e.target.closest(".theme-btn");
   if (!b) return;
+  document.documentElement.classList.add("theme-switching");
   var dark = document.documentElement.classList.toggle("theme-dark");
+  setTimeout(function () { document.documentElement.classList.remove("theme-switching"); }, 500);
   try { localStorage.setItem("cheongyak-theme", dark ? "dark" : "light"); } catch (err) {}
   document.querySelectorAll(".theme-btn").forEach(function (x) {
     x.setAttribute("aria-label", dark ? "밝게 보기" : "어둡게 보기");
