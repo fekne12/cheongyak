@@ -4231,6 +4231,45 @@
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition) .start-steps li.is-current .step-num {
     background: var(--step-accent); color: #fff;
   }
+  /* ---------- 건너뛴 2번 표시 ----------
+     조건(2번)을 정하지 않은 채 3번(기관·종류 보기)에 와 있으면,
+     2번 칸 전체를 회색으로 죽이고 번호 자리에 회색 ✕를 띄워
+     아직 안 했다는 게 바로 보이게 한다. 조건을 정하면 위 규칙대로
+     초록 번호(완료)로 돌아오고, 2번 화면에 들어가 있는 동안이나
+     첫 화면(아직 건너뛰기 전)에서는 ✕를 띄우지 않는다.
+     칸은 그대로 눌러서 조건을 정하러 갈 수 있다 */
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) {
+    background: #f5f5f7; color: #86868b; font-weight: 700;
+  }
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) .step-num {
+    background: #f5f5f7; color: transparent;
+    border: 1.5px dashed #b9b9bf;
+  }
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) .step-num::after {
+    content: "✕"; position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: #86868b; font-size: 11.5px; font-weight: 900; line-height: 1;
+  }
+  /* 완료한 단계는 번호 대신 초록 원에 흰 체크:
+     1번은 청약·정책에 들어온 순간부터, 2번은 조건을 정한 뒤부터.
+     안 한 2번의 회색 ✕와 짝을 이뤄 한눈에 갈린다 */
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps li.is-done:not(.is-current) .step-num,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps li:nth-child(2):not(.is-current) .step-num {
+    background: #0a7a43; color: transparent; border: 0;
+  }
+  body :is(#viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps li.is-done:not(.is-current) .step-num::after,
+  body.condition-set :is(#viewCheongyak, #viewPolicy)
+      .start-steps li:nth-child(2):not(.is-current) .step-num::after {
+    content: "✓"; position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: #fff; font-size: 12.5px; font-weight: 900; line-height: 1;
+  }
 </style>
 </head>
 <body data-view="home">
@@ -4297,7 +4336,7 @@
     <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span> <span class="nowrap">2026년 12월 26일 기준</span></p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
-    <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
+    <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 눌러 보기</span></button></li>
   </ol>
@@ -4446,7 +4485,7 @@
     <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
-    <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
+    <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">종류 고르기</span></button></li>
   </ol>
@@ -7303,6 +7342,13 @@
     var maritalText = state.marital === "single" ? "미혼" : state.marital === "soon" ? "결혼 예정" : "기혼 " + state.marriageYears + "년차";
     var housingText = state.housing === "none" ? "무주택" : state.housing === "bunyang" ? "분양권·입주권 보유" : "주택 보유";
     document.body.classList.toggle("condition-set", conditionSet);
+    /* 순서 바 2번의 회색 ✕(아직 안 함)·체크(완료)를 화면 낭독에도 전한다 */
+    document.querySelectorAll(
+      '#viewCheongyak [data-step-go="1"], #viewPolicy [data-step-go="1"]'
+    ).forEach(function (btn) {
+      btn.setAttribute("aria-label",
+        "2단계 내 조건 정하기, " + (conditionSet ? "완료" : "아직 안 함"));
+    });
     /* 예시 불러오기: 지금 조건과 똑같은 예시만 선택 색으로 표시한다.
        예시를 누른 뒤 값을 바꾸면 표시가 꺼지고, 되돌리면 다시 켜진다 */
     document.querySelectorAll("[data-preset]").forEach(function (btn) {
@@ -7769,6 +7815,11 @@
       if (btn) {
         if (i === 1) btn.setAttribute("aria-current", "step");
         else btn.removeAttribute("aria-current");
+        if (i === 0 && origin !== "home") {
+          btn.setAttribute("aria-label", "1단계 청약·정책 선택, 완료");
+        } else if (i === 0) {
+          btn.removeAttribute("aria-label");
+        }
       }
     });
   }
