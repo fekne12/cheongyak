@@ -3154,15 +3154,20 @@
       color .25s ease, filter .25s ease, opacity .25s ease;
   }
 
-  /* 조건 완료 체크: 조건 바 제목 앞 작은 초록 원.
-     입력이 끝나는 순간에만 살짝 튀어오른다 */
+  /* 조건 완료 체크: 조건 바 제목 앞 작은 원. 색은 각 파트 메인 색을 따른다
+     (청약 검붉은색, 정책 파란색). 입력이 끝나는 순간에만 살짝 튀어오른다 */
   .condition-check {
     display: inline-grid; place-items: center;
     width: 20px; height: 20px; border-radius: 50%;
-    background: #0a7a43; color: #fff;
+    color: #fff;
     font-size: 12px; font-weight: 900; line-height: 1;
     margin-right: 7px; vertical-align: -4px;
   }
+  #viewCheongyak .condition-check { background: #86202f; }
+  #viewPolicy .condition-check { background: #004ea2; }
+  /* 적용 중 조건 바 면도 초록 대신 각 파트 메인 색의 연한 톤으로 */
+  #viewCheongyak .condition-bar.is-set { background: #fbeef0; }
+  #viewPolicy .condition-bar.is-set { background: #eaf3fd; }
   .condition-check.is-just-done {
     animation: condition-check-pop .5s cubic-bezier(.22, .61, .36, 1) .2s both;
   }
