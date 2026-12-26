@@ -1011,7 +1011,7 @@
 
   /* ---------- 청약: 임대와 분양 구분 ----------
      LH·SH·GH 임대 공고와 청약홈 분양 공고를 제목 색(임대 파랑,
-     분양 검붉은색)과 회색 구분선으로 나눠 한눈에 구분되게 한다 */
+     분양 주황색)과 회색 구분선으로 나눠 한눈에 구분되게 한다 */
   .cheongyak-kind { margin-top: 22px; }
   .kind-head {
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
@@ -1021,9 +1021,9 @@
     margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -0.01em;
     white-space: nowrap;
   }
-  /* 임대는 파란색, 분양은 검붉은색으로 강조해 구분한다 */
+  /* 임대는 파란색, 분양은 주황색으로 강조해 구분한다 */
   .kind-rent .kind-head h3 { color: #004ea2; }
-  .kind-sale .kind-head h3 { color: #86202f; }
+  .kind-sale .kind-head h3 { color: #ad540f; }
   .kind-head p {
     grid-column: 1; margin: 0; font-size: 13.5px; font-weight: 600;
     color: #55617a; line-height: 1.45; white-space: nowrap;
@@ -1087,11 +1087,11 @@
   .area-head .area-tag { background: #dbeafe; color: #004ea2; }
   #viewPolicy .area-head .area-tag { background: #dcf2e5; color: #06703c; }
 
-  /* 임대는 파랑, 분양은 검붉은색 — 기관명과 건수 배지까지 같은 색으로 */
+  /* 임대는 파랑, 분양은 주황색 — 기관명과 건수 배지까지 같은 색으로 */
   .kind-rent .agency-card .agency { color: #004ea2; }
-  .kind-sale .agency-card .agency { color: #86202f; }
+  .kind-sale .agency-card .agency { color: #ad540f; }
   .kind-rent .kind-total { background: #dbeafe; border-color: #a9c8ec; color: #004ea2; }
-  .kind-sale .kind-total { background: #f5ecec; border-color: #d8c4c7; color: #86202f; }
+  .kind-sale .kind-total { background: #fdf0e2; border-color: #eccdb0; color: #ad540f; }
   .agency-card .mine { border-top-color: #dbe7f5; }
   button.agency-card[aria-expanded="true"] .mine { border-top-color: #b7d2ef; }
 
@@ -1153,13 +1153,13 @@
     margin: 0; font-size: clamp(28px, 4vw, 34px); line-height: 1.2;
     font-weight: 850; letter-spacing: -0.02em; color: #101826;
   }
-  .part-head-cheongyak h2 { color: #86202f; }
+  .part-head-cheongyak h2 { color: #ad540f; }
   .part-head-policy h2 { color: #004ea2; }
-  /* 청약은 검붉은색, 정책(지원받기)은 파란색 —
+  /* 청약은 주황색, 정책(지원받기)은 파란색 —
      첫 화면 두 카드와 각 화면 제목 색상을 맞춘다 */
-  .part-cheongyak { background: #f5ecec; border-color: #d8c4c7; }
-  .part-cheongyak .part-tag { background: #86202f; }
-  .part-cheongyak .part-go { color: #86202f; }
+  .part-cheongyak { background: #fdf0e2; border-color: #eccdb0; }
+  .part-cheongyak .part-tag { background: #ad540f; }
+  .part-cheongyak .part-go { color: #ad540f; }
   .part-policy { background: #dcecfb; border-color: #a9c8ec; }
   .part-policy .part-tag { background: #004ea2; }
   .part-policy .part-go { color: #004ea2; }
@@ -1182,135 +1182,138 @@
   }
 
   /* ---------- 색 정체성 ----------
-     첫 화면은 청약(검붉은색)과 정책(파란색)을 합친 곳이라
+     첫 화면은 청약(주황색)과 정책(파란색)을 합친 곳이라
      "한눈에 모았어요"와 통합 검색 버튼에 두 색을 섞어 쓴다.
-     청약 화면에 들어가면 안쪽 전체가 검붉은색 톤으로,
+     청약 화면에 들어가면 안쪽 전체가 주황색 톤으로,
      정책 화면은 파란색 톤으로 꾸미되, 정책 카테고리 카드의
      지금 색(파랑·민트·연보라·살구)은 그대로 둔다 */
   .hero h1 .mixed {
-    background: linear-gradient(90deg, #86202f 0%, #6b2a56 50%, #004ea2 100%);
+    /* 청약 주황에서 정책 파랑으로 넘어가는 그라데이션.
+       보색이라 바로 섞으면 가운데가 탁해져, 호박색과 청회색을
+       중간 단계로 넣어 부드럽게 이어지게 한다 */
+    background: linear-gradient(90deg, #bc5a12 0%, #c98a3d 34%, #5b7fa6 68%, #004ea2 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .home-search, #viewSearch .searchbar { border-color: #c2b3cc; }
   .home-search .go, #viewSearch .searchbar .go {
-    background: linear-gradient(135deg, #86202f, #004ea2);
+    background: linear-gradient(135deg, #bc5a12 0%, #8a7a6a 52%, #004ea2 100%);
   }
-  .part-cheongyak h2 { color: #86202f; }
+  .part-cheongyak h2 { color: #ad540f; }
   .part-policy h2 { color: #004ea2; }
   body[data-view="home"], body[data-view="search"] { background: #f7f5f9; }
   body[data-view="cheongyak"] { background: #f7f4f4; }
   body[data-view="policy"] { background: #f4f8fc; }
-  body[data-view="cheongyak"] footer { border-top-color: #e4dbdd; }
-  body[data-view="cheongyak"] .sticky-summary button { background: #86202f; }
+  body[data-view="cheongyak"] footer { border-top-color: #f0ddc9; }
+  body[data-view="cheongyak"] .sticky-summary button { background: #ad540f; }
 
-  /* 통합 검색 결과: 청약 공고는 검붉게, 지원받기는 파랗게 */
+  /* 통합 검색 결과: 청약 공고는 주황색으로, 지원받기는 파랗게 */
   #viewSearch .back-btn { color: #5b2a56; border-color: #c2b3cc; }
   #viewSearch .back-btn:hover { background: #f3eef6; }
   #viewSearch .back-btn .back-dest { color: #8a7595; }
-  #unifiedResults .notice-group:nth-child(1) h3 { background: #ece0e2; color: #6d1826; }
-  #unifiedResults .notice-group:nth-child(1) h3 span { color: #8a4a55 !important; }
-  #unifiedResults .notice-group:nth-child(1) .notice-row:hover { border-color: #86202f; background: #faf6f6; }
+  #unifiedResults .notice-group:nth-child(1) h3 { background: #f7e3cf; color: #8f4308; }
+  #unifiedResults .notice-group:nth-child(1) h3 span { color: #9a6a3d !important; }
+  #unifiedResults .notice-group:nth-child(1) .notice-row:hover { border-color: #ad540f; background: #fffaf3; }
   #unifiedResults .notice-group:nth-child(2) .program-row:hover { border-color: #004ea2; }
 
-  /* ----- 청약 화면: 검붉은색 탭 ----- */
-  #viewCheongyak .back-btn { color: #86202f; border-color: #d8c4c7; }
-  #viewCheongyak .back-btn:hover { background: #f7f0f0; }
-  #viewCheongyak .back-btn .back-dest { color: #a06a73; }
-  #viewCheongyak .part-head p { color: #6b4a50; }
-  #viewCheongyak .searchbar { border-color: #c9adb2; }
-  #viewCheongyak .searchbar .go { background: #86202f; }
+  /* ----- 청약 화면: 주황색 탭 ----- */
+  #viewCheongyak .back-btn { color: #ad540f; border-color: #eccdb0; }
+  #viewCheongyak .back-btn:hover { background: #fef6ec; }
+  #viewCheongyak .back-btn .back-dest { color: #b08355; }
+  #viewCheongyak .part-head p { color: #6e563e; }
+  #viewCheongyak .searchbar { border-color: #e3c39e; }
+  #viewCheongyak .searchbar .go { background: #ad540f; }
   #viewCheongyak .cheongyak-panel {
-    background: #f5ecec; border-color: #d8c4c7;
+    background: #fdf0e2; border-color: #eccdb0;
   }
-  #viewCheongyak .condition-bar { background: #fff; border-color: #d8c4c7; }
+  #viewCheongyak .condition-bar { background: #fff; border-color: #eccdb0; }
   #viewCheongyak .condition-bar.is-set { background: #eef8f2; border-color: #a9dec3; }
-  #viewCheongyak .condition-bar button { background: #86202f; }
-  #viewCheongyak .condition-bar button:hover { background: #6d1826; }
+  #viewCheongyak .condition-bar button { background: #ad540f; }
+  #viewCheongyak .condition-bar button:hover { background: #8f4308; }
   #viewCheongyak .condition-bar.is-set button {
-    background: #fff; color: #86202f; border: 1.5px solid #d8c4c7;
+    background: #fff; color: #ad540f; border: 1.5px solid #eccdb0;
   }
-  /* 구분선은 검붉게 칠하지 않고 따뜻한 회색으로 유지 */
+  /* 구분선은 주황색으로 칠하지 않고 따뜻한 회색으로 유지 */
   #viewCheongyak .condition-divider, #viewCheongyak .kind-divider { border-top-color: #d3c5c8; }
-  /* 임대는 옅은 장미색, 분양은 진한 검붉은색으로 단계 차이를 벌려 구분 */
+  /* 임대는 옅은 장미색, 분양은 진한 주황색으로 단계 차이를 벌려 구분 */
   #viewCheongyak .kind-rent .kind-head h3,
-  #viewCheongyak .kind-rent .agency-card .agency { color: #9e4657; }
-  #viewCheongyak .kind-rent .kind-total { background: #f7f0f0; border-color: #e4dbdd; color: #9e4657; }
+  #viewCheongyak .kind-rent .agency-card .agency { color: #ad540f; }
+  #viewCheongyak .kind-rent .kind-total { background: #fef6ec; border-color: #f0ddc9; color: #ad540f; }
   #viewCheongyak .kind-sale .kind-head h3,
-  #viewCheongyak .kind-sale .agency-card .agency { color: #93381f; }
-  #viewCheongyak .kind-sale .kind-total { background: #fbeadd; border-color: #eec3ab; color: #93381f; }
-  #viewCheongyak .agency-card { border-color: #e4dbdd; }
-  #viewCheongyak .agency-card:hover { border-color: #86202f; }
+  #viewCheongyak .kind-sale .agency-card .agency { color: #c06a1e; }
+  #viewCheongyak .kind-sale .kind-total { background: #fbeadd; border-color: #eec3ab; color: #c06a1e; }
+  #viewCheongyak .agency-card { border-color: #f0ddc9; }
+  #viewCheongyak .agency-card:hover { border-color: #ad540f; }
   #viewCheongyak button.agency-card[aria-expanded="true"] {
-    border-color: #86202f; background: #f5ecec;
-    box-shadow: inset 0 0 0 1px #86202f, 0 10px 24px rgba(29, 29, 31, 0.16);
+    border-color: #ad540f; background: #fdf0e2;
+    box-shadow: inset 0 0 0 1px #ad540f, 0 10px 24px rgba(29, 29, 31, 0.16);
   }
-  #viewCheongyak button.agency-card[aria-expanded="true"]::after { background: #86202f; }
+  #viewCheongyak button.agency-card[aria-expanded="true"]::after { background: #ad540f; }
   #viewCheongyak .agency-card .mine { border-top-color: #e9dee0; }
-  #viewCheongyak button.agency-card[aria-expanded="true"] .mine { border-top-color: #d8c4c7; }
-  #viewCheongyak .explorer { background: #f7f0f0; border-color: #d8c4c7; }
-  #viewCheongyak .explorer-head { border-bottom-color: #e4dbdd; }
-  #viewCheongyak .filter-btn { border-color: #d8c4c7; color: #86202f; }
-  #viewCheongyak .filter-btn[aria-pressed="true"] { background: #86202f; color: #fff; border-color: #86202f; }
-  #viewCheongyak .type-row { border-color: #e4dbdd; }
-  #viewCheongyak .type-row:hover { border-color: #86202f; background: #faf6f6; }
-  #viewCheongyak .type-row::after { color: #86202f; }
-  #viewCheongyak .type-row .t-count { background: #f7f0f0; border-color: #e4dbdd; color: #86202f; }
+  #viewCheongyak button.agency-card[aria-expanded="true"] .mine { border-top-color: #eccdb0; }
+  #viewCheongyak .explorer { background: #fef6ec; border-color: #eccdb0; }
+  #viewCheongyak .explorer-head { border-bottom-color: #f0ddc9; }
+  #viewCheongyak .filter-btn { border-color: #eccdb0; color: #ad540f; }
+  #viewCheongyak .filter-btn[aria-pressed="true"] { background: #ad540f; color: #fff; border-color: #ad540f; }
+  #viewCheongyak .type-row { border-color: #f0ddc9; }
+  #viewCheongyak .type-row:hover { border-color: #ad540f; background: #fffaf3; }
+  #viewCheongyak .type-row::after { color: #ad540f; }
+  #viewCheongyak .type-row .t-count { background: #fef6ec; border-color: #f0ddc9; color: #ad540f; }
   #viewCheongyak .type-row.zero .t-count { background: #eef1f4; border-color: #ccd4e0; color: #7a8494; }
-  #viewCheongyak .notice-group h3 { background: #ece0e2; color: #6d1826; }
-  #viewCheongyak .notice-group h3 span { color: #8a4a55 !important; }
-  #viewCheongyak .notice-row { border-color: #e4dbdd; }
-  #viewCheongyak .notice-row:hover { border-color: #86202f; background: #faf6f6; }
-  #viewCheongyak .explorer-pending, #viewCheongyak .detail-pending { background: #f7f0f0; }
-  #viewCheongyak .explorer-pending button { background: #86202f; }
-  #viewCheongyak .explorer-empty a, #viewCheongyak .explorer-foot button { color: #86202f; }
-  #viewCheongyak .programs-entry { border-color: #d8c4c7; color: #6d1826; }
-  #viewCheongyak .calendar-box { border-color: #d8c4c7; }
-  #viewCheongyak .calendar-nav button { border-color: #d8c4c7; background: #f7f0f0; color: #86202f; }
-  #viewCheongyak .calendar-dow.sat { color: #9c4453; }
-  #viewCheongyak .calendar-day.has-event { background: #f7f0f0; border-color: #d8c4c7; }
-  #viewCheongyak .calendar-day.has-event:hover { border-color: #86202f; }
-  #viewCheongyak .calendar-day.today { box-shadow: inset 0 0 0 2px #86202f; }
-  #viewCheongyak .calendar-day.selected { background: #86202f; border-color: #86202f; }
+  #viewCheongyak .notice-group h3 { background: #f7e3cf; color: #8f4308; }
+  #viewCheongyak .notice-group h3 span { color: #9a6a3d !important; }
+  #viewCheongyak .notice-row { border-color: #f0ddc9; }
+  #viewCheongyak .notice-row:hover { border-color: #ad540f; background: #fffaf3; }
+  #viewCheongyak .explorer-pending, #viewCheongyak .detail-pending { background: #fef6ec; }
+  #viewCheongyak .explorer-pending button { background: #ad540f; }
+  #viewCheongyak .explorer-empty a, #viewCheongyak .explorer-foot button { color: #ad540f; }
+  #viewCheongyak .programs-entry { border-color: #eccdb0; color: #8f4308; }
+  #viewCheongyak .calendar-box { border-color: #eccdb0; }
+  #viewCheongyak .calendar-nav button { border-color: #eccdb0; background: #fef6ec; color: #ad540f; }
+  #viewCheongyak .calendar-dow.sat { color: #ad540f; }
+  #viewCheongyak .calendar-day.has-event { background: #fef6ec; border-color: #eccdb0; }
+  #viewCheongyak .calendar-day.has-event:hover { border-color: #ad540f; }
+  #viewCheongyak .calendar-day.today { box-shadow: inset 0 0 0 2px #ad540f; }
+  #viewCheongyak .calendar-day.selected { background: #ad540f; border-color: #ad540f; }
   #viewCheongyak .calendar-day.selected .d-count { color: #f3cdd3; }
-  #viewCheongyak .calendar-event { border-color: #e4dbdd; }
-  #viewCheongyak .calendar-event:hover { border-color: #86202f; }
-  #viewCheongyak .calendar-filter { background: #f7f0f0; }
-  #viewCheongyak .calendar-filter button { background: #86202f; }
+  #viewCheongyak .calendar-event { border-color: #f0ddc9; }
+  #viewCheongyak .calendar-event:hover { border-color: #ad540f; }
+  #viewCheongyak .calendar-filter { background: #fef6ec; }
+  #viewCheongyak .calendar-filter button { background: #ad540f; }
   #viewCheongyak .calendar-filter.is-mine { background: #eef8f2; }
-  #viewCheongyak .calendar-filter.is-mine button { background: #fff; color: #86202f; border: 1.5px solid #a9dec3; }
+  #viewCheongyak .calendar-filter.is-mine button { background: #fff; color: #ad540f; border: 1.5px solid #a9dec3; }
   #viewCheongyak .calendar-group-head:not(.g-ok):not(.g-check):not(.g-no):not(.g-closed) {
-    background: #ece0e2; color: #6d1826;
+    background: #f7e3cf; color: #8f4308;
   }
   #viewCheongyak .calendar-group-head:not(.g-ok):not(.g-check):not(.g-no):not(.g-closed) span {
-    color: #8a4a55 !important;
+    color: #9a6a3d !important;
   }
-  #viewCheongyak .glossary { background: #f7f0f0; border-color: #e4dbdd; }
-  #viewCheongyak .glossary h3 { color: #6d1826; }
-  #viewCheongyak .term-card { border-color: #e4dbdd; }
-  #viewCheongyak .term-card .term-kind { background: #f5ecec; color: #86202f; }
-  /* 청약에서 펼친 내 조건 입력·결과도 검붉은색으로 */
-  #viewCheongyak .form-card { border-color: #e4dbdd; }
-  #viewCheongyak .preset-btn { border-color: #e4dbdd; background: #f7f0f0; color: #86202f; }
-  #viewCheongyak .preset-btn:hover { background: #f5ecec; }
-  #viewCheongyak .field-head .val input { color: #86202f; }
-  #viewCheongyak input[type="range"] { accent-color: #86202f; }
-  #viewCheongyak .chip[aria-pressed="true"] { background: #86202f; border-color: #86202f; }
-  #viewCheongyak .derived { background: #f7f0f0; }
-  #viewCheongyak .derived b { color: #86202f; }
-  #viewCheongyak .condition-done { background: #86202f; }
-  #viewCheongyak .condition-done:hover { background: #6d1826; }
+  #viewCheongyak .glossary { background: #fef6ec; border-color: #f0ddc9; }
+  #viewCheongyak .glossary h3 { color: #8f4308; }
+  #viewCheongyak .term-card { border-color: #f0ddc9; }
+  #viewCheongyak .term-card .term-kind { background: #fdf0e2; color: #ad540f; }
+  /* 청약에서 펼친 내 조건 입력·결과도 주황색으로 */
+  #viewCheongyak .form-card { border-color: #f0ddc9; }
+  #viewCheongyak .preset-btn { border-color: #f0ddc9; background: #fef6ec; color: #ad540f; }
+  #viewCheongyak .preset-btn:hover { background: #fdf0e2; }
+  #viewCheongyak .field-head .val input { color: #ad540f; }
+  #viewCheongyak input[type="range"] { accent-color: #ad540f; }
+  #viewCheongyak .chip[aria-pressed="true"] { background: #ad540f; border-color: #ad540f; }
+  #viewCheongyak .derived { background: #fef6ec; }
+  #viewCheongyak .derived b { color: #ad540f; }
+  #viewCheongyak .condition-done { background: #ad540f; }
+  #viewCheongyak .condition-done:hover { background: #8f4308; }
   #viewCheongyak .result-main .benefit .cat,
-  #viewCheongyak .detail-benefit .cat { color: #86202f; }
-  #viewCheongyak .detail-btn { border-color: #d8c4c7; background: #f7f0f0; color: #86202f; }
-  #viewCheongyak .detail-btn:hover { background: #f5ecec; }
-  #viewCheongyak .result-card.open .detail-btn { background: #86202f; border-color: #86202f; color: #fff; }
-  #viewCheongyak .result-detail { background: #faf6f6; }
-  #viewCheongyak .cat-tag { background: #f5ecec; color: #86202f; }
-  #viewCheongyak .timing-tag { background: #f7f0f0; color: #86202f; }
-  #viewCheongyak .mark-info { background: #f5ecec; color: #86202f; }
-  #viewCheongyak .official a { color: #86202f; }
-  #viewCheongyak .official-go { background: #86202f; }
-  #viewCheongyak .official-go:hover { background: #6d1826; }
+  #viewCheongyak .detail-benefit .cat { color: #ad540f; }
+  #viewCheongyak .detail-btn { border-color: #eccdb0; background: #fef6ec; color: #ad540f; }
+  #viewCheongyak .detail-btn:hover { background: #fdf0e2; }
+  #viewCheongyak .result-card.open .detail-btn { background: #ad540f; border-color: #ad540f; color: #fff; }
+  #viewCheongyak .result-detail { background: #fffaf3; }
+  #viewCheongyak .cat-tag { background: #fdf0e2; color: #ad540f; }
+  #viewCheongyak .timing-tag { background: #fef6ec; color: #ad540f; }
+  #viewCheongyak .mark-info { background: #fdf0e2; color: #ad540f; }
+  #viewCheongyak .official a { color: #ad540f; }
+  #viewCheongyak .official-go { background: #ad540f; }
+  #viewCheongyak .official-go:hover { background: #8f4308; }
   #viewCheongyak .official-go .go-where { color: #f3cdd3; }
 
   /* ----- 정책 화면: 파란색이 주, 카테고리 색은 그대로 ----- */
@@ -1331,12 +1334,12 @@
   /* ---------- 내 조건 박스·구분선 양식 통일 ----------
      청약·정책 모두 본내용 패널/카테고리 밖에 같은 크기의 박스를 두고,
      그 아래 같은 회색 구분선을 긋는다. 다른 건 색뿐이다:
-     청약은 옅은 검붉은색, 정책은 옅은 파란색 */
+     청약은 옅은 주황색, 정책은 옅은 파란색 */
   #viewCheongyak .condition-bar, #viewPolicy .condition-bar {
     margin-top: 20px; padding: 11px 12px 11px 18px;
     border: 1.5px solid; border-radius: 16px;
   }
-  #viewCheongyak .condition-bar { background: #f7f0f0; border-color: #d8c4c7; }
+  #viewCheongyak .condition-bar { background: #fef6ec; border-color: #eccdb0; }
   #viewPolicy .condition-bar { background: #eaf3fd; border-color: #c3d9f2; }
   #viewCheongyak .condition-bar.is-set, #viewPolicy .condition-bar.is-set {
     background: #eef8f2; border-color: #a9dec3;
@@ -1545,7 +1548,7 @@
   }
 
   /* ---------- 애플식 미니멀 다듬기 ----------
-     구조와 색 구분(청약 검붉은색 · 정책 파란색)은 그대로 두고,
+     구조와 색 구분(청약 주황색 · 정책 파란색)은 그대로 두고,
      넓은 여백, 큰 제목, 옅은 그라데이션 배경, 얇은 테두리와
      부드럽고 넓게 퍼지는 그림자, 절제된 전환으로만 느낌을 바꾼다 */
   body { color: #1d1d1f; letter-spacing: -0.01em; }
@@ -1553,7 +1556,7 @@
     background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 52%, #f7f4f8 100%);
   }
   body[data-view="cheongyak"] {
-    background: linear-gradient(180deg, #fdfafa 0%, #f7f4f4 42%, #f5f5f7 100%);
+    background: linear-gradient(180deg, #fffbf6 0%, #f7f4f4 42%, #f5f5f7 100%);
   }
   body[data-view="policy"] {
     background: linear-gradient(180deg, #fbfdff 0%, #f4f8fc 42%, #f5f5f7 100%);
@@ -1591,7 +1594,7 @@
   }
   #viewCheongyak .searchbar:focus-within {
     box-shadow: 0 18px 44px rgba(29, 29, 31, .10),
-      0 0 0 4px rgba(134, 32, 47, .10);
+      0 0 0 4px rgba(173, 84, 15, .10);
   }
   .searchbar input { font-size: 17px; }
   .searchbar .go { width: 50px; height: 50px; }
@@ -1648,8 +1651,8 @@
   /* 패널·카드: 테두리는 얇게, 그림자는 넓고 옅게 */
   .cheongyak-panel, #viewCheongyak .cheongyak-panel {
     border-radius: 32px; padding: 32px 30px 28px;
-    border: 1px solid rgba(134, 32, 47, .10);
-    background: linear-gradient(170deg, #faf3f3 0%, #f5ecec 60%, #f0e4e6 100%);
+    border: 1px solid rgba(173, 84, 15, .10);
+    background: linear-gradient(170deg, #faf3f3 0%, #fdf0e2 60%, #f0e4e6 100%);
     box-shadow: 0 24px 56px rgba(29, 29, 31, 0.098);
   }
   .explorer, .calendar-box, .glossary, .form-card,
@@ -1722,9 +1725,9 @@
      색 테두리를 겹겹이 두른 박스가 촌스러워 보이지 않게, 안쪽
      카드·줄의 테두리는 지우고 흰 면 + 아주 옅은 그림자와 넓어진
      간격으로만 나눈다. 선택·펼침 표시만 색 링을 얇게 남긴다.
-     펼침 후광 색도 화면을 따라간다(청약 검붉은색 · 정책 파란색) */
+     펼침 후광 색도 화면을 따라간다(청약 주황색 · 정책 파란색) */
   :root { --flash-rgb: 0, 78, 162; }
-  body[data-view="cheongyak"] { --flash-rgb: 134, 32, 47; }
+  body[data-view="cheongyak"] { --flash-rgb: 173, 84, 15; }
 
   .agency-card, .type-row, .notice-row, .program-row, .result-card,
   .term-card, .calendar-event, .policy-card, .programs-entry,
@@ -1753,13 +1756,13 @@
     border: 1px solid rgba(29, 29, 31, .04);
   }
   .cheongyak-panel, #viewCheongyak .cheongyak-panel {
-    border-color: rgba(134, 32, 47, .05);
+    border-color: rgba(173, 84, 15, .05);
   }
   .condition-bar, #viewCheongyak .condition-bar, #viewPolicy .condition-bar {
     border: 1px solid rgba(29, 29, 31, .04);
   }
   #viewCheongyak .condition-bar {
-    background: linear-gradient(160deg, #faf4f4, #f5ecec);
+    background: linear-gradient(160deg, #faf4f4, #fdf0e2);
   }
   #viewPolicy .condition-bar {
     background: linear-gradient(160deg, #f0f7fe, #e2effc);
@@ -1803,8 +1806,8 @@
       0 12px 32px rgba(29, 29, 31, .07);
   }
   #viewCheongyak button.agency-card[aria-expanded="true"] {
-    border-color: rgba(134, 32, 47, .45);
-    box-shadow: inset 0 0 0 1px rgba(134, 32, 47, .45),
+    border-color: rgba(173, 84, 15, .45);
+    box-shadow: inset 0 0 0 1px rgba(173, 84, 15, .45),
       0 12px 32px rgba(29, 29, 31, .07);
   }
   .result-card.open { border-color: rgba(29, 29, 31, .05); }
@@ -1898,7 +1901,7 @@
     background: #fff; padding: 12px 20px; font-size: 14.5px;
     box-shadow: 0 4px 16px rgba(29, 29, 31, .08);
   }
-  #viewCheongyak .condition-bar button { color: #86202f; }
+  #viewCheongyak .condition-bar button { color: #ad540f; }
   #viewCheongyak .condition-bar button:hover { background: #fff; }
   #viewPolicy .condition-bar button { color: #004ea2; }
   #viewPolicy .condition-bar button:hover { background: #fff; }
@@ -1915,9 +1918,9 @@
   #viewCheongyak .kind-sale { margin-top: 56px; }
   .kind-head h3 { font-size: 30px; letter-spacing: -0.025em; }
   #viewCheongyak .kind-rent .kind-head h3,
-  #viewCheongyak .kind-rent .agency-card .agency { color: #86202f; }
+  #viewCheongyak .kind-rent .agency-card .agency { color: #ad540f; }
   #viewCheongyak .kind-sale .kind-head h3,
-  #viewCheongyak .kind-sale .agency-card .agency { color: #b03a22; }
+  #viewCheongyak .kind-sale .agency-card .agency { color: #c06a1e; }
   .kind-head p { margin-top: 4px; font-size: 14px; font-weight: 500; color: #6e6e73; }
   .kind-total, #viewCheongyak .kind-rent .kind-total, #viewCheongyak .kind-sale .kind-total {
     background: transparent; border: 0; padding: 0;
@@ -1938,21 +1941,21 @@
     box-shadow: 0 18px 44px rgba(29, 29, 31, 0.084);
   }
   #viewCheongyak .kind-rent .agency-card {
-    background: linear-gradient(155deg, #faf5f5 0%, #f5ebec 55%, #efe2e4 100%);
+    background: linear-gradient(155deg, #fff8ef 0%, #f5ebec 55%, #efe2e4 100%);
   }
   #viewCheongyak .kind-sale .agency-card {
     background: linear-gradient(160deg,
-      rgba(238, 84, 52, .06) 0%, rgba(226, 62, 38, .125) 100%);
+      rgba(232, 145, 64, .06) 0%, rgba(220, 128, 48, .125) 100%);
     box-shadow: 0 18px 44px rgba(29, 29, 31, 0.07);
   }
   /* 분양 카드 보조 글자는 회색 대신 짙은 다홍빛 갈색으로 */
   #viewCheongyak .kind-sale .agency-card strong,
-  #viewCheongyak .kind-sale .agency-card .mine { color: #6b3a2c; }
+  #viewCheongyak .kind-sale .agency-card .mine { color: #6e563e; }
   #viewCheongyak .kind-sale .agency-card .mine {
-    border-top-color: rgba(205, 68, 38, .18);
+    border-top-color: rgba(192, 106, 30, .18);
   }
   #viewCheongyak .kind-sale button.agency-card[aria-expanded="true"]::after {
-    color: #b03a22;
+    color: #c06a1e;
   }
   #viewCheongyak .agency-card:hover {
     transform: translateY(-3px);
@@ -1971,17 +1974,17 @@
     font-size: 12.5px; font-weight: 800; color: #06703c;
   }
   .agency-card .mine {
-    padding-top: 13px; border-top: 1px solid rgba(134, 32, 47, .12);
+    padding-top: 13px; border-top: 1px solid rgba(173, 84, 15, .12);
     min-height: calc(13px + 1.4em);
     font-size: 13px; font-weight: 600; color: #6e6e73;
   }
   body:not(.condition-set) .agency-card .mine { color: #6e6e73; }
   #viewCheongyak button.agency-card[aria-expanded="true"] {
-    box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .55),
+    box-shadow: inset 0 0 0 2px rgba(173, 84, 15, .55),
       0 24px 52px rgba(29, 29, 31, 0.14);
   }
   #viewCheongyak button.agency-card[aria-expanded="true"]::after {
-    background: rgba(255, 255, 255, .9); color: #86202f;
+    background: rgba(255, 255, 255, .9); color: #ad540f;
   }
 
   /* 펼친 탐색·달력·용어: 흰 면 하나, 안쪽 줄은 연회색 면 */
@@ -1993,10 +1996,10 @@
   .explorer-head h2 { font-size: 24px; letter-spacing: -0.02em; color: #1d1d1f; }
   .explorer-head h2 span { color: #6e6e73; }
   .filter-btn {
-    background: #f5f5f7; border: 0; color: #86202f;
+    background: #f5f5f7; border: 0; color: #ad540f;
     padding: 10px 16px; font-size: 13.5px;
   }
-  .filter-btn[aria-pressed="true"] { background: #86202f; color: #fff; }
+  .filter-btn[aria-pressed="true"] { background: #ad540f; color: #fff; }
   .type-list { gap: 12px; margin-top: 20px; }
   #viewCheongyak .type-row, #viewCheongyak .notice-row, #viewCheongyak .calendar-event {
     border: 0; border-radius: 20px; background: #f5f5f7; box-shadow: none;
@@ -2007,7 +2010,7 @@
   .type-row .t-name { font-size: 17px; color: #1d1d1f; }
   .type-row .t-gloss { color: #6e6e73; }
   #viewCheongyak .type-row .t-count {
-    background: #fff; border: 0; border-radius: 14px; color: #86202f;
+    background: #fff; border: 0; border-radius: 14px; color: #ad540f;
   }
   .type-row.zero, #viewCheongyak .type-row.zero { background: #fbfbfd; }
   .notice-group h3, #viewCheongyak .notice-group h3 {
@@ -2018,18 +2021,18 @@
   .notice-badge { border: 0; }
   .explorer-pending, .calendar-filter { background: #f5f5f7; border-radius: 18px; }
   .explorer-pending button, .calendar-filter button {
-    background: #fff; color: #86202f; box-shadow: 0 4px 16px rgba(29, 29, 31, .08);
+    background: #fff; color: #ad540f; box-shadow: 0 4px 16px rgba(29, 29, 31, .08);
   }
-  /* 청약 화면에서는 위쪽 #viewCheongyak 규칙이 배경을 검붉은색으로
+  /* 청약 화면에서는 위쪽 #viewCheongyak 규칙이 배경을 주황색으로
      유지하므로(우선순위가 더 높음), 글자는 흰색이어야 보인다.
-     이 규칙이 없으면 글자색까지 검붉은색이 돼 글자가 사라져 보인다 */
+     이 규칙이 없으면 글자색까지 주황색이 돼 글자가 사라져 보인다 */
   #viewCheongyak .explorer-pending button,
   #viewCheongyak .calendar-filter button { color: #fff; }
-  /* 조건을 이미 입력한 달력 버튼은 흰 배경이라 검붉은 글자로 되돌린다 */
-  #viewCheongyak .calendar-filter.is-mine button { color: #86202f; }
+  /* 조건을 이미 입력한 달력 버튼은 흰 배경이라 주황 글자로 되돌린다 */
+  #viewCheongyak .calendar-filter.is-mine button { color: #ad540f; }
   .calendar-filter.is-mine { background: #f0f7f1; }
   .calendar-day { background: #f5f5f7; border: 0; border-radius: 14px; }
-  #viewCheongyak .calendar-day.has-event { background: #f5ecec; border: 0; }
+  #viewCheongyak .calendar-day.has-event { background: #fdf0e2; border: 0; }
   .calendar-group-head { background: transparent; padding: 0 2px; color: #1d1d1f; font-size: 16px; }
   .calendar-group-head span { color: #6e6e73 !important; }
   .calendar-group-head.g-ok { background: transparent; color: #06703c; }
@@ -2037,12 +2040,12 @@
   .calendar-group-head.g-no, .calendar-group-head.g-closed { background: transparent; color: #6e6e73; }
   /* 선택한 날짜: 위 has-event 연분홍 배경이 선택 배경을 덮어 흰 글자만
      남던 문제. 배경은 한 단계 진한 분홍으로, 날짜·건수 글자는 진한
-     검붉은색으로 바꿔 또렷하게 보이게 한다 */
+     주황색으로 바꿔 또렷하게 보이게 한다 */
   #viewCheongyak .calendar-day.selected {
-    background: #ece0e2; box-shadow: inset 0 0 0 2px #86202f;
+    background: #f7e3cf; box-shadow: inset 0 0 0 2px #ad540f;
   }
-  #viewCheongyak .calendar-day.selected .d-num { color: #6d1826; }
-  #viewCheongyak .calendar-day.selected .d-count { color: #86202f; }
+  #viewCheongyak .calendar-day.selected .d-num { color: #8f4308; }
+  #viewCheongyak .calendar-day.selected .d-count { color: #ad540f; }
   /* 일정 그룹 제목 분홍 줄: 위쪽 규칙의 배경은 남았는데 여백만 0으로
      덮여 글자가 줄 밖으로 삐져나오던 문제. 글자가 줄 안에 다 들어가게
      위아래 여백과 줄높이를 되돌린다 */
@@ -2059,7 +2062,7 @@
     box-shadow: 0 14px 36px rgba(29, 29, 31, .05);
   }
   #viewCheongyak #glossaryEntry { margin-top: 40px; }
-  #viewCheongyak .programs-entry svg { color: #86202f; }
+  #viewCheongyak .programs-entry svg { color: #ad540f; }
 
   /* 정책: 카테고리 색은 유지하되 훨씬 옅은 그라데이션으로 */
   #viewPolicy .policy-cat-toolbar { margin-top: 48px; }
@@ -2168,7 +2171,7 @@
   }
   .chip, .preset-btn { background: #f5f5f7; border: 0; }
   .chip[aria-pressed="true"] { background: #004ea2; border-color: transparent; }
-  #viewCheongyak .chip[aria-pressed="true"] { background: #86202f; }
+  #viewCheongyak .chip[aria-pressed="true"] { background: #ad540f; }
   .derived, .detail-pending { background: #f5f5f7; border-radius: 18px; }
   .result-card {
     border: 0; border-radius: 20px; margin-bottom: 10px;
@@ -2177,7 +2180,7 @@
   .result-card.open { box-shadow: 0 16px 40px rgba(29, 29, 31, .07); }
   .detail-btn { background: #f5f5f7; border: 0; }
   .result-card.open .detail-btn { background: #e2effc; color: #004ea2; }
-  #viewCheongyak .result-card.open .detail-btn { background: #f5ecec; color: #86202f; }
+  #viewCheongyak .result-card.open .detail-btn { background: #fdf0e2; color: #ad540f; }
   .result-detail { background: #fbfbfd; border-top: 1px solid rgba(29, 29, 31, .06); }
   .status-pill { border: 0; }
   .st-ok { background: #dcf2e5; color: #06703c; }
@@ -2266,7 +2269,7 @@
   #viewCheongyak .searchbar:focus-within {
     box-shadow: 0 1px 2px rgba(29, 29, 31, .05),
       0 8px 20px rgba(29, 29, 31, .08),
-      0 0 0 4px rgba(134, 32, 47, .10);
+      0 0 0 4px rgba(173, 84, 15, .10);
   }
   /* 내 조건 바도 그림자가 없어 떠 보이던 자리라 같은 접지를 준다 */
   #viewCheongyak .condition-bar, #viewPolicy .condition-bar {
@@ -2283,7 +2286,7 @@
       0 12px 26px rgba(29, 29, 31, 0.14);
   }
   #viewCheongyak button.agency-card[aria-expanded="true"] {
-    box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .55),
+    box-shadow: inset 0 0 0 2px rgba(173, 84, 15, .55),
       0 2px 4px rgba(29, 29, 31, 0.084),
       0 10px 24px rgba(29, 29, 31, 0.126);
   }
@@ -2446,19 +2449,19 @@
      가리지 않고 회색으로 약해져 누른 카드만 색이 남고, 접으면
      원래대로 돌아온다. 펼쳐진 세부 항목(종류·공고 목록)은 누른
      카드가 속한 영역 색을 따라간다: 임대는 첫 화면 청약 카드
-     색을 작은 카드에 맞게 연하게 조정한 검붉은빛, 분양은
+     색을 작은 카드에 맞게 연하게 조정한 주황빛, 분양은
      투명도를 준 다홍색으로 카드 색 구분과 맞춘다.
      검색 결과는 임대·분양 전체를 찾는 것이라 색을 입히지 않는다 */
   #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
-    --kind-accent: #86202f; --kind-ring: rgba(134, 32, 47, .5);
-    --kind-line: rgba(134, 32, 47, .16); --kind-panel: #faf5f5;
-    --kind-row-a: #faf5f5; --kind-row-b: #efe2e4; --kind-row-hover: #f1d2d9;
+    --kind-accent: #ad540f; --kind-ring: rgba(173, 84, 15, .5);
+    --kind-line: rgba(173, 84, 15, .16); --kind-panel: #fff8ef;
+    --kind-row-a: #fff8ef; --kind-row-b: #efe2e4; --kind-row-hover: #f1d2d9;
   }
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-accent: #b03a22; --kind-ring: rgba(205, 68, 38, .34);
-    --kind-line: rgba(205, 68, 38, .16); --kind-panel: rgba(238, 84, 52, .055);
-    --kind-row-a: rgba(238, 84, 52, .06); --kind-row-b: rgba(226, 62, 38, .125);
-    --kind-row-hover: rgba(226, 62, 38, .165);
+    --kind-accent: #c06a1e; --kind-ring: rgba(192, 106, 30, .34);
+    --kind-line: rgba(192, 106, 30, .16); --kind-panel: rgba(232, 145, 64, .055);
+    --kind-row-a: rgba(232, 145, 64, .06); --kind-row-b: rgba(220, 128, 48, .125);
+    --kind-row-hover: rgba(220, 128, 48, .165);
   }
   #viewCheongyak .agency-card {
     transition: filter .25s ease, opacity .25s ease,
@@ -2587,10 +2590,10 @@
   /* 진한 버튼 안 보조 글자도 배경 위에서 보이게 */
   .official-go .go-where { color: rgba(255, 255, 255, .88); }
   /* 흰 배경 상태는 진한 글자로 되돌려 고정한다 */
-  #viewCheongyak .calendar-filter.is-mine button { color: #86202f; }
+  #viewCheongyak .calendar-filter.is-mine button { color: #ad540f; }
   /* 선택한 날짜는 옅은 분홍 배경이라 날짜·건수는 진한 글자로 고정 */
-  #viewCheongyak .calendar-day.selected .d-num { color: #6d1826; }
-  #viewCheongyak .calendar-day.selected .d-count { color: #86202f; }
+  #viewCheongyak .calendar-day.selected .d-num { color: #8f4308; }
+  #viewCheongyak .calendar-day.selected .d-count { color: #ad540f; }
 
   /* ---------- 마감 공고(검색 결과) ---------- */
   .notice-row.is-closed { background: #f7f8fa; box-shadow: none; }
@@ -2623,13 +2626,13 @@
     width: 19px; height: 19px; margin: 0; flex: none;
     accent-color: #5b2a56; cursor: pointer;
   }
-  #viewCheongyak .closed-exclude input { accent-color: #86202f; }
+  #viewCheongyak .closed-exclude input { accent-color: #ad540f; }
   .closed-exclude:has(input:checked) { color: #1d1d1f; }
   .closed-exclude:has(input:focus-visible) {
     outline: 3px solid rgba(91, 42, 86, .35); outline-offset: 2px;
   }
   #viewCheongyak .closed-exclude:has(input:focus-visible) {
-    outline-color: rgba(134, 32, 47, .35);
+    outline-color: rgba(173, 84, 15, .35);
   }
   /* 체크 줄이 생긴 만큼 아래 간격을 줄여 화면이 밀리지 않게 */
   .part-grid { margin-top: 18px; }
@@ -2708,12 +2711,12 @@
   }
   .saved-entry {
     flex: none; display: inline-flex; align-items: center; gap: 6px;
-    border: 0; border-radius: 999px; background: #f5ecec; color: #86202f;
+    border: 0; border-radius: 999px; background: #fdf0e2; color: #ad540f;
     font-size: 14px; font-weight: 850; padding: 11px 16px; min-height: 44px;
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
-  .saved-entry:hover { background: #ece0e2; }
-  .saved-entry[aria-expanded="true"] { background: #86202f; color: #fff; }
+  .saved-entry:hover { background: #f7e3cf; }
+  .saved-entry[aria-expanded="true"] { background: #ad540f; color: #fff; }
   .saved-entry .saved-star { font-size: 16px; line-height: 1; }
   .region-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
   .region-chip {
@@ -2722,7 +2725,7 @@
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .region-chip:hover { background: #efeff1; }
-  .region-chip[aria-pressed="true"] { background: #86202f; color: #fff; }
+  .region-chip[aria-pressed="true"] { background: #ad540f; color: #fff; }
   .region-chip .region-count { opacity: .62; font-weight: 700; margin-left: 3px; }
   /* 지역 칩 접기: 기본은 전체·서울·경기·수원만 보이고 나머지는
      더보기로 펼친다. 접힌 상태에서도 지금 선택한 지역은 남겨둔다 */
@@ -2730,11 +2733,11 @@
     display: none;
   }
   .region-more {
-    border: 0; border-radius: 999px; background: #f5ecec; color: #86202f;
+    border: 0; border-radius: 999px; background: #fdf0e2; color: #ad540f;
     font-size: 13.5px; font-weight: 850; padding: 9px 13px; min-height: 40px;
     white-space: nowrap;
   }
-  .region-more:hover { background: #ece0e2; }
+  .region-more:hover { background: #f7e3cf; }
   @media (max-width: 640px) {
     .region-more { font-size: 13px; padding: 8px 11px; min-height: 38px; }
   }
@@ -2742,11 +2745,11 @@
   .unified-region-note {
     max-width: 720px; margin: 10px auto 0; display: flex; align-items: center;
     justify-content: flex-end; gap: 8px; flex-wrap: wrap;
-    font-size: 13px; font-weight: 700; color: #6d1826;
+    font-size: 13px; font-weight: 700; color: #8f4308;
   }
   .unified-region-note[hidden] { display: none; }
   .unified-region-note button {
-    border: 0; border-radius: 999px; background: #f5ecec; color: #86202f;
+    border: 0; border-radius: 999px; background: #fdf0e2; color: #ad540f;
     font-size: 13px; font-weight: 850; padding: 8px 13px; min-height: 38px; white-space: nowrap;
   }
   /* 공고 줄: 제목 버튼이 줄 전체를 눌러 상세 요약을 열고,
@@ -2754,7 +2757,7 @@
   .notice-row { position: relative; }
   /* 링은 키보드 포커스일 때만: 터치로 눌렀을 때 하이라이트만 남지 않게 */
   .notice-row:has(.n-title-btn:focus-visible, .fav-btn:focus-visible) {
-    box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .45);
+    box-shadow: inset 0 0 0 2px rgba(173, 84, 15, .45);
   }
   .n-title-btn {
     border: 0; background: none; padding: 0; margin: 0; text-align: left;
@@ -2770,19 +2773,19 @@
     font-size: 19px; line-height: 1; display: grid; place-items: center;
     box-shadow: 0 1px 3px rgba(29,29,31,.08);
   }
-  .fav-btn:hover { color: #86202f; background: #fff; }
-  .fav-btn[aria-pressed="true"] { background: #f5ecec; color: #86202f; }
+  .fav-btn:hover { color: #ad540f; background: #fff; }
+  .fav-btn[aria-pressed="true"] { background: #fdf0e2; color: #ad540f; }
   .n-tags { display: flex; flex-wrap: wrap; gap: 5px; }
   .n-tag {
     display: inline-flex; align-items: center; border-radius: 999px;
     font-size: 11.5px; font-weight: 900; letter-spacing: .01em;
     padding: 4px 9px; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
-  .tag-new { background: #86202f; color: #fff; }
-  .tag-urgent { background: #fdeadd; color: #b03a22; }
+  .tag-new { background: #ad540f; color: #fff; }
+  .tag-urgent { background: #fdeadd; color: #c06a1e; }
   .tag-soon { background: #fdf3e3; color: #9a5206; }
   .tag-past { background: #e8ebef; color: #667085; }
-  .tag-saved { background: #f5ecec; color: #86202f; }
+  .tag-saved { background: #fdf0e2; color: #ad540f; }
   /* 공고 상세 요약: 폰에서는 아래에서 올라오는 시트, 넓은 화면에서는 가운데 카드 */
   .notice-detail-backdrop {
     position: fixed; inset: 0; z-index: 60; display: grid;
@@ -2806,7 +2809,7 @@
     font-size: 17px; font-weight: 800; display: grid; place-items: center; z-index: 2;
   }
   .notice-detail-close:hover { background: #efeff1; }
-  .detail-eyebrow { font-size: 13px; font-weight: 850; color: #86202f; padding-right: 48px; line-height: 1.5; }
+  .detail-eyebrow { font-size: 13px; font-weight: 850; color: #ad540f; padding-right: 48px; line-height: 1.5; }
   .notice-detail h3 {
     margin: 6px 0 0; padding-right: 40px; font-size: 22px; line-height: 1.35;
     font-weight: 850; letter-spacing: -0.02em; color: #1d1d1f; word-break: keep-all;
@@ -2824,11 +2827,11 @@
   .detail-cell .d-sub { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: #6e6e73; }
   .detail-eligibility {
     margin-top: 10px; border-radius: 18px; padding: 15px 16px;
-    background: #faf5f5; font-size: 14px; line-height: 1.6; color: #424245;
+    background: #fff8ef; font-size: 14px; line-height: 1.6; color: #424245;
   }
-  .detail-eligibility strong { color: #6d1826; }
+  .detail-eligibility strong { color: #8f4308; }
   .detail-eligibility button {
-    border: 0; background: none; padding: 2px 0; color: #86202f;
+    border: 0; background: none; padding: 2px 0; color: #ad540f;
     font-size: 14px; font-weight: 850; text-decoration: underline; text-underline-offset: 3px;
   }
   .detail-meta { margin: 14px 2px 0; font-size: 13px; line-height: 1.65; color: #6e6e73; }
@@ -2839,9 +2842,9 @@
     font-size: 15.5px; font-weight: 850; text-decoration: none; white-space: nowrap;
   }
   .detail-fav { border: 0; background: #f5f5f7; color: #424245; }
-  .detail-fav[aria-pressed="true"] { background: #f5ecec; color: #86202f; }
-  .detail-official { background: #86202f; color: #fff; }
-  .detail-official:hover { background: #6d1826; color: #fff; }
+  .detail-fav[aria-pressed="true"] { background: #fdf0e2; color: #ad540f; }
+  .detail-official { background: #ad540f; color: #fff; }
+  .detail-official:hover { background: #8f4308; color: #fff; }
   body.detail-open { overflow: hidden; }
   @media (max-width: 640px) {
     .notice-tools { margin-bottom: 28px; }
@@ -2895,13 +2898,13 @@
       filter .25s ease, opacity .25s ease;
   }
   /* 선택된 공고: 안쪽 테두리가 영역 색으로 찬다
-     (탐색 패널 밖 검색·달력에서는 청약 검붉은색으로) */
+     (탐색 패널 밖 검색·달력에서는 청약 주황색으로) */
   body.detail-open .notice-row.is-selected-notice,
   body.detail-open .calendar-event.is-selected-notice,
   #viewCheongyak .explorer:is(.is-rent, .is-sale) .notice-row.is-selected-notice {
     filter: grayscale(0);
     opacity: 1;
-    box-shadow: inset 0 0 0 2px var(--kind-ring, rgba(134, 32, 47, .5)),
+    box-shadow: inset 0 0 0 2px var(--kind-ring, rgba(173, 84, 15, .5)),
       0 2px 4px rgba(29, 29, 31, 0.084),
       0 10px 24px rgba(29, 29, 31, 0.126);
   }
@@ -2916,25 +2919,25 @@
   }
 
   /* ---------- 작은 디테일 ----------
-     기존 색 규칙(청약 검붉은색 · 정책 파란색) 안에서만 움직인다.
+     기존 색 규칙(청약 주황색 · 정책 파란색) 안에서만 움직인다.
      마감 임박 날짜는 살짝 붉어지고, 관심 별은 저장할 때만 작게
      반짝이고, 검색 결과가 없으면 예시 검색어를 눌러 바로 찾을 수
      있게 안내하고, 달력 오늘 날짜에는 작은 점이 붙는다 */
   /* 마감 임박 날짜: 7일 안이면 살짝, 3일 안이면 조금 더 붉게 */
   .deadline-date { font-variant-numeric: tabular-nums; }
   .deadline-date.is-soon { color: #a85a24; font-weight: 750; }
-  .deadline-date.is-urgent { color: #b03a22; font-weight: 850; }
+  .deadline-date.is-urgent { color: #c06a1e; font-weight: 850; }
   .n-tag.tag-urgent { background: #fbe3d9; }
   /* 달력: 주말 숫자는 옅게 물들이고, 마감 임박인 날짜 숫자는 붉게.
      오늘 날짜는 오른쪽 위에 작은 점으로 표시한다(범례에도 같은 점) */
   #viewCheongyak .calendar-day.sun:not(.selected) .d-num { color: #c2556a; }
   #viewCheongyak .calendar-day.sat:not(.selected) .d-num { color: #5b7fa6; }
-  #viewCheongyak .calendar-day.has-urgent-end .d-num { color: #b03a22; }
+  #viewCheongyak .calendar-day.has-urgent-end .d-num { color: #c06a1e; }
   #viewCheongyak .calendar-day.today::after {
     content: ""; position: absolute; top: 6px; right: 6px;
-    width: 6px; height: 6px; border-radius: 50%; background: #86202f;
+    width: 6px; height: 6px; border-radius: 50%; background: #ad540f;
   }
-  .dot-today { background: #86202f; }
+  .dot-today { background: #ad540f; }
   .calendar-legend .dot-today { width: 6px; height: 6px; margin-right: 6px; }
   .calendar-empty { text-align: center; padding: 20px 16px; border-radius: 18px; }
 
@@ -2977,8 +2980,8 @@
   /* 검색 결과 없음: 딱딱한 빈 상자 대신 부드럽게 안내하고,
      예시 검색어를 누르면 그 검색을 바로 실행한다 */
   .empty-soft {
-    --empty-accent: #86202f; --empty-bg: #faf5f5;
-    --empty-line: rgba(134, 32, 47, .18);
+    --empty-accent: #ad540f; --empty-bg: #fff8ef;
+    --empty-line: rgba(173, 84, 15, .18);
     margin-top: 14px; text-align: center;
     padding: 28px 20px 24px; border-radius: 20px;
     background: linear-gradient(180deg, #fffdfd 0%, var(--empty-bg) 100%);
@@ -3041,10 +3044,10 @@
   #viewCheongyak button:focus-visible, #viewCheongyak a:focus-visible,
   .part-cheongyak:focus-visible,
   .notice-detail button:focus-visible, .notice-detail a:focus-visible {
-    outline-color: #86202f;
+    outline-color: #ad540f;
   }
   ::selection { background: #e8e8ed; }
-  body[data-view="cheongyak"] ::selection { background: #ece0e2; }
+  body[data-view="cheongyak"] ::selection { background: #f7e3cf; }
   body[data-view="policy"] ::selection { background: #d2e5fa; }
   @media (prefers-reduced-motion: reduce) {
     .fav-btn.is-sparkling, .detail-fav.is-sparkling,
@@ -3060,7 +3063,7 @@
 
   /* ---------- 오늘 마감 · 신청 기간 · 공고 정렬 ---------- */
   .part-meta .today-deadline { font-variant-numeric: tabular-nums; }
-  .part-meta .today-deadline.is-due { background: #f5ecec; color: #86202f; }
+  .part-meta .today-deadline.is-due { background: #fdf0e2; color: #ad540f; }
   .policy-card .apply-period {
     display: block; margin-top: 7px; padding-top: 7px;
     border-top: 1px solid rgba(29, 29, 31, .08);
@@ -3082,10 +3085,10 @@
     font-size: 13px; font-weight: 800; padding: 7px 13px; min-height: 36px;
     border-radius: 999px; white-space: nowrap;
   }
-  .sort-toggle button[aria-pressed="true"] { background: #86202f; color: #fff; }
+  .sort-toggle button[aria-pressed="true"] { background: #ad540f; color: #fff; }
 
   /* ---------- 작은 디테일 2: 맨 위로 버튼 · 카드 눌림 · 조건 완료 체크 ----------
-     기존 색 규칙(청약 검붉은색 · 정책 파란색) 안에서만 움직이고,
+     기존 색 규칙(청약 주황색 · 정책 파란색) 안에서만 움직이고,
      레이아웃은 건드리지 않는다(transform·opacity만) */
   .scroll-top-btn {
     position: fixed; z-index: 30;
@@ -3113,10 +3116,10 @@
       visibility 0s,
       background-color .2s ease, color .2s ease;
   }
-  body[data-view="cheongyak"] .scroll-top-btn { color: #86202f; }
+  body[data-view="cheongyak"] .scroll-top-btn { color: #ad540f; }
   body[data-view="policy"] .scroll-top-btn { color: #004ea2; }
   body[data-view="search"] .scroll-top-btn { color: #5b2a56; }
-  body[data-view="cheongyak"] .scroll-top-btn:focus-visible { outline-color: #86202f; }
+  body[data-view="cheongyak"] .scroll-top-btn:focus-visible { outline-color: #ad540f; }
   /* 첫 화면·검색 화면은 하단 고정 바가 없어 더 아래에 붙는다 */
   body[data-view="home"] .scroll-top-btn,
   body[data-view="search"] .scroll-top-btn {
@@ -3155,7 +3158,7 @@
   }
 
   /* 조건 완료 체크: 조건 바 제목 앞 작은 원. 색은 각 파트 메인 색을 따른다
-     (청약 검붉은색, 정책 파란색). 입력이 끝나는 순간에만 살짝 튀어오른다 */
+     (청약 주황색, 정책 파란색). 입력이 끝나는 순간에만 살짝 튀어오른다 */
   .condition-check {
     display: inline-grid; place-items: center;
     width: 20px; height: 20px; border-radius: 50%;
@@ -3163,10 +3166,10 @@
     font-size: 12px; font-weight: 900; line-height: 1;
     margin-right: 7px; vertical-align: -4px;
   }
-  #viewCheongyak .condition-check { background: #86202f; }
+  #viewCheongyak .condition-check { background: #ad540f; }
   #viewPolicy .condition-check { background: #004ea2; }
   /* 적용 중 조건 바 면도 초록 대신 각 파트 메인 색의 연한 톤으로 */
-  #viewCheongyak .condition-bar.is-set { background: #f7f0f0; }
+  #viewCheongyak .condition-bar.is-set { background: #fef6ec; }
   #viewPolicy .condition-bar.is-set { background: #eaf3fd; }
   .condition-check.is-just-done {
     animation: condition-check-pop .5s cubic-bezier(.22, .61, .36, 1) .2s both;
@@ -3245,10 +3248,10 @@
     border: 0; border-radius: 0; background: transparent; box-shadow: none;
     color: #1d1d1f; display: grid; place-items: center;
   }
-  #viewCheongyak .menu-btn { color: #86202f; }
+  #viewCheongyak .menu-btn { color: #ad540f; }
   #viewPolicy .menu-btn { color: #004ea2; }
   #viewSearch .menu-btn { color: #5b2a56; }
-  #viewCheongyak .menu-btn:focus-visible { outline-color: #86202f; }
+  #viewCheongyak .menu-btn:focus-visible { outline-color: #ad540f; }
   .menu-btn .menu-bars {
     display: flex; flex-direction: column; align-items: center; gap: 7px;
   }
@@ -3323,7 +3326,7 @@
     letter-spacing: -0.025em; line-height: 1.22; white-space: nowrap;
     transition: opacity .2s ease;
   }
-  .menu-item[data-menu-go="cheongyak"] .menu-label { color: #86202f; }
+  .menu-item[data-menu-go="cheongyak"] .menu-label { color: #ad540f; }
   .menu-item[data-menu-go="policy"] .menu-label { color: #004ea2; }
   .menu-item .menu-sub {
     display: block; margin-top: 2px; font-size: 13px;
@@ -3384,9 +3387,9 @@
      항목을 한눈에 다 펼치지 않고 세 그룹으로 접어 둔다.
      접힌 그룹도 지금 값이 한 줄로 보여, 펼치지 않아도
      무엇이 입력됐는지 알 수 있다. 한 번에 한 그룹만 열린다.
-     강조색은 파트 메인 색을 따른다(청약 검붉은색, 정책 파란색) */
+     강조색은 파트 메인 색을 따른다(청약 주황색, 정책 파란색) */
   .form-card { --cond-accent: #004ea2; --cond-soft: #eaf3fd; }
-  #viewCheongyak .form-card { --cond-accent: #86202f; --cond-soft: #f5ecec; }
+  #viewCheongyak .form-card { --cond-accent: #ad540f; --cond-soft: #fdf0e2; }
   .form-card .presets {
     align-items: center; gap: 7px; margin-bottom: 4px;
     padding-bottom: 16px; border-bottom: 1px solid rgba(29, 29, 31, .08);
@@ -3465,7 +3468,7 @@
     border: 1px solid rgba(29, 29, 31, .08); border-radius: 999px;
     box-shadow: 0 1px 2px rgba(29, 29, 31, .04), 0 6px 16px rgba(29, 29, 31, .05);
   }
-  #viewCheongyak .start-steps { --step-accent: #86202f; --step-soft: #f5ecec; }
+  #viewCheongyak .start-steps { --step-accent: #ad540f; --step-soft: #fdf0e2; }
   #viewPolicy .start-steps { --step-accent: #004ea2; --step-soft: #eaf3fd; }
   .start-steps li {
     flex: 1 1 0; min-width: 0;
@@ -3575,7 +3578,7 @@
     vertical-align: -8px; margin-right: 12px;
     box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(29, 29, 31, .25);
   }
-  #viewCheongyak .num-badge { background: #86202f; }
+  #viewCheongyak .num-badge { background: #ad540f; }
   #viewPolicy .num-badge { background: #004ea2; }
 
   /* 조건 바의 완료 체크도 번호 배지와 같은 크기로 맞춰
@@ -3712,7 +3715,7 @@
     padding: 9px 15px; min-height: 40px; font-size: 13.5px; font-weight: 850;
     border-radius: 999px; box-shadow: none;
   }
-  #viewCheongyak .condition-bar button { background: #f5ecec; color: #86202f; }
+  #viewCheongyak .condition-bar button { background: #fdf0e2; color: #ad540f; }
   #viewPolicy .condition-bar button { background: #eaf3fd; color: #004ea2; }
   @media (max-width: 640px) {
     #viewCheongyak .condition-bar, #viewPolicy .condition-bar,
@@ -3780,20 +3783,20 @@
      기관 카드와 펼친 공고 줄이 같은 색조를 쓰므로 함께 낮추고,
      글자·선택 링 같은 강조색은 그대로 둬 구분은 유지한다 */
   #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
-    --kind-line: rgba(134, 32, 47, .11); --kind-panel: #fdfafa;
-    --kind-row-a: #fdfafa; --kind-row-b: #f3e9ea; --kind-row-hover: #efe3e5;
+    --kind-line: rgba(173, 84, 15, .11); --kind-panel: #fffbf6;
+    --kind-row-a: #fffbf6; --kind-row-b: #f3e9ea; --kind-row-hover: #efe3e5;
   }
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-line: rgba(205, 68, 38, .11); --kind-panel: rgba(238, 84, 52, .032);
-    --kind-row-a: rgba(238, 84, 52, .035); --kind-row-b: rgba(226, 62, 38, .075);
-    --kind-row-hover: rgba(226, 62, 38, .10);
+    --kind-line: rgba(192, 106, 30, .11); --kind-panel: rgba(232, 145, 64, .032);
+    --kind-row-a: rgba(232, 145, 64, .035); --kind-row-b: rgba(220, 128, 48, .075);
+    --kind-row-hover: rgba(220, 128, 48, .10);
   }
   #viewCheongyak .kind-rent .agency-card {
-    background: linear-gradient(155deg, #fdfafa 0%, #faf4f4 55%, #f3e9ea 100%);
+    background: linear-gradient(155deg, #fffbf6 0%, #faf4f4 55%, #f3e9ea 100%);
   }
   #viewCheongyak .kind-sale .agency-card {
     background: linear-gradient(160deg,
-      rgba(238, 84, 52, .035) 0%, rgba(226, 62, 38, .075) 100%);
+      rgba(232, 145, 64, .035) 0%, rgba(220, 128, 48, .075) 100%);
     box-shadow: 0 18px 44px rgba(29, 29, 31, 0.049);
   }
   #viewCheongyak .agency-card {
@@ -3835,7 +3838,7 @@
      전부 rgba(29,29,31) 회색으로 바꿨고, 선택 링·포커스 링 같은
      테두리 역할의 색만 남겼다. 큰 면(배경·카드 그라데이션)의
      분홍도 회색 쪽으로 낮춰 전체 붉은 기를 줄인다.
-     제목·버튼의 검붉은색/파란색 구분은 그대로 둔다 */
+     제목·버튼의 주황색/파란색 구분은 그대로 둔다 */
   body[data-view="home"], body[data-view="search"],
   body[data-view="cheongyak"] {
     background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 52%, #f5f5f7 100%);
@@ -3844,19 +3847,19 @@
     background: linear-gradient(155deg, #fbf5f5 0%, #f6eaeb 55%, #f0e0e2 100%);
   }
   #viewCheongyak .kind-rent .agency-card {
-    background: linear-gradient(155deg, #fdfafa 0%, #faf2f2 55%, #f4e7e8 100%);
+    background: linear-gradient(155deg, #fffbf6 0%, #faf2f2 55%, #f4e7e8 100%);
   }
   #viewCheongyak .kind-sale .agency-card {
     background: linear-gradient(160deg,
-      rgba(238, 84, 52, .022) 0%, rgba(226, 62, 38, .045) 100%);
+      rgba(232, 145, 64, .022) 0%, rgba(220, 128, 48, .045) 100%);
   }
   #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
-    --kind-row-a: #fdfafa; --kind-row-b: #f6eded; --kind-row-hover: #f1e4e5;
+    --kind-row-a: #fffbf6; --kind-row-b: #f6eded; --kind-row-hover: #f1e4e5;
   }
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-panel: rgba(238, 84, 52, .02);
-    --kind-row-a: rgba(238, 84, 52, .022); --kind-row-b: rgba(226, 62, 38, .045);
-    --kind-row-hover: rgba(226, 62, 38, .065);
+    --kind-panel: rgba(232, 145, 64, .02);
+    --kind-row-a: rgba(232, 145, 64, .022); --kind-row-b: rgba(220, 128, 48, .045);
+    --kind-row-hover: rgba(220, 128, 48, .065);
   }
   /* 하단 고정 바도 분홍 면 대신 흰 면 + 회색 경계·그림자 */
   body[data-view="cheongyak"] .sticky-summary {
@@ -3931,45 +3934,45 @@
      큰 면은 장밋빛으로만 채워 전체가 붉어 보이지는 않게 한다.
      임대는 장밋빛, 분양은 다홍빛으로 구분은 유지한다 */
   body[data-view="cheongyak"] {
-    background: linear-gradient(180deg, #fdf1f3 0%, #fbfbfd 520px);
+    background: linear-gradient(180deg, #fff6ec 0%, #fbfbfd 520px);
   }
   .part-cheongyak {
-    background: linear-gradient(155deg, #fdf0f2 0%, #f9dde2 55%, #f3ccd3 100%);
-    border-color: rgba(134, 32, 47, .16);
+    background: linear-gradient(155deg, #fff5ea 0%, #fde6cc 55%, #f9d9b8 100%);
+    border-color: rgba(173, 84, 15, .16);
   }
-  #viewCheongyak .start-steps { --step-soft: #f9e2e6; }
+  #viewCheongyak .start-steps { --step-soft: #fde8d2; }
   #viewCheongyak .kind-rent .agency-card {
-    background: linear-gradient(155deg, #fdf0f2 0%, #f9dde2 55%, #f4cdd4 100%);
+    background: linear-gradient(155deg, #fff5ea 0%, #fde6cc 55%, #fadbbd 100%);
   }
   #viewCheongyak .kind-sale .agency-card {
     background: linear-gradient(160deg, #fef2ea 0%, #fbe0cf 100%);
   }
   #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
-    --kind-line: rgba(134, 32, 47, .18); --kind-panel: #faf0f1;
-    --kind-row-a: #fdf3f4; --kind-row-b: #f6dde1; --kind-row-hover: #f2ccd3;
-    --kind-ring: rgba(134, 32, 47, .55);
+    --kind-line: rgba(173, 84, 15, .18); --kind-panel: #fff6ec;
+    --kind-row-a: #fff8f0; --kind-row-b: #fde7d0; --kind-row-hover: #f9dcbc;
+    --kind-ring: rgba(173, 84, 15, .55);
   }
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-line: rgba(205, 68, 38, .18); --kind-panel: rgba(238, 84, 52, .07);
-    --kind-row-a: rgba(238, 84, 52, .07); --kind-row-b: rgba(226, 62, 38, .14);
-    --kind-row-hover: rgba(226, 62, 38, .18);
-    --kind-ring: rgba(205, 68, 38, .45);
+    --kind-line: rgba(192, 106, 30, .18); --kind-panel: rgba(232, 145, 64, .07);
+    --kind-row-a: rgba(232, 145, 64, .07); --kind-row-b: rgba(220, 128, 48, .14);
+    --kind-row-hover: rgba(220, 128, 48, .18);
+    --kind-ring: rgba(192, 106, 30, .45);
   }
   #viewCheongyak .saved-entry, #viewCheongyak .region-more,
   #viewCheongyak .condition-bar button {
-    background: #f9e2e6;
+    background: #fde8d2;
   }
   #viewCheongyak .saved-entry:hover, #viewCheongyak .region-more:hover {
-    background: #f3ccd3;
+    background: #f9d9b8;
   }
   #viewCheongyak .fav-btn[aria-pressed="true"],
-  #viewCheongyak .tag-saved { background: #f9e2e6; }
+  #viewCheongyak .tag-saved { background: #fde8d2; }
   #viewCheongyak .searchbar:focus-within {
     box-shadow: 0 1px 2px rgba(29, 29, 31, .05),
       0 8px 20px rgba(29, 29, 31, .08),
-      0 0 0 4px rgba(134, 32, 47, .16);
+      0 0 0 4px rgba(173, 84, 15, .16);
   }
-  /* 하단 조건 버튼: 청약 검붉은 배경과 같은 방식으로
+  /* 하단 조건 버튼: 청약 주황 배경과 같은 방식으로
      정책도 파란 배경 + 흰 글자로 통일한다 */
   body[data-view="policy"] .sticky-summary button {
     background: #004ea2; color: #fff; border-color: transparent;
@@ -3983,20 +3986,20 @@
      한 겹) 덮여 있어, 임대 카드 옆에서 그림자가 빠진 것처럼
      보였다. 분양을 임대와 같은 장밋빛 배경·같은 회색 그림자·
      같은 글자색으로 통일하고, 펼친 패널 색 변수도 임대 값으로
-     맞춘다. 제목(분양) 색도 임대와 같은 검붉은색으로 둔다.
+     맞춘다. 제목(분양) 색도 임대와 같은 주황색으로 둔다.
      또 '공고 중 7건' 줄만 가운데로 몰려 보이던 것은, 모바일
      규칙의 justify-content:center가 건수 줄을 한 줄로 바꾼 뒤에도
      남아 있었기 때문이다. 임대 카드는 좁아 티가 안 났고, 넓은
      분양 카드에서만 가운데 정렬로 드러났다. 왼쪽 정렬로 고정한다 */
   #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
-    --kind-accent: #86202f; --kind-ring: rgba(134, 32, 47, .55);
-    --kind-line: rgba(134, 32, 47, .18); --kind-panel: #faf0f1;
-    --kind-row-a: #fdf3f4; --kind-row-b: #f6dde1; --kind-row-hover: #f2ccd3;
+    --kind-accent: #ad540f; --kind-ring: rgba(173, 84, 15, .55);
+    --kind-line: rgba(173, 84, 15, .18); --kind-panel: #fff6ec;
+    --kind-row-a: #fff8f0; --kind-row-b: #fde7d0; --kind-row-hover: #f9dcbc;
   }
   #viewCheongyak .kind-sale .kind-head h3,
-  #viewCheongyak .kind-sale .agency-card .agency { color: #86202f; }
+  #viewCheongyak .kind-sale .agency-card .agency { color: #ad540f; }
   #viewCheongyak .kind-sale .agency-card {
-    background: linear-gradient(155deg, #fdf0f2 0%, #f9dde2 55%, #f4cdd4 100%);
+    background: linear-gradient(155deg, #fff5ea 0%, #fde6cc 55%, #fadbbd 100%);
     box-shadow: 0 1px 2px rgba(29, 29, 31, 0.056),
       0 8px 20px rgba(29, 29, 31, 0.07);
   }
@@ -4012,10 +4015,10 @@
   #viewCheongyak .kind-sale .agency-card strong,
   #viewCheongyak .kind-sale .agency-card .mine { color: #6e6e73; }
   #viewCheongyak .kind-sale .agency-card .mine {
-    border-top-color: rgba(134, 32, 47, .12);
+    border-top-color: rgba(173, 84, 15, .12);
   }
   #viewCheongyak .kind-sale button.agency-card[aria-expanded="true"]::after {
-    color: #86202f;
+    color: #ad540f;
   }
   /* 건수 줄은 기관명·가능성 문구와 같은 왼쪽 기준선에 맞춘다 */
   #viewCheongyak .agency-card { justify-items: stretch; text-align: left; }
@@ -4024,7 +4027,7 @@
   }
 
   /* ---------- 첫 화면 단계 건너뛰기 방지 ----------
-     첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
+     첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3·4번을 눌러
      넘어가려 하면, 누른 단계 칸만 살짝 떨리고 순서 바 바로 아래에
      '청약이나 정책을 먼저 선택하세요' 알림이 잠깐 뜬다.
      알림은 순서 바 위에 겹쳐 띄워 아래 카드가 밀리지 않게 한다 */
@@ -4089,16 +4092,80 @@
     font-size: 14px; font-weight: 750;
   }
   #viewCheongyak .saved-entry:hover { background: #fff; }
-  #viewCheongyak .saved-entry .saved-star { color: #86202f; font-size: 15px; }
+  #viewCheongyak .saved-entry .saved-star { color: #ad540f; font-size: 15px; }
   #viewCheongyak .saved-entry[aria-expanded="true"] {
-    background: #fff; color: #86202f;
-    border-color: rgba(134, 32, 47, .45);
-    box-shadow: inset 0 0 0 1px rgba(134, 32, 47, .45),
+    background: #fff; color: #ad540f;
+    border-color: rgba(173, 84, 15, .45);
+    box-shadow: inset 0 0 0 1px rgba(173, 84, 15, .45),
       0 6px 16px rgba(29, 29, 31, .05);
   }
   @media (max-width: 640px) {
     #viewCheongyak .saved-entry {
       min-height: 40px; padding: 7px 12px; font-size: 13.5px;
+    }
+  }
+
+  /* ---------- 순서 바 통일: 어느 화면에서든 1·2·3·4 같은 뜻 ----------
+     1 청약·정책 선택 / 2 내 조건 정하기 / 3 지역·종류 고르기 /
+     4 기관·신청 확인. 첫 화면에서 청약·정책으로 넘어가도 번호와
+     이름이 갑자기 바뀌지 않는다. 청약·정책 화면에 들어온 순간
+     이미 고른 1번은 완료로, 지금 보고 있는 3번(지역·종류 고르기)이
+     현재 단계로 표시된다 — 내 조건(2번)이 현재처럼 보이지 않게 한다.
+     완료된 단계도 번호는 그대로 두고 초록 원으로만 표시한다 */
+  .start-steps li { white-space: normal; }
+  .start-steps .step-static {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: 100%; min-height: 42px; padding: 9px 6px; border-radius: 999px;
+  }
+  .start-steps .step-btn { gap: 7px; padding: 9px 6px; }
+  .start-steps .step-label { white-space: nowrap; }
+  /* 기본(현재 아님) 상태로 되돌리고, 현재 단계만 파트 색으로 채운다 */
+  body .start-steps li,
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li {
+    background: transparent; color: #424245; font-weight: 750;
+  }
+  body .start-steps li .step-num,
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li .step-num {
+    background: #f0f0f2; color: #424245;
+  }
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li .step-num::after {
+    content: none;
+  }
+  /* 완료: 1번(청약·정책 선택)은 파트 화면에서 항상, 2번(내 조건)은
+     조건을 정했을 때. 번호는 지우지 않는다 */
+  body :is(#viewCheongyak, #viewPolicy) .start-steps li.is-done:not(.is-current),
+  body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) {
+    color: #6e6e73;
+  }
+  body:not(.condition-set) #viewCheongyak .start-steps.has-current li.is-done:not(.is-current) .step-num,
+  body:not(.condition-set) #viewPolicy .start-steps.has-current li.is-done:not(.is-current) .step-num,
+  body.condition-set #viewCheongyak .start-steps.has-current li.is-done:not(.is-current) .step-num,
+  body.condition-set #viewPolicy .start-steps.has-current li.is-done:not(.is-current) .step-num,
+  body.condition-set #viewCheongyak .start-steps.has-current li:nth-child(2):not(.is-current) .step-num,
+  body.condition-set #viewPolicy .start-steps.has-current li:nth-child(2):not(.is-current) .step-num {
+    background: #0a7a43; color: #fff;
+  }
+  /* 현재 단계 */
+  body .start-steps li.is-current {
+    background: var(--step-soft); color: var(--step-accent); font-weight: 850;
+  }
+  body .start-steps li.is-current .step-num {
+    background: var(--step-accent); color: #fff;
+  }
+  @media (max-width: 640px) {
+    /* 네 단계가 한 줄에 들어가도록 번호를 위에, 이름을 아래에 둔다.
+       이름은 두 줄 높이를 미리 확보해 칸 높이가 서로 어긋나지 않는다 */
+    .start-steps { gap: 3px; padding: 4px; border-radius: 22px; }
+    .start-steps li { padding: 0; font-size: 11px; }
+    .start-steps .step-btn, .start-steps .step-static {
+      flex-direction: column; gap: 4px; min-height: 58px;
+      padding: 7px 2px 6px; border-radius: 18px;
+    }
+    .start-steps .step-num { width: 20px; height: 20px; font-size: 11.5px; }
+    .start-steps .step-label {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 2.5em; white-space: normal; text-align: center;
+      line-height: 1.25; word-break: keep-all;
     }
   }
 </style>
@@ -4126,9 +4193,10 @@
     </div>
     <div class="home-steps-wrap">
       <ol class="start-steps" aria-label="시작 순서">
-        <li aria-current="step"><span class="step-num" aria-hidden="true">1</span>청약·정책 선택</li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span>내 조건 정하기</button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span>가능성 확인하기</button></li>
+        <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">지역·종류 고르기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">4</span><span class="step-label">가능성 확인하기</span></button></li>
       </ol>
       <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
@@ -4167,9 +4235,10 @@
     <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span> <span class="nowrap">2026년 12월 26일 기준</span></p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
-    <li><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</button></li>
-    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span>지역 고르기</button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span>기관 눌러 보기</button></li>
+    <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">지역 고르기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="3"><span class="step-num" aria-hidden="true">4</span><span class="step-label">기관 눌러 보기</span></button></li>
   </ol>
   <div id="calendarSection" hidden>
     <section class="calendar-box" aria-label="청약 공고 접수 일정 달력">
@@ -4316,9 +4385,10 @@
     <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
-    <li><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span>내 조건 정하기</button></li>
-    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span>종류 고르기</button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span>신청 링크 확인</button></li>
+    <li class="is-done"><button type="button" class="step-btn" data-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">종류 고르기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="3"><span class="step-num" aria-hidden="true">4</span><span class="step-label">신청 링크 확인</span></button></li>
   </ol>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
     <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
@@ -6614,14 +6684,14 @@
     var catRgb = "";
     var catMap = { "집 살 때 대출": "0, 78, 162", "전세·월세": "6, 112, 60",
       "목돈·적금": "87, 65, 156", "결혼·출산·육아": "178, 94, 9",
-      "생활비·일": "146, 110, 0", "청약": "134, 32, 47" };
+      "생활비·일": "146, 110, 0", "청약": "173, 84, 15" };
     if (el.getAttribute && catMap[el.getAttribute("data-cat")]) {
       catRgb = catMap[el.getAttribute("data-cat")];
     } else {
       var tintEl = el.closest ? el.closest(".tint-blue, .tint-mint, .tint-lav, .tint-peach, .tint-yellow") : null;
       if (tintEl) catRgb = window.getComputedStyle(tintEl).getPropertyValue("--cat-rgb").trim();
       else if (el.classList && el.classList.contains("is-rent")) catRgb = "173, 31, 58";
-      else if (el.classList && el.classList.contains("is-sale")) catRgb = "205, 68, 38";
+      else if (el.classList && el.classList.contains("is-sale")) catRgb = "192, 106, 30";
     }
     if (catRgb) el.style.setProperty("--flash-rgb", catRgb);
     var baseShadow = window.getComputedStyle(el).boxShadow;
@@ -7562,7 +7632,7 @@
     btn.addEventListener("click", function () { showView(btn.getAttribute("data-view-go")); });
   });
 
-  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3번을 눌러
+  /* 첫 화면에서 청약·정책을 고르기 전에 순서 바의 2·3·4번을 눌러
      넘어가려 하면, 누른 단계 칸만 살짝 떨리고 알림이 잠깐 뜬다.
      다시 누르면 떨림과 알림 시간이 처음부터 다시 시작된다 */
   var homeStepAlert = document.getElementById("homeStepAlert");
@@ -7586,26 +7656,29 @@
   });
 
   /* ---------- 단계 이동: 순서 바 탭 + 좌우 스와이프 ----------
-     청약(내 조건 → 지역 → 기관)과 정책(내 조건 → 종류 → 신청 링크)은
-     한 화면에 단계가 쌓여 있다. 순서 바를 누르거나 화면을 좌우로 밀면
-     내용이 밀린 방향으로 빠져나가고 다음 단계가 반대쪽에서 들어오는
-     화면전환으로 이동한다. 1번 단계는 '내 조건 작성' 화면이라,
-     그리로 가면 조건 화면이 열리고 거기서 왼쪽으로 밀면 돌아온다.
-     세로 스크롤은 건드리지 않는다 */
+     순서 바는 어느 화면에서든 같은 네 단계다.
+     1 청약·정책 선택(첫 화면) → 2 내 조건 정하기(조건 화면) →
+     3 지역·종류 고르기 → 4 기관 눌러 보기·신청 링크 확인.
+     청약·정책 화면에 들어오면 이미 고른 1번이 아니라 지금 보고
+     있는 3번이 현재 단계다. 순서 바를 누르면 그 단계로 이동하고,
+     화면을 좌우로 밀면 단계만 바뀌며 보던 스크롤 위치는 그대로
+     유지된다(상단으로 튀지 않는다). 세로 스크롤은 건드리지 않는다 */
   var stepViews = {
-    cheongyak: { el: document.getElementById("viewCheongyak"), current: 0 },
-    policy: { el: document.getElementById("viewPolicy"), current: 0 }
+    cheongyak: { el: document.getElementById("viewCheongyak"), current: 2 },
+    policy: { el: document.getElementById("viewPolicy"), current: 2 }
   };
+  var stepSavedScroll = {}; /* 화면마다 마지막으로 보던 위치 */
+  var stepSpyLockY = null; /* 스와이프 직후에는 위치 판정이 표시를 되돌리지 않게 */
   var stepTransitioning = false;
   var stepSuppressReset = false;
   var stepPending = null; /* 전환 중에 누른 단계는 끝나고 이어서 간다 */
   function stepTargetEl(view, idx) {
     if (view === "cheongyak") {
-      return idx === 1 ? document.querySelector("#viewCheongyak .notice-tools")
-        : idx === 2 ? document.querySelector("#viewCheongyak .kind-rent") : null;
+      return idx === 2 ? document.querySelector("#viewCheongyak .notice-tools")
+        : idx === 3 ? document.querySelector("#viewCheongyak .kind-rent") : null;
     }
-    return idx === 1 ? document.getElementById("policyCards")
-      : idx === 2 ? document.getElementById("checkEntry") : null;
+    return idx === 2 ? document.getElementById("policyCards")
+      : idx === 3 ? document.getElementById("checkEntry") : null;
   }
   function setStepCurrent(view, idx) {
     var sv = stepViews[view];
@@ -7628,11 +7701,17 @@
   function updateStepSpy() {
     var sv = stepViews[currentView];
     if (!sv || stepTransitioning) return;
-    var idx = 0;
-    [1, 2].forEach(function (i) {
-      var t = stepTargetEl(currentView, i);
-      if (t && t.getBoundingClientRect().top <= 190) idx = i;
-    });
+    /* 스와이프로 단계만 바꾼 직후에는 보던 자리 근처에 머무는 동안
+       스크롤 위치 판정이 현재 단계를 되돌리지 않는다 */
+    if (stepSpyLockY != null) {
+      if (Math.abs(window.scrollY - stepSpyLockY) <= 24) return;
+      stepSpyLockY = null;
+    }
+    /* 이 화면에서 보고 있는 단계는 3번(지역·종류)부터다.
+       1·2번은 다른 화면이라 스크롤만으로 현재가 되지 않는다 */
+    var idx = 2;
+    var t = stepTargetEl(currentView, 3);
+    if (t && t.getBoundingClientRect().top <= 190) idx = 3;
     if (idx !== sv.current) setStepCurrent(currentView, idx);
   }
   var stepSpyTicking = false;
@@ -7644,15 +7723,18 @@
       updateStepSpy();
     });
   }, { passive: true });
-  /* 화면을 새로 열면 맨 위(1번 단계)부터, 자리 유지로 열면 지금 위치대로 */
+  /* 화면을 새로 열면 지금 보고 있는 3번(지역·종류 고르기)부터,
+     자리 유지로 열면 지금 위치대로. 떠나기 전 위치는 기억해 둔다 */
   var showViewBase = showView;
   showView = function (name, scrollTop) {
+    if (name !== currentView) stepSavedScroll[currentView] = window.scrollY;
     showViewBase(name, scrollTop);
     if (stepViews[name] && !stepSuppressReset) {
+      stepSpyLockY = null;
       if (scrollTop === false) {
         window.requestAnimationFrame(updateStepSpy);
       } else {
-        setStepCurrent(name, 0);
+        setStepCurrent(name, 2);
       }
     }
   };
@@ -7716,21 +7798,22 @@
           var pending = stepPending;
           stepPending = null;
           if (currentView === pending.view) {
-            goToStep(pending.view, pending.idx, pending.dir);
+            goToStep(pending.view, pending.idx, pending.dir, pending.keepPosition);
           }
         }
       }, 340);
     }, 250);
   }
-  function goToStep(view, idx, dir) {
+  function goToStep(view, idx, dir, keepPosition) {
     if (!stepViews[view]) return;
     if (stepTransitioning) {
-      stepPending = { view: view, idx: idx, dir: dir };
+      stepPending = { view: view, idx: idx, dir: dir, keepPosition: keepPosition };
       return;
     }
     var current = stepViews[view].current;
     if (!dir) dir = idx > current ? 1 : -1;
-    if (idx === current && idx !== 0) {
+    if (idx === current && idx >= 2) {
+      if (keepPosition) return; /* 스와이프로는 보던 위치를 건드리지 않는다 */
       /* 이미 그 단계면 제목 위치로만 부드럽게 맞춘다 */
       var t = stepTargetEl(view, idx);
       if (t) {
@@ -7745,22 +7828,56 @@
     }
     setStepCurrent(view, idx);
     if (idx === 0) {
-      /* 1번 단계는 조건 작성 화면으로 넘어간다 */
-      stepTransition(view, "condition", dir, openConditionForm);
+      /* 1번 단계는 청약·정책을 고르는 첫 화면이다 */
+      stepTransition(view, "home", dir, function () {
+        showView("home");
+        if (keepPosition && stepSavedScroll.home != null) {
+          window.scrollTo(0, stepSavedScroll.home);
+        }
+      });
+    } else if (idx === 1) {
+      /* 2번 단계는 내 조건 작성 화면이다 */
+      stepTransition(view, "condition", dir, function () {
+        openConditionForm();
+        if (keepPosition && stepSavedScroll.condition != null) {
+          window.scrollTo(0, stepSavedScroll.condition);
+        }
+      });
+    } else if (keepPosition) {
+      /* 스와이프: 단계 표시만 바꾸고 보던 스크롤 위치는 그대로 둔다 */
+      stepSpyLockY = window.scrollY;
+      stepTransition(view, view, dir, function () {});
     } else {
+      stepSpyLockY = null;
       stepTransition(view, view, dir, function () {
         scrollToStepTarget(view, idx);
       });
     }
   }
-  /* 조건 화면에서 왼쪽으로 밀면 원래 화면의 2번 단계로 돌아온다 */
+  /* 조건 화면(2번)에서 왼쪽으로 밀면 원래 화면의 3번 단계로 돌아오되,
+     조건 화면으로 오기 전에 보던 위치 그대로 돌아간다 */
   function returnFromConditionBySwipe() {
     var origin = conditionOrigin;
     if (!stepViews[origin] || stepTransitioning) return;
-    setStepCurrent(origin, 1);
+    setStepCurrent(origin, 2);
     stepTransition("condition", origin, 1, function () {
       showView(origin, false);
-      scrollToStepTarget(origin, 1);
+      if (stepSavedScroll[origin] != null) {
+        window.scrollTo(0, stepSavedScroll[origin]);
+        stepSpyLockY = window.scrollY;
+      } else {
+        scrollToStepTarget(origin, 2);
+      }
+    });
+  }
+  /* 조건 화면(2번)에서 오른쪽으로 밀면 1번 첫 화면으로 돌아간다 */
+  function goHomeFromConditionBySwipe() {
+    if (stepTransitioning) return;
+    stepTransition("condition", "home", -1, function () {
+      showView("home");
+      if (stepSavedScroll.home != null) {
+        window.scrollTo(0, stepSavedScroll.home);
+      }
     });
   }
   Object.keys(stepViews).forEach(function (view) {
@@ -7769,7 +7886,7 @@
         goToStep(view, Number(btn.getAttribute("data-step-go")));
       });
     });
-    setStepCurrent(view, 0);
+    setStepCurrent(view, 2);
   });
 
   /* 좌우 스와이프: 가로로 밀 때만 내용이 손가락을 따라오고,
@@ -7785,11 +7902,11 @@
   function stepDragRange() {
     /* 지금 화면에서 앞뒤로 갈 수 있는 단계가 있는지 */
     if (currentView === "condition") {
-      return { prev: false, next: !!stepViews[conditionOrigin] };
+      return { prev: true, next: !!stepViews[conditionOrigin] };
     }
     var sv = stepViews[currentView];
     if (!sv) return null;
-    return { prev: sv.current > 0, next: sv.current < 2 };
+    return { prev: sv.current > 0, next: sv.current < 3 };
   }
   function onStepPointerDown(e) {
     if (stepTransitioning || stepDrag) return;
@@ -7844,10 +7961,12 @@
       (drag.dx > threshold || (drag.dx > 42 && velocity > 0.45));
     if (goNext || goPrev) {
       if (currentView === "condition") {
-        returnFromConditionBySwipe();
+        if (goNext) returnFromConditionBySwipe();
+        else goHomeFromConditionBySwipe();
       } else {
         var sv = stepViews[currentView];
-        goToStep(currentView, sv.current + (goNext ? 1 : -1), goNext ? 1 : -1);
+        /* 스와이프로는 보던 위치를 유지한다 */
+        goToStep(currentView, sv.current + (goNext ? 1 : -1), goNext ? 1 : -1, true);
       }
       return;
     }
