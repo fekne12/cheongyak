@@ -35,7 +35,7 @@
   }
   button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
   button:focus-visible, a:focus-visible, [role="button"]:focus-visible {
-    outline: 2px solid #004ea2; outline-offset: 2px;
+    outline: 2px solid #2f5ea8; outline-offset: 2px;
   }
   html { scroll-behavior: auto; overflow-anchor: none; } /* 화면 이동은 아래 JS에서 최소한만 */
   body {
@@ -255,7 +255,7 @@
   }
   .result-main .benefit .cat {  font-weight: 800; }
   .detail-btn {
-    flex: none; display: inline-flex; align-items: center; gap: 4px; color: #004ea2;
+    flex: none; display: inline-flex; align-items: center; gap: 4px; color: #2f5ea8;
     font-size: 13.5px; font-weight: 800; padding: 9px 12px; border-radius: 999px; min-height: 42px;
   }
   .detail-btn:hover { background: #eef0f3; }
@@ -272,7 +272,7 @@
   }
   .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .cat-tag {
-    display: inline-block; font-size: 12px; font-weight: 800; color: #004ea2;
+    display: inline-block; font-size: 12px; font-weight: 800; color: #2f5ea8;
      border-radius: 999px; padding: 4px 10px; margin-bottom: 8px;
   }
   .result-head h3 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
@@ -285,7 +285,7 @@
   .status-pill { flex: none; font-size: 13.5px; font-weight: 800; padding: 8px 14px; border-radius: 999px; }
   .timing-tag {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
-     color: #004ea2; font-size: 13px; font-weight: 700;
+     color: #2f5ea8; font-size: 13px; font-weight: 700;
     padding: 7px 12px; border-radius: 10px; line-height: 1.45;
   }
   .checks { list-style: none; margin: 16px 0 0; padding: 0; }
@@ -315,7 +315,7 @@
   /* 정책 상세에서 공식 신청·안내 홈페이지로 넘어가는 버튼 */
   .official-go {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-top: 14px; padding: 15px 18px;    background: #004ea2;  text-decoration: none;
+    margin-top: 14px; padding: 15px 18px;    background: #2f5ea8;  text-decoration: none;
     font-size: 15.5px; font-weight: 850; letter-spacing: -0.01em; line-height: 1.35;  }
   .official-go:hover { background: #00438d; }
   .official-go .go-where { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; }
@@ -477,7 +477,7 @@
     .filter-btn { justify-self: start; }
     .back-btn { width: 100%; justify-content: center; }
   }
-  .filter-btn[aria-pressed="true"] { border-color: #004ea2; }
+  .filter-btn[aria-pressed="true"] { border-color: #2f5ea8; }
   .type-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   @media (max-width: 640px) { .type-list { grid-template-columns: minmax(0,1fr); }  }
   .type-row {
@@ -487,7 +487,7 @@
     
   }
   
-  .type-row::after { content: "›"; flex: none; font-size: 26px; font-weight: 700; line-height: 1; color: #004ea2; }
+  .type-row::after { content: "›"; flex: none; font-size: 26px; font-weight: 700; line-height: 1; color: #2f5ea8; }
   .type-row .t-main { flex: 1; min-width: 0; }
   .type-row .t-name { display: block; font-weight: 850; }
   .type-row .t-gloss {  margin-top: 2px; font-size: 12.5px; line-height: 1.45; }
@@ -546,9 +546,9 @@
     .notice-badge { font-size: 11.5px; padding: 5px 8px; }
   }
   .explorer-empty { margin-top: 14px; background: #fff; border: 1px dashed #ccd4e0; border-radius: 14px; padding: 18px; font-size: 14px; line-height: 1.65; color: #4c5769; }
-  .explorer-empty a { color: #004ea2; font-weight: 800; }
+  .explorer-empty a { color: #2f5ea8; font-weight: 800; }
   .explorer-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.65; color: #6b7686; }
-  .explorer-foot button { border: 0; background: none; color: #004ea2; font-weight: 800; font-size: 12.5px; padding: 4px 2px; }
+  .explorer-foot button { border: 0; background: none; color: #2f5ea8; font-weight: 800; font-size: 12.5px; padding: 4px 2px; }
 
   /* ---------- 용어 설명 ---------- */
   #glossarySection[hidden] { display: none; }
@@ -677,7 +677,7 @@
   .calendar-day .d-num { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .calendar-day.empty { border: 0; background: transparent; }
   .calendar-day.has-event { cursor: pointer; }
-  .calendar-day.has-event:hover { border-color: #004ea2; }
+  .calendar-day.has-event:hover { border-color: #2f5ea8; }
   
   
   .calendar-day .d-dots { display: flex; justify-content: center; gap: 3px; margin-top: 5px; min-height: 8px; }
@@ -933,7 +933,7 @@
   button.agency-card[aria-expanded="true"] .mine { border-top-color: #b7d2ef; }
 
   /* 진한 파란 박스였던 뒤로가기·자격 확인 진입은 밝은 파스텔로 */
-  .back-btn { color: #004ea2; border: 1.5px solid #b7d2ef;
+  .back-btn { color: #2f5ea8; border: 1.5px solid #b7d2ef;
     box-shadow: 0 4px 14px rgba(29, 29, 31, 0.098);
   }
   .back-btn:hover { background: #eaf3fd; }
@@ -963,7 +963,7 @@
 
   .policy-cat { border-color: #d3e2f3; }
   .policy-cat.is-open { border-color: #a9c8ec; box-shadow: 0 10px 26px rgba(29, 29, 31, 0.112); }
-  .policy-expand-all { background: #eaf3fd;  color: #004ea2; }
+  .policy-expand-all { background: #eaf3fd;  color: #2f5ea8; }
   .policy-expand-all:hover { background: #dcecfb; }
 
   .form-card { border-color: #d3e2f3; }
@@ -1043,20 +1043,20 @@
   #viewCheongyak button.agency-card[aria-expanded="true"] .mine { border-top-color: #eccdb0; }
   
   #viewCheongyak .explorer-head { border-bottom-color: #f0ddc9; }
-  #viewCheongyak .filter-btn {  color: #ad540f; }
+  #viewCheongyak .filter-btn {  color: #2f5ea8; }
   
   
   
-  #viewCheongyak .type-row::after { color: #ad540f; }
-  
-  
-  
-  
+  #viewCheongyak .type-row::after { color: #2f5ea8; }
   
   
   
   
-  #viewCheongyak .explorer-empty a, #viewCheongyak .explorer-foot button { color: #ad540f; }
+  
+  
+  
+  
+  #viewCheongyak .explorer-empty a, #viewCheongyak .explorer-foot button { color: #2f5ea8; }
   
   
   
@@ -1263,7 +1263,7 @@
     letter-spacing: -0.01em;  line-height: 1.35;
   }
   .policy-search-clear {
-    flex: none; color: #004ea2;
+    flex: none; color: #2f5ea8;
     font-size: 13.5px; font-weight: 850; padding: 9px 14px; border-radius: 999px;
     min-height: 42px; white-space: nowrap;
   }
@@ -1361,7 +1361,7 @@
   /* 패널·카드: 테두리는 얇게, 그림자는 넓고 옅게 */
   .cheongyak-panel, #viewCheongyak .cheongyak-panel {
     border-radius: 32px; padding: 32px 30px 28px;
-    border: 1px solid rgba(173, 84, 15, .10);
+    border: 1px solid rgba(47, 94, 168, .10);
     background: linear-gradient(170deg, #faf3f3 0%, #fdf0e2 60%, #f0e4e6 100%);
     box-shadow: 0 24px 56px rgba(29, 29, 31, 0.098);
   }
@@ -1446,7 +1446,7 @@
     border: 1px solid rgba(29, 29, 31, .04);
   }
   .cheongyak-panel, #viewCheongyak .cheongyak-panel {
-    border-color: rgba(173, 84, 15, .05);
+    border-color: rgba(47, 94, 168, .05);
   }
   .condition-bar, #viewCheongyak .condition-bar, #viewPolicy .condition-bar {
     border: 1px solid rgba(29, 29, 31, .04);
@@ -1462,8 +1462,8 @@
   
   
   button.agency-card[aria-expanded="true"] {
-    border-color: rgba(0, 78, 162, .45);
-    box-shadow: inset 0 0 0 1px rgba(0, 78, 162, .45),
+    border-color: rgba(47, 94, 168, .45);
+    box-shadow: inset 0 0 0 1px rgba(47, 94, 168, .45),
       0 12px 32px rgba(29, 29, 31, .07);
   }
   
@@ -1576,7 +1576,7 @@
     font-size: 12.5px; font-weight: 800; 
   }
   .agency-card .mine {
-    padding-top: 13px; border-top: 1px solid rgba(173, 84, 15, .12);
+    padding-top: 13px; border-top: 1px solid rgba(217, 95, 67, .12);
     min-height: calc(13px + 1.4em);
     font-size: 13px; font-weight: 600; 
   }
@@ -1592,10 +1592,10 @@
   .explorer-head h2 { font-size: 24px; letter-spacing: -0.02em;  }
   .explorer-head h2 span { color: #6e6e73; }
   .filter-btn {
-    background: #f5f5f7; border: 0; color: #ad540f;
+    background: #f5f5f7; border: 0; color: #d95f43;
     padding: 10px 16px; font-size: 13.5px;
   }
-  .filter-btn[aria-pressed="true"] { background: #ad540f;  }
+  .filter-btn[aria-pressed="true"] { background: #d95f43;  }
   .type-list { gap: 12px; margin-top: 20px; }
   
   
@@ -1668,23 +1668,23 @@
     -webkit-line-clamp: 2; min-height: calc(1.6em * 2);
   }
   .policy-cat-toggle .cat-expand {
-    background: rgba(255, 255, 255, .88); color: #004ea2; box-shadow: none;
+    background: rgba(255, 255, 255, .88); color: #2f5ea8; box-shadow: none;
     padding: 10px 16px; font-size: 14px;
   }
   .policy-cat-toggle:hover .cat-expand { background: #fff; }
   .policy-cat-toggle[aria-expanded="true"] {
     border-color: transparent;  }
-  .policy-cat-toggle[aria-expanded="true"] .cat-expand { background: #004ea2; color: #fff; }
+  .policy-cat-toggle[aria-expanded="true"] .cat-expand { background: #2f5ea8; color: #fff; }
   .policy-cat-list.is-expand-all .policy-cat-toggle { border-radius: 22px; padding: 16px 20px; }
 
   /* 펼친 정책 목록: 흰 면, 안쪽 카드는 옅은 그라데이션 그대로 */
   .policy-cat-body {
-    border: 1px solid rgba(0, 78, 162, .16); border-radius: 26px; padding: 24px;
+    border: 1px solid rgba(47, 94, 168, .16); border-radius: 26px; padding: 24px;
     
   }
   .policy-cat-body::before {
-    border-top: 1px solid rgba(0, 78, 162, .16);
-    border-left: 1px solid rgba(0, 78, 162, .16);
+    border-top: 1px solid rgba(47, 94, 168, .16);
+    border-left: 1px solid rgba(47, 94, 168, .16);
   }
   .policy-cat-list.is-expand-all .policy-cat-body { border: 0; }
   .policy-cat-body-head h3 { font-size: 20px; letter-spacing: -0.02em;  }
@@ -1735,7 +1735,7 @@
     
   }
   .chip, .preset-btn { background: #f5f5f7; border: 0; }
-  .chip[aria-pressed="true"] { background: #004ea2; border-color: transparent; }
+  .chip[aria-pressed="true"] { background: #2f5ea8; border-color: transparent; }
   
   .derived, .detail-pending {  border-radius: 18px; }
   .result-card {
@@ -1818,7 +1818,7 @@
     
   }
   .policy-cat-toggle[aria-expanded="true"] {
-    box-shadow: inset 0 0 0 2px rgba(0, 78, 162, .5),
+    box-shadow: inset 0 0 0 2px rgba(47, 94, 168, .5),
       0 2px 4px rgba(29, 29, 31, 0.07),
       0 10px 24px rgba(29, 29, 31, 0.112);
   }
@@ -2042,7 +2042,7 @@
     width: 19px; height: 19px; margin: 0; flex: none;
     accent-color: #5b2a56; cursor: pointer;
   }
-  #viewCheongyak .closed-exclude input { accent-color: #ad540f; }
+  #viewCheongyak .closed-exclude input { accent-color: #2f5ea8; }
   .closed-exclude:has(input:focus-visible) {
     outline: 3px solid rgba(91, 42, 86, .35); outline-offset: 2px;
   }
@@ -2112,19 +2112,19 @@
   }
   .saved-entry {
     flex: none; display: inline-flex; align-items: center; gap: 6px;
-    border: 0; border-radius: 999px; background: #fdf0e2; color: #ad540f;
+    border: 0; border-radius: 999px; background: #fdf0e2; color: #d95f43;
     font-size: 14px; font-weight: 850; padding: 11px 16px; min-height: 44px;
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .saved-entry:hover { background: #f7e3cf; }
-  .saved-entry[aria-expanded="true"] { background: #ad540f; color: #fff; }
+  .saved-entry[aria-expanded="true"] { background: #d95f43; color: #fff; }
   .saved-entry .saved-star { font-size: 16px; line-height: 1; }
   .region-chips { margin-top: 14px; }
   .region-chip { min-height: 40px;
     white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .region-chip:hover { background: #efeff1; }
-  .region-chip[aria-pressed="true"] { background: #ad540f; color: #fff; }
+  .region-chip[aria-pressed="true"] { background: #d95f43; color: #fff; }
   .region-chip .region-count { opacity: .62; font-weight: 700; margin-left: 3px; }
   /* 지역 칩 접기: 기본은 전체·서울·경기·수원만 보이고 나머지는
      더보기로 펼친다. 접힌 상태에서도 지금 선택한 지역은 남겨둔다 */
@@ -2132,7 +2132,7 @@
     display: none;
   }
   .region-more {
-    border: 0; border-radius: 999px; background: #fdf0e2; color: #ad540f;
+    border: 0; border-radius: 999px; background: #fdf0e2; color: #d95f43;
     font-size: 13.5px; font-weight: 850; padding: 9px 13px; min-height: 40px;
     white-space: nowrap;
   }
@@ -2365,16 +2365,16 @@
   /* 검색 결과 없음: 딱딱한 빈 상자 대신 부드럽게 안내하고,
      예시 검색어를 누르면 그 검색을 바로 실행한다 */
   .empty-soft {
-    --empty-accent: #ad540f; --empty-bg: #fff8ef;
-    --empty-line: rgba(173, 84, 15, .18);
+    --empty-accent: #d95f43; --empty-bg: #fff8ef;
+    --empty-line: rgba(217, 95, 67, .18);
     margin-top: 14px; text-align: center;
     padding: 28px 20px 24px; border-radius: 20px;
     background: linear-gradient(180deg, #fffdfd 0%, var(--empty-bg) 100%);
     border: 1px dashed var(--empty-line); color: #6e6e73;
   }
   .empty-soft.is-blue {
-    --empty-accent: #004ea2; --empty-bg: #f0f7fe;
-    --empty-line: rgba(0, 78, 162, .18);
+    --empty-accent: #2f5ea8; --empty-bg: #f0f7fe;
+    --empty-line: rgba(47, 94, 168, .18);
   }
   .empty-soft.is-compact { padding: 20px 16px 18px; }
   .empty-soft-icon {
@@ -2421,7 +2421,7 @@
   #viewCheongyak button:focus-visible, #viewCheongyak a:focus-visible,
   .part-cheongyak:focus-visible,
   .notice-detail button:focus-visible, .notice-detail a:focus-visible {
-    outline-color: #ad540f;
+    outline-color: #2f5ea8;
   }
   body[data-view="cheongyak"] ::selection { background: #f7e3cf; }
   body[data-view="policy"] ::selection { background: #d2e5fa; }
@@ -3258,7 +3258,7 @@
      임대는 장밋빛, 분양은 다홍빛으로 구분은 유지한다 */
   .part-cheongyak {
     background: linear-gradient(155deg, #fff5ea 0%, #fde6cc 55%, #f9d9b8 100%);
-    border-color: rgba(173, 84, 15, .16);
+    border-color: rgba(47, 94, 168, .16);
   }
   
   
@@ -3290,7 +3290,7 @@
   #viewCheongyak .kind-sale .agency-card strong,
   #viewCheongyak .kind-sale .agency-card .mine { color: #6e6e73; }
   #viewCheongyak .kind-sale .agency-card .mine {
-    border-top-color: rgba(173, 84, 15, .12);
+    border-top-color: rgba(47, 94, 168, .12);
   }
   
   /* 건수 줄은 기관명·가능성 문구와 같은 왼쪽 기준선에 맞춘다 */
@@ -3367,7 +3367,7 @@
   }
 
   /* ---------- 순서 바 통일: 어느 화면에서든 1·2·3 같은 뜻 ----------
-     1 청약·정책 선택 / 2 내 조건 정하기 / 3 기관 둘러보기.
+     1 청약·정책 선택 / 2 내 조건 정하기 / 3 공고·정책 보기.
      첫 화면에서 청약·정책으로 넘어가도 번호와 이름이 갑자기
      바뀌지 않는다. 청약·정책 화면에 들어온 순간 이미 고른 1번은
      완료로, 지금 보고 있는 3번이 현재 단계로 표시된다 —
@@ -3390,7 +3390,7 @@
     background: #f0f0f2; color: #424245;
   }
   body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li .step-num::after {
-    content: none;
+    content: none !important;
   }
   /* 완료: 1번(청약·정책 선택)은 파트 화면에서 항상, 2번(내 조건)은
      조건을 정했을 때. 번호는 지우지 않는다 */
@@ -3422,11 +3422,11 @@
   /* ---------- 순서 바: 세 단계로 통일 + 내 조건 화면에서도 유지 ----------
      지역 고르기는 단계에서 빼고(지역 칩은 공고 위 필터로 그대로),
      어느 화면에서든 1 청약·정책 선택 / 2 내 조건 정하기 /
-     3 기관 둘러보기 세 단계만 둔다. 내 조건(2번)을 눌러 조건
+     3 공고·정책 보기 세 단계만 둔다. 내 조건(2번)을 눌러 조건
      화면에 들어가도 순서 바는 같은 자리·같은 색·같은 이름으로
      그대로 있고, 현재 표시만 2번으로 옮겨간다. 조건 화면 바의
      색은 들어오기 전 화면(청약 주황 / 정책 파랑 / 첫 화면 보라)을
-     따르고, 3번 이름은 어느 화면에서든 기관 둘러보기로 같다 */
+     따르고, 3번 이름은 어느 화면에서든 공고·정책 보기로 같다 */
   #viewCondition .start-steps {
     position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 40;
   }
@@ -3469,7 +3469,7 @@
   }
   
   /* ---------- 건너뛴 2번 표시 ----------
-     조건(2번)을 정하지 않은 채 3번(기관 둘러보기)에 와 있으면,
+     조건(2번)을 정하지 않은 채 3번(공고·정책 보기)에 와 있으면,
      2번 칸 전체를 회색으로 죽이고 번호 자리에 회색 ✕를 띄워
      아직 안 했다는 게 바로 보이게 한다. 조건을 정하면 위 규칙대로
      초록 번호(완료)로 돌아오고, 2번 화면에 들어가 있는 동안이나
@@ -3554,7 +3554,7 @@
   .share-btn svg { flex: none;  }
   
   
-  body[data-view="cheongyak"] .share-btn:focus-visible { outline-color: #ad540f; }
+  body[data-view="cheongyak"] .share-btn:focus-visible { outline-color: #2f5ea8; }
   @media (min-width: 900px) {
     .share-btn { left: 24px; bottom: 28px; }
   }
@@ -3564,8 +3564,6 @@
     body[data-view="cheongyak"] .share-btn,
     body[data-view="policy"] .share-btn,
     body[data-view="condition"] .share-btn {
-      left: 16px;
-      bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       width: 46px; padding: 0; justify-content: center;
       /* 바 안에 또 원형 박스를 넣지 않는다: 아이콘만 보인다.
          터치 영역(46px)은 그대로 둔다 */
@@ -3595,9 +3593,6 @@
     body[data-view="condition"]:has(.share-btn:is(.is-feedback, .is-url)) .sticky-summary .counts {
       opacity: 0;
     }
-    body[data-view="cheongyak"] .sticky-summary,
-    body[data-view="policy"] .sticky-summary,
-    body[data-view="condition"] .sticky-summary { padding-left: 74px; }
   }
   @media (hover: hover) {
     .share-btn:hover { transform: translateY(-2px); background: #fff; }
@@ -3614,7 +3609,7 @@
      키보드로 바를 조작 중일 때는 또렷하게 유지한다 */
   
   body.is-scrolling-bottom .sticky-summary {
-    opacity: .36;
+    opacity: .45;
     
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -3623,7 +3618,7 @@
     
   }
   body.is-scrolling-bottom .share-btn {
-    opacity: .36;
+    opacity: .45;
     
   }
   body.is-scrolling-bottom .sticky-summary:has(:focus-visible),
@@ -3642,7 +3637,7 @@
     transition: opacity .5s cubic-bezier(.4, 0, .2, 1);
   }
   body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
-    opacity: .3; transition-duration: .35s;
+    opacity: .45; transition-duration: .35s;
   }
   .sticky-summary, .share-btn {
     transition: opacity .5s cubic-bezier(.4, 0, .2, 1),
@@ -3658,10 +3653,10 @@
   .region-policy-head p { margin: 0 0 12px; font-size: 13.5px; color: #6e6e73; line-height: 1.5; }
   .region-chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .region-chip {
-    border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2;
+    border: 1.5px solid rgba(47, 94, 168,.25); background: #fff; color: #2f5ea8;
     border-radius: 999px; padding: 9px 18px; font-size: 14.5px; font-weight: 800; cursor: pointer;
   }
-  .region-chip.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
+  .region-chip.is-on { background: #2f5ea8; color: #fff; border-color: #2f5ea8; }
   .region-cards { display: grid; gap: 10px; margin-top: 14px; }
   .region-card {
     background: linear-gradient(160deg, #eaf3fd, #dcecfb); border: 1.5px solid #a9c8ec; padding: 14px 16px;
@@ -3675,9 +3670,9 @@
     border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800;
   }
   .region-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .region-tile { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 14px; padding: 12px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; }
-  .region-tile.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
-  .region-sub-btn { border: 1.5px solid rgba(0,78,162,.35); background: #fff; color: #004ea2; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .region-tile { border: 1.5px solid rgba(47, 94, 168,.25); background: #fff; color: #2f5ea8; border-radius: 14px; padding: 12px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  .region-tile.is-on { background: #2f5ea8; color: #fff; border-color: #2f5ea8; }
+  .region-sub-btn { border: 1.5px solid rgba(47, 94, 168,.35); background: #fff; color: #2f5ea8; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
   /* 지역 지도: 전국·경기·서울 확대 박스 크기를 동일하게 고정하고,
      정책은 아래에 표처럼 길다란 행으로 정리 */
   .region-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -3725,7 +3720,7 @@
     min-height: 38px; text-align: center;
   }
   .rc-detail-btn {
-    border: 1.5px solid rgba(0,78,162,.35); background: rgba(255,255,255,.85); color: #004ea2;
+    border: 1.5px solid rgba(47, 94, 168,.35); background: rgba(255,255,255,.85); color: #2f5ea8;
     border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .rc-detail-btn:hover { background: #fff; }
@@ -3824,7 +3819,7 @@
   #viewCheongyak .notice-tools .region-sub-chips {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
     margin-top: 9px; padding-top: 9px;
-    border-top: 1px dashed rgba(173, 84, 15, .22);
+    border-top: 1px dashed rgba(47, 94, 168, .22);
   }
   #viewCheongyak .notice-tools .region-sub-chips[hidden] { display: none; }
   #viewCheongyak .notice-tools .region-sub-label {
@@ -3832,7 +3827,7 @@
   }
   #viewCheongyak .notice-tools .region-sub-chip {
     min-height: 30px; padding: 5px 10px; font-size: 12.5px; font-weight: 700;
-    border: 1px solid rgba(173, 84, 15, .28); border-radius: 999px;
+    border: 1px solid rgba(47, 94, 168, .28); border-radius: 999px;
       cursor: pointer;
   }
   #viewCheongyak .notice-tools .region-sub-chip:hover { background: #fff; }
@@ -3866,7 +3861,7 @@
   /* ---------- 통합 검색 색 비율 ----------
      주황과 파랑을 반반 섞으면 색이 애매해져, 검색란은
      주황을 주인공으로 두고 파랑은 버튼 끝에만 살짝 남긴다 */
-  .home-search, #viewSearch .searchbar { border-color: #e7a35f; }
+  .home-search, #viewSearch .searchbar { border-color: #d95f43; }
   
   
 
@@ -3874,7 +3869,7 @@
   .term-link {
     position: relative; z-index: 2; border: 0; background: none; padding: 0;
     font: inherit; color: inherit; font-weight: 850; cursor: pointer;
-    text-decoration: underline dotted rgba(173,84,15,.55);
+    text-decoration: underline dotted rgba(217, 95, 67,.55);
     text-underline-offset: 3px;
   }
   
@@ -3882,7 +3877,7 @@
     position: relative; z-index: 2; border: 0; cursor: pointer;
     display: inline-flex; align-items: center; border-radius: 999px;
     font-size: 11.5px; font-weight: 900; padding: 4px 9px; white-space: nowrap;
-    background: #fdf0e2; color: #ad540f;
+    background: #fdf0e2; color: #d95f43;
   }
   .term-backdrop {
     position: fixed; inset: 0; z-index: 80; display: grid;
@@ -3914,7 +3909,7 @@
     font-size: 12.5px; font-weight: 850; padding: 8px 12px; min-height: 36px;
     box-shadow: 0 1px 3px rgba(29,29,31,.08); white-space: nowrap;
   }
-  .card-share-btn:hover { color: #ad540f; background: #fff; }
+  .card-share-btn:hover { color: #d95f43; background: #fff; }
   .notice-share-btn { width: 38px; height: 38px; padding: 0; border-radius: 50%; }
   @media (max-width: 640px) { .notice-share-btn { width: 34px; height: 34px; } }
   .policy-card-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -3923,11 +3918,11 @@
   .program-row-wrap { position: relative; }
   .program-row-wrap > .program-row { width: 100%; padding-bottom: 48px; }
   .program-row-wrap > .card-share-btn { position: absolute; right: 12px; bottom: 10px;  }
-  .detail-share { border: 0; background: #fdf0e2; color: #ad540f; cursor: pointer; font: inherit; }
+  .detail-share { border: 0; background: #fdf0e2; color: #d95f43; cursor: pointer; font: inherit; }
   .detail-share:hover { background: #f7e3cf; }
   .rc-share-btn {
-    border: 1.5px solid rgba(0,78,162,.35); background: rgba(255,255,255,.85);
-    color: #004ea2; border-radius: 999px; padding: 8px 13px;
+    border: 1.5px solid rgba(47, 94, 168,.35); background: rgba(255,255,255,.85);
+    color: #2f5ea8; border-radius: 999px; padding: 8px 13px;
     font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
   .rc-share-btn:hover { background: #fff; }
@@ -4805,7 +4800,7 @@
   body #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand,
   body .calendar-day.selected {
     background: var(--ink) !important; border-color: transparent !important;
-    color: #ffffff !important; box-shadow: none !important;
+    color: #ffffff !important; box-shadow: none;
   }
   
 
@@ -4886,7 +4881,7 @@
     .policy-cat-body, .policy-search-panel, .policy-card) {
     background: var(--surface) !important;
     border-color: var(--line) !important;
-    box-shadow: 0 1px 2px rgba(24, 24, 27, .04) !important;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, .04);
   }
   body :is(.detail-cell, .derived, .card-note, .detail-pending,
     .explorer-pending, .calendar-filter, .rc-detail, .result-detail,
@@ -5036,7 +5031,7 @@
   body .region-card a, body .rc-actions a,
   body .result-card.open .detail-btn {
     background: var(--ink) !important; border-color: transparent !important;
-     box-shadow: none !important;
+     box-shadow: none;
   }
   body :is(.searchbar .go, .condition-done, .official-go,
     .sticky-summary button):hover { background: #000000 !important; }
@@ -5070,13 +5065,11 @@
     border-color: var(--line) !important;
     box-shadow: 0 8px 24px rgba(24, 24, 27, .06) !important;
   }
-  body .menu-scrim { background: rgba(247, 248, 250, .6) !important; }
   body :is(.menu-btn, .back-btn), body .share-btn, body .share-btn svg,
   body[data-view="cheongyak"] .share-btn svg,
   body[data-view="policy"] .share-btn svg,
   body .menu-item .menu-chevron { color: var(--ink) !important; }
-  body .share-btn, body .scroll-top-btn {
-    background: var(--surface) !important; border-color: var(--line) !important;
+  body .share-btn, body .scroll-top-btn { border-color: var(--line) !important;
     color: var(--ink) !important;
     box-shadow: 0 8px 24px rgba(24, 24, 27, .08) !important;
   }
@@ -5587,8 +5580,6 @@
 
   /* 공유·복사 토스트: 하단 중앙 검은 알약이 올라왔다 2초 뒤 사라진다. */
   body .share-toast {
-    bottom: calc(84px + max(env(safe-area-inset-bottom, 0px),
-      var(--bottom-padding, 0px)));
     background: rgba(24, 24, 27, .95) !important; color: #fff !important;
     transform: translate(-50%, 12px) scale(.98);
     visibility: hidden;
@@ -5895,14 +5886,14 @@
      불투명한 채로 동시에 미끄러지는 방식으로만 한다. */
 
   /* 스크롤 중 순서 바·하단 바: 너무 흐려져 안 불러와진 것처럼
-     보이지 않게 최소 0.65까지만 옅어진다. */
+     보이지 않게 0.45까지만 옅어진다. */
   body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps:not(:has(:focus-visible)) {
-    opacity: .65;
+    opacity: .45;
   }
   body.is-scrolling-bottom .sticky-summary:not(:has(:focus-visible)),
   body.is-scrolling-bottom .share-btn:not(:focus-visible) {
-    opacity: .65;
+    opacity: .45;
   }
 
   /* 눌림 차등: 작은 버튼은 0.97, 넓은 카드·행은 0.99와
@@ -6183,8 +6174,6 @@
   #viewCheongyak .explorer.is-saved-motion {
     display: grid; grid-template-rows: 0fr;
     padding: 0; opacity: 0;
-    transition: grid-template-rows .29s cubic-bezier(.2, .8, .2, 1),
-      opacity .22s cubic-bezier(.2, .8, .2, 1);
   }
   #viewCheongyak .explorer.is-saved-motion.is-open {
     grid-template-rows: 1fr; opacity: 1;
@@ -6205,7 +6194,6 @@
      미끄러진다. 정리는 transitionend에서 한다. */
   body.step-transitioning .view.step-slide {
     transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
     background: #f4f5f7;
   }
   /* 밀려나는 화면이 문서 폭을 넓히면 모바일에서 레이아웃
@@ -6288,17 +6276,13 @@
       .start-steps {
     position: sticky; top: var(--topbar-h); z-index: 45;
     margin-top: 10px;
-    background: #ffffff !important;
     border: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    box-shadow: 0 6px 18px rgba(25, 31, 40, .06);
-    -webkit-backdrop-filter: none; backdrop-filter: none;
-    opacity: 1 !important;
   }
   body #viewHome .start-steps { margin-top: 0; }
   body.is-scrolling :is(#viewHome, #viewCheongyak, #viewPolicy,
-      #viewCondition) .start-steps {
-    opacity: 1 !important;
+      #viewCondition) .start-steps:not(:has(:focus-visible)) {
+    opacity: .45;
   }
   body :is(#viewCheongyak, #viewPolicy, #viewCondition) .part-head {
     padding: 30px 0 6px;
@@ -6339,9 +6323,9 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  body.is-scrolling-bottom .sticky-summary,
+  body.is-scrolling-bottom .sticky-summary:not(:has(:focus-visible)),
   body.is-scrolling-bottom .share-btn:not(:focus-visible) {
-    opacity: 1;
+    opacity: .45;
   }
 
   /* 접고 펴는 패널: grid-template-rows 0fr -> 1fr */
@@ -6388,7 +6372,7 @@
     transform: none;
     box-shadow: none;
   }
-  body.is-scrolling-bottom footer .share-btn { opacity: 1; }
+  body.is-scrolling-bottom footer .share-btn:not(:focus-visible) { opacity: .45; }
   body.menu-open footer .share-btn,
   body.detail-open footer .share-btn {
     opacity: 0; visibility: hidden; pointer-events: none;
@@ -6413,10 +6397,8 @@
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps {
     padding: 6px 12px !important;
-    background: rgba(255, 255, 255, 0.86) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     backdrop-filter: blur(8px) !important;
-    box-shadow: 0 4px 14px rgba(25, 31, 40, .055);
   }
   body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
       .start-steps li {
@@ -6668,6 +6650,79 @@
     box-shadow: 0 6px 18px rgba(25, 31, 40, .08);
   }
 
+  /* ---------- 브랜드·디테일 통합 ---------- */
+  :root {
+    --brand-cobalt: #2f5ea8;
+    --brand-coral: #d95f43;
+  }
+  /* 스크롤 중 단계 바·하단 바·공유 버튼은 .45까지만 옅어진다.
+     메뉴·상세 시트가 열리면 공유 버튼 숨김이 이보다 우선한다. */
+  body.is-scrolling :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps:not(:has(:focus-visible)),
+  body.is-scrolling-bottom .sticky-summary:not(:has(:focus-visible)),
+  body.is-scrolling-bottom .share-btn:not(:focus-visible) {
+    opacity: .45;
+  }
+  body.menu-open .share-btn#shareBtn,
+  body.detail-open .share-btn#shareBtn {
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  /* 기관 카드 건수: 숫자 크게, 단위 작게 */
+  body #viewCheongyak .agency-card .open-count {
+    display: inline-flex; align-items: baseline; gap: 2px;
+    font-size: 32px; font-weight: 800; line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  body #viewCheongyak .agency-card .open-count .count-num {
+    font-size: 32px; font-weight: 800;
+  }
+  body #viewCheongyak .agency-card .open-count .count-unit {
+    font-size: 15px; font-weight: 600; color: #6b7684;
+  }
+  /* 주요 버튼·흰 카드 상단 하이라이트 */
+  body :is(.part-go, .searchbar .go) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25),
+      0 6px 16px rgba(25, 31, 40, .10);
+  }
+  body :is(#viewHome .part-card, #viewHome .home-condition, .part-card, .home-condition, .agency-card, .type-row,
+      .notice-row, .program-row, .policy-card, .result-card,
+      .region-card, .calendar-event, .form-card, .explorer,
+      .calendar-box, .policy-cat-toggle, .policy-cat-body) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9),
+      0 1px 2px rgba(24, 24, 27, .04),
+      0 10px 28px rgba(15, 23, 42, .05);
+  }
+  body[data-view="home"] #viewHome :is(.part-card, .home-condition) {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9),
+      0 1px 2px rgba(24, 24, 27, .04),
+      0 8px 24px rgba(25, 31, 40, .06);
+  }
+  /* 오늘 마감 펄스 점: 1건 이상일 때만 */
+  .part-meta .today-deadline {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .today-pulse-dot {
+    display: none; flex: none;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--brand-coral);
+  }
+  body[data-view="home"] #viewHome .part-meta .today-pulse-dot {
+    background: var(--brand-coral); padding: 0;
+  }
+  .part-meta .today-deadline.is-due .today-pulse-dot {
+    display: inline-block;
+    animation: today-deadline-pulse 2s ease-out infinite;
+  }
+  @keyframes today-deadline-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 95, 67, .45); opacity: 1; }
+    70% { box-shadow: 0 0 0 7px rgba(217, 95, 67, 0); opacity: .75; }
+    100% { box-shadow: 0 0 0 0 rgba(217, 95, 67, 0); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .part-meta .today-deadline.is-due .today-pulse-dot { animation: none; }
+  }
+  /* 추가 조건 그룹은 선택 항목이라 번호 대신 + 로 표시 */
+  .cond-group[data-cond-group="extra"] .cond-step { font-weight: 800; }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -6684,7 +6739,7 @@
       <ol class="start-steps" aria-label="시작 순서">
         <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
         <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 둘러보기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
       </ol>
       <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
@@ -6693,7 +6748,7 @@
       <p>집이 필요하면 청약, 지원이 필요하면 정책을 고르세요.</p>
     </header>
     <form class="searchbar home-search" id="homeSearchForm" role="search">
-      <input id="homeSearchInput" type="search" placeholder="공고명, 지역, 월세" aria-label="청약·정책 통합 검색" autocomplete="off" />
+      <input id="homeSearchInput" type="search" placeholder="수원시 행복주택" aria-label="청약·정책 통합 검색" autocomplete="off" />
       <button class="go" type="submit" aria-label="통합 검색">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -6706,7 +6761,7 @@
         <span class="part-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/></svg>집 구하기</span>
         <h2>청약</h2>
         <p>임대는 LH·SH·GH, 분양은 청약홈 공고입니다.</p>
-        <span class="part-meta"><span id="homeRentCount">임대 47건</span><span id="homeSaleCount">분양 10건</span><span class="today-deadline" id="todayDeadlineCount">오늘 마감 –건</span></span>
+        <span class="part-meta"><span id="homeRentCount">임대 47건</span><span id="homeSaleCount">분양 10건</span><span class="today-deadline" id="todayDeadlineCount"><span class="today-pulse-dot" aria-hidden="true"></span><span id="todayDeadlineText">오늘 마감 –건</span></span></span>
         <span class="part-go">청약 공고 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
       <button type="button" class="part-card part-policy" data-view-go="policy">
@@ -6735,7 +6790,7 @@
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
   </ol>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
@@ -6798,15 +6853,15 @@
     </div>
     <div class="agency-summary agency-summary-rent" aria-label="임대 기관별 현재 공고 건수">
       <button type="button" class="agency-card" data-agency="LH" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">LH · 전국</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">41건</span></strong>
+        <span class="agency">LH · 전국</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">41</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineLH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
       <button type="button" class="agency-card" data-agency="SH" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">SH · 서울</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">5건</span></strong>
+        <span class="agency">SH · 서울</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">5</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineSH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
       <button type="button" class="agency-card" data-agency="GH" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">GH · 경기</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">1건</span></strong>
+        <span class="agency">GH · 경기</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">1</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineGH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
     </div>
@@ -6820,11 +6875,11 @@
     </div>
     <div class="agency-summary agency-summary-sale" aria-label="분양 종류별 현재 공고 건수">
       <button type="button" class="agency-card" data-agency="청약홈" data-open-type="분양" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">청약홈 · 민간 분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">8건</span></strong>
+        <span class="agency">청약홈 · 민간 분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">8</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineBunyangPrivate"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
       <button type="button" class="agency-card" data-agency="청약홈" data-open-type="공공분양" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">청약홈 · 공공분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count">2건</span></strong>
+        <span class="agency">청약홈 · 공공분양</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">2</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineBunyangPublic"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
     </div>
@@ -6890,7 +6945,7 @@
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">정책 둘러보기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
   </ol>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
@@ -6987,6 +7042,20 @@
             </div>
           </div>
 
+            <button type="button" class="cond-next" data-cond-next="extra">다음 · 추가 조건 (선택) <span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <div class="cond-group" data-cond-group="extra">
+          <button type="button" class="cond-group-head" aria-expanded="false" aria-controls="condGroupExtra">
+            <span class="cond-step" aria-hidden="true">+</span>
+            <span class="cond-group-text">
+              <span class="cond-group-title">추가 조건 (선택)</span>
+              <span class="cond-group-summary" id="condSummaryExtra"></span>
+            </span>
+            <span class="cond-group-toggle" aria-hidden="true"><span class="cond-toggle-label">바꾸기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="cond-group-body" id="condGroupExtra" hidden>
+            <p class="cond-group-note">넣지 않아도 기본 판정은 돼요. 지역·자녀 나이·병역·중소기업 우대를 더 정확히 볼 때만 입력하세요.</p>
           <div class="field">
             <div class="field-head"><label>거주지</label></div>
             <div class="cond-grid-2">
@@ -7236,7 +7305,7 @@
     <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
       <li><button type="button" class="step-btn" data-cond-step-go="0"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
       <li class="is-current"><button type="button" class="step-btn" data-cond-step-go="1" aria-current="step"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-      <li><button type="button" class="step-btn" data-cond-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
+      <li><button type="button" class="step-btn" data-cond-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 보기</span></button></li>
     </ol>
     <header class="part-head">
       <h2>내 조건 작성</h2>
@@ -7269,6 +7338,10 @@
 
   <footer>
     <p>자격 판정은 참고용이에요. 신청 전 공식 공고문을 확인하세요.</p>
+    <button type="button" class="share-btn" id="shareBtn" aria-label="공유하기">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7 4.5-4 4.5 4"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>
+  <span class="share-label" id="shareLabel" aria-live="polite">공유하기</span>
+</button>
   </footer>
 
 </div>
@@ -7298,11 +7371,6 @@
 
 <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="맨 위로 가기" aria-hidden="true" tabindex="-1">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
-</button>
-
-<button type="button" class="share-btn" id="shareBtn" aria-label="공유하기">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7 4.5-4 4.5 4"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>
-  <span class="share-label" id="shareLabel" aria-live="polite">공유하기</span>
 </button>
 
 <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
@@ -7631,14 +7699,35 @@
   function evalMirae(d) {
     var checks = [];
     if (state.age >= 19 && state.age <= 34) checks.push({ s: "pass", label: "나이", detail: "만 " + state.age + "세로, 기준 19~34세 이내예요." });
-    else if (state.age > 34 && state.age <= 40) checks.push({ s: "check", label: "나이", detail: "만 " + state.age + "세예요. 병역 이행 기간은 최대 6년까지 나이에서 빼주니, 군 복무 기간을 빼면 34세 이하인지 확인하세요." });
-    else checks.push({ s: "fail", label: "나이", detail: "만 " + state.age + "세로, 기준 19~34세 (병역 기간 최대 6년 차감)를 벗어났어요." });
+    else if (state.age > 34 && state.age <= 40 &&
+        (state.militaryService === "done" || state.militaryService === "serving")) {
+      checks.push({ s: "check", label: "나이·병역 차감", detail: "만 " + state.age + "세이고 병역 " +
+        (state.militaryService === "done" ? "복무 완료" : "복무 중") +
+        "으로 입력하셨어요. 병역 이행 기간은 최대 6년까지 나이에서 빼주니, 실제 복무 기간을 빼면 34세 이하인지 확인하세요." });
+    } else if (state.age > 34 && state.age <= 40 &&
+        (state.militaryService === "exempt" || state.militaryService === "notyet")) {
+      checks.push({ s: "fail", label: "나이·병역 차감", detail: "만 " + state.age + "세이고 병역은 " +
+        (state.militaryService === "exempt" ? "면제·해당 없음" : "미필") +
+        "으로 입력하셨어요. 차감할 병역 기간이 없어 기준 19~34세를 벗어났어요." });
+    } else if (state.age > 34 && state.age <= 40) {
+      checks.push({ s: "check", label: "나이·병역 차감", detail: "만 " + state.age + "세예요. 추가 조건에서 병역을 선택하면 차감 가능 여부를 바로 판정해요. 병역 이행 기간은 최대 6년까지 나이에서 빼줍니다." });
+    } else checks.push({ s: "fail", label: "나이", detail: "만 " + state.age + "세로, 기준 19~34세 (병역 기간 최대 6년 차감)를 벗어났어요." });
 
     checks.push({ s: "info", label: "소득 요건", detail: "2027년 3차 모집부터 일반형은 개인·가구 소득 요건이 폐지되고(예산 확정 발표), 본인 연소득 " + fmtMan(state.incomeSelf) + "이어도 가입할 수 있어요. 우대형(기여금 15%)과 지방 중소기업 우대트랙(25%)은 소득 등 기준이 따로 남으니 3차 공고를 확인하세요." });
+    if (state.smeSelf === "yes") {
+      checks.push({ s: "check", label: "중소기업 우대", detail: "본인이 중소기업 재직 중으로 입력하셨어요. 소득·지역 조건에 맞으면 우대형 또는 지방 중소기업 우대트랙 대상인지 3차 공고에서 확인하세요." });
+    } else if (state.smeSelf === "no") {
+      checks.push({ s: "info", label: "중소기업 우대", detail: "본인은 중소기업 재직이 아니라고 입력하셨어요. 일반형 가입 판정에는 영향이 없고, 중소기업 우대트랙은 해당하지 않아요." +
+        (state.smeSpouse === "yes" ? " 배우자는 중소기업 재직 중이라 배우자 본인 가입 때 우대 여부를 따로 확인할 수 있어요." : "") });
+    } else {
+      checks.push({ s: "info", label: "중소기업 우대", detail: "추가 조건에서 본인 중소기업 재직 여부를 선택하면 우대트랙 확인 필요 여부를 바로 표시해요." +
+        (state.smeSpouse === "yes" ? " 배우자는 중소기업 재직 중이라 배우자 본인 가입 때 우대 여부를 따로 확인할 수 있어요." : "") });
+    }
     checks.push({ s: "info", label: "금융소득", detail: "최근 3년 안에 금융소득종합과세 대상이었다면 제외돼요. 이자·배당이 연 2,000만원을 넘은 해가 있었는지 확인하세요." });
 
     var note = "3년 동안 월 최대 50만원까지 넣으면 정부가 납입액의 6% (일반형)를 기여금으로 얹어주고 이자는 비과세예요.";
-    if (state.incomeSelf > 0 && state.incomeSelf <= 3600) note += " 본인 소득이 낮은 편이라 중소기업 재직 등 조건에 맞으면 우대형(기여금 15% 예정) 대상인지도 확인해볼 만해요.";
+    if (state.smeSelf === "yes") note += " 중소기업 재직으로 입력하셨으니 우대형·지방 중소기업 우대트랙 조건도 함께 확인하세요.";
+    else if (state.incomeSelf > 0 && state.incomeSelf <= 3600) note += " 본인 소득이 낮은 편이라 우대형(기여금 15% 예정) 소득 조건에 맞는지도 확인해볼 만해요.";
     note += " 배우자도 각자 가입할 수 있어요.";
 
     return {
@@ -7821,7 +7910,14 @@
     } else if (monthly <= base * 1.6) {
       checks.push({ s: "pass", label: "세대 소득", detail: "합산 " + fmtManMonth(monthly) + "로 우선공급 기준 " + fmtManMonth(base * 1.3) + "는 넘지만, 일반공급 기준 " + fmtManMonth(base * 1.6) + " (160%, 민영주택 기준) 이내예요." });
     } else {
-      checks.push({ s: "check", label: "세대 소득", detail: "합산 " + fmtManMonth(monthly) + "로 일반공급 기준 " + fmtManMonth(base * 1.6) + " (160%)를 넘어요. 세대 부동산 가액 합계가 3억 3,100만원 이하이면 추첨 물량에 신청할 수 있어요. 입력 순자산은 " + fmtMan(state.assets) + "인데 부동산 가액만 따로 계산하니 공고문 기준으로 확인하세요." });
+      var propertyValue = separatedAssetValue("property");
+      if (propertyValue != null && propertyValue <= 33100) {
+        checks.push({ s: "pass", label: "세대 소득·추첨공급", detail: "합산 " + fmtManMonth(monthly) + "로 일반공급 기준 " + fmtManMonth(base * 1.6) + " (160%)는 넘지만, 분리 입력한 세대 부동산 가액 " + fmtMan(propertyValue) + " ≤ 추첨공급 기준 3억 3,100만원이라 추첨 물량에 신청할 수 있어요." });
+      } else if (propertyValue != null) {
+        checks.push({ s: "fail", label: "세대 소득·추첨공급", detail: "합산 " + fmtManMonth(monthly) + "로 일반공급 기준 " + fmtManMonth(base * 1.6) + " (160%)를 넘고, 분리 입력한 세대 부동산 가액 " + fmtMan(propertyValue) + " > 추첨공급 기준 3억 3,100만원이라 추첨 물량 기준도 넘어요." });
+      } else {
+        checks.push({ s: "check", label: "세대 소득·추첨공급", detail: "합산 " + fmtManMonth(monthly) + "로 일반공급 기준 " + fmtManMonth(base * 1.6) + " (160%)를 넘어요. 세대 부동산 가액 합계가 3억 3,100만원 이하이면 추첨 물량에 신청할 수 있어요. 내 조건에서 자산을 분리 입력하면 부동산 가액을 이 기준과 바로 비교해 드려요." });
+      }
     }
 
     return {
@@ -7945,12 +8041,41 @@
       note: "금리는 소득·기간에 따라 연 2.85~4.15%이고 신혼·생애최초 우대가 있어요. 실거주 2년 의무가 있습니다. 2027년 1월 접수분부터 순자산 기준이 5억 3,900만원으로 오른다는 공지가 있으나 공식 원문은 확인 필요예요.",
       official: "주택도시기금 기금e든든 또는 수탁은행 (우리·KB국민·신한·NH농협·하나 등)" };
   }
+  function newbornChildCheck() {
+    var age = youngestChildAgeValue();
+    var currentYear = new Date().getFullYear();
+    if (state.children > 0 && state.youngestChildAge >= 0) {
+      return age < 2
+        ? { s: "pass", label: "출산 요건", detail: "막내 만 " + age + "세로 입력하셨어요. 대출 접수일 기준 2년 안에 출산·입양한 자녀(2023년 이후 출생) 요건에 들어가요. 정확한 출생일만 접수 때 확인하세요." }
+        : { s: "fail", label: "출산 요건", detail: "막내 만 " + age + "세로 입력하셨어요. 2세 미만 자녀가 없어 대출 접수일 기준 2년 안 출산·입양 요건을 벗어났어요." +
+            (state.hasFetus === "yes" ? " 다만 임신 중이니 출산 후 2년 안에 새로 신청할 수 있어요." : "") };
+    }
+    if (state.children > 0 && state.childBirthYear >= 1990) {
+      var yearDiff = currentYear - state.childBirthYear;
+      if (yearDiff <= 1) {
+        return { s: "pass", label: "출산 요건", detail: "막내 출생연도 " + state.childBirthYear + "년으로 입력하셨어요. 2세 미만이라 대출 접수일 기준 2년 안 출산·입양 요건에 들어가요. 정확한 출생일만 접수 때 확인하세요." };
+      }
+      if (yearDiff === 2) {
+        return { s: "check", label: "출산 요건", detail: "막내 출생연도 " + state.childBirthYear + "년으로 입력하셨어요. 생일이 지났는지에 따라 만 2세가 됐을 수 있어, 대출 접수일 기준 2년 안인지 정확한 출생일을 확인하세요." };
+      }
+      return { s: "fail", label: "출산 요건", detail: "막내 출생연도 " + state.childBirthYear + "년으로 입력하셨어요. 2세 미만 자녀가 없어 대출 접수일 기준 2년 안 출산·입양 요건을 벗어났어요." +
+        (state.hasFetus === "yes" ? " 다만 임신 중이니 출산 후 2년 안에 새로 신청할 수 있어요." : "") };
+    }
+    if (state.children > 0) {
+      return { s: "check", label: "출산 요건", detail: "자녀가 있다고 입력하셨어요. 추가 조건에서 막내 만 나이 또는 출생연도를 넣으면 2세 미만인지 바로 판정해요. 대출 접수일 기준 2년 안에 출산·입양한 자녀(2023년 이후 출생)여야 합니다." };
+    }
+    if (state.hasFetus === "yes") {
+      return { s: "check", label: "출산 요건", detail: "임신 중으로 입력하셨어요. 신생아 특례대출은 출산 후 신청하므로 지금은 접수 전이고, 출산 후 2년 안에 구입(디딤돌)·전세(버팀목)로 신청할 수 있어요." };
+    }
+    if (state.hasFetus === "no") {
+      return { s: "fail", label: "출산 요건", detail: "자녀가 없고 임신 중도 아니라고 입력하셨어요. 지금은 대상이 아니고, 출산 후 2년 안에 신청할 수 있어요." };
+    }
+    return { s: "check", label: "출산 요건", detail: "자녀가 없다고 입력하셨어요. 임신 중이면 추가 조건에서 태아 여부를 선택하세요. 신생아 특례대출은 출산 후 2년 안에 신청합니다." };
+  }
   function evalNewbornLoan(d) {
     var limit = d.dual ? 20000 : 13000;
     var checks = [
-      state.children > 0
-        ? { s: "check", label: "출산 요건", detail: "자녀가 있다고 입력하셨어요. 대출 접수일 기준 2년 안에 출산·입양한 자녀(2023년 이후 출생)여야 해요. 자녀 출생일을 확인하세요." }
-        : { s: "check", label: "출산 요건", detail: "아직 자녀가 없으면 지금은 대상이 아니에요. 출산 후 2년 안에 구입(디딤돌)·전세(버팀목)로 신청할 수 있어요." },
+      newbornChildCheck(),
       housingCheck("무주택 세대주"), incomeCheck(d.incomeSum, limit, "부부합산 소득" + (d.dual ? " (맞벌이)" : "")),
       { s: "info", label: "순자산·한도", detail: "순자산은 구입 5억 1,100만원·전세 3억 4,500만원 이하예요 (입력 " + fmtMan(state.assets) + "). 한도는 구입 최대 4억원(평가액 9억원 이하 주택), 전세 최대 2억 4,000만원(보증금 수도권 5억원·그 외 4억원 이하)입니다. 맞벌이 2억원 기준은 부부 각자 1억 3,000만원 이하일 때만 적용돼요." }];
     return { checks: checks, timing: "상시 신청할 수 있어요. 출산 후 2년 기한을 놓치지 마세요.",
@@ -7973,11 +8098,36 @@
   }
   function evalYouthButeom(d) {
     var limit = isNewlywed() ? 7500 : state.children >= 2 ? 6000 : 5000;
+    var ageCheck;
+    if (state.age >= 19 && state.age <= 34) {
+      ageCheck = { s: "pass", label: "나이", detail: "만 " + state.age + "세로 기준 19~34세 이내예요." };
+    } else if (state.age > 34 && state.age <= 39 &&
+        state.smeSelf === "yes" &&
+        (state.militaryService === "done" || state.militaryService === "serving")) {
+      ageCheck = { s: "check", label: "나이·병역 연장", detail: "만 " + state.age + "세, 본인 중소기업 재직·병역 " +
+        (state.militaryService === "done" ? "복무 완료" : "복무 중") +
+        "으로 입력하셨어요. 중소·중견기업 재직자는 병역 기간만큼 최대 만 39세까지 늘어나니, 실제 병역 기간을 빼면 34세 이하인지 확인하세요." };
+    } else if (state.age > 34 && state.age <= 39 &&
+        state.smeSelf === "no" &&
+        (state.militaryService === "exempt" || state.militaryService === "notyet")) {
+      ageCheck = { s: "fail", label: "나이·병역 연장", detail: "만 " + state.age + "세, 본인 중소기업 재직이 아니고 병역도 " +
+        (state.militaryService === "exempt" ? "면제·해당 없음" : "미필") +
+        "으로 입력하셨어요. 병역 기간만큼 늘어나는 중소·중견기업 재직·청년창업자 연장에 해당하지 않으면 기준 19~34세를 벗어났어요." };
+    } else if (state.age > 34 && state.age <= 39) {
+      ageCheck = { s: "check", label: "나이·병역 연장", detail: "만 " + state.age + "세예요. 기본 기준은 19~34세이고, 중소·중견기업 재직·청년창업자는 병역 기간만큼 최대 만 39세까지 늘어나요. 추가 조건의 병역·중소기업 재직 입력으로 연장 가능 여부를 좁혀 보세요." };
+    } else {
+      ageCheck = { s: "fail", label: "나이", detail: "만 " + state.age + "세로, 병역 연장을 해도 최대 만 39세까지인 기준을 벗어났어요." };
+    }
+    var smeCheck = state.smeSelf === "yes"
+      ? { s: "pass", label: "중소기업 우대금리", detail: "본인이 중소기업 재직 중으로 입력하셨어요. 중소·중견기업 재직 청년 우대금리 0.3%p(최대 4년) 대상인지 재직 증명으로 확인하세요." }
+      : state.smeSelf === "no"
+        ? { s: "info", label: "중소기업 우대금리", detail: "본인은 중소기업 재직이 아니라고 입력하셨어요. 기본 금리로 판정하고, 중소기업 우대금리는 해당하지 않아요." +
+            (state.smeSpouse === "yes" ? " 배우자의 중소기업 재직은 채무자 본인 우대금리로 대신 쓸 수 없어요." : "") }
+        : { s: "info", label: "중소기업 우대금리", detail: "추가 조건에서 본인 중소기업 재직 여부를 선택하면 우대금리 0.3%p 대상인지 바로 표시해요." +
+            (state.smeSpouse === "yes" ? " 배우자의 중소기업 재직은 채무자 본인 우대금리로 대신 쓸 수 없어요." : "") };
     var checks = [
-      state.age >= 19 && state.age <= 34
-        ? { s: "pass", label: "나이", detail: "만 " + state.age + "세로 기준 19~34세 이내예요." }
-        : { s: "check", label: "나이", detail: "만 " + state.age + "세예요. 기본 기준은 19~34세이고, 중소·중견기업 재직·청년창업자는 병역 기간만큼 최대 만 39세까지 늘어나요." },
-      housingCheck("무주택 세대주"), incomeCheck(d.incomeSum, limit, "부부합산 소득"), assetCheck(34500, "부부합산 순자산"),
+      ageCheck,
+      housingCheck("무주택 세대주"), incomeCheck(d.incomeSum, limit, "부부합산 소득"), assetCheck(34500, "부부합산 순자산"), smeCheck,
       { s: "info", label: "대상 주택·한도", detail: "보증금 3억원 이하·전용 85㎡ 이하, 한도 최대 1억 5,000만원(보증금의 80% 이내, 만 25세 미만 단독세대주는 1억 2,000만원)이에요. 중소·중견기업 재직 청년은 우대금리 0.3%p가 최대 4년 붙어요. 2027년 1월 접수분부터 순자산 기준이 3억 7,400만원으로 오른다는 공지가 있으나 공식 원문은 확인 필요예요." }];
     return { checks: checks, timing: "상시 신청할 수 있어요. 계약·전입 후 3개월 이내 신청 기한을 확인하세요.",
       note: "옛 중소기업취업청년 전월세보증금대출(중기청)은 신규 접수가 끝났고, 지금은 청년 버팀목에 중소기업 우대금리를 받는 방식이에요. 금리는 연 2.2~3.3% 수준입니다.",
@@ -9698,7 +9848,8 @@
       var todayCount = openNotices.filter(function (n) {
         return daysUntil(n.deadline) === 0;
       }).length;
-      todayEl.textContent = "오늘 마감 " + todayCount + "건";
+      var todayTextEl = document.getElementById("todayDeadlineText");
+      if (todayTextEl) todayTextEl.textContent = "오늘 마감 " + todayCount + "건";
       todayEl.classList.toggle("is-due", todayCount > 0);
     }
     var homeRentEl = document.getElementById("homeRentCount");
@@ -9721,7 +9872,7 @@
         return n.agency === card.getAttribute("data-agency") &&
           (!openType || n.type === openType) && inRegion(n);
       }).length;
-      countEl.textContent = count + "건";
+      countEl.innerHTML = '<span class="count-num">' + count + '</span><span class="count-unit">건</span>';
     });
     [[".kind-rent .kind-total", function (n) { return n.agency !== "청약홈"; }],
      [".kind-sale .kind-total", function (n) { return n.agency === "청약홈"; }]]
@@ -10991,9 +11142,22 @@
       : state.marital === "soon" ? "결혼 예정" : "기혼 " + state.marriageYears + "년차";
     var children = state.children === 0 ? "자녀 없음" : "자녀 " + state.children + (state.children >= 2 ? "명 이상" : "명");
     document.getElementById("condSummaryBasic").textContent =
-      "만 " + state.age + "세 · " + marital + " · " + children +
-      (state.hasFetus === "yes" ? " · 태아 있음" : "") +
-      (d.residencePlace ? " · " + d.residencePlace : "");
+      "만 " + state.age + "세 · " + marital + " · " + children;
+    var extraSummary = document.getElementById("condSummaryExtra");
+    if (extraSummary) {
+      var extraParts = [];
+      if (d.residencePlace) extraParts.push(d.residencePlace);
+      if (state.hasFetus === "yes") extraParts.push("태아 있음");
+      else if (youngestChildAgeValue() != null && state.children > 0) {
+        extraParts.push("막내 만 " + youngestChildAgeValue() + "세");
+      }
+      if (state.militaryService === "done") extraParts.push("병역 완료");
+      else if (state.militaryService === "serving") extraParts.push("병역 복무 중");
+      if (state.smeSelf === "yes") extraParts.push("본인 중소기업");
+      if (state.smeSpouse === "yes") extraParts.push("배우자 중소기업");
+      extraSummary.textContent = extraParts.length
+        ? extraParts.join(" · ") : "거주지·자녀 상세·병역·중소기업 (선택)";
+    }
     var housing = state.housing === "none" ? "무주택"
       : state.housing === "bunyang" ? "분양권·입주권 보유" : "주택 보유";
     var residence = { wolse: "월세", jeonse: "전세", own: "자가", parents: "부모님과 동거" }[state.residence] || "";
@@ -11278,7 +11442,7 @@
      순서 바는 어느 화면에서든 같은 세 단계다. 지역 고르기는
      단계가 아니라 공고 위 필터로만 둔다.
      1 청약·정책 선택(첫 화면) → 2 내 조건 정하기(조건 화면) →
-     3 기관 둘러보기(청약·정책 공통).
+     3 공고·정책 보기(청약·정책 공통).
      청약·정책 화면에 들어오면 이미 고른 1번이 아니라 지금 보고
      있는 3번이 현재 단계다. 내 조건(2번)을 눌러 조건 화면에
      들어가도 순서 바는 같은 자리·같은 색·같은 이름으로 그대로
@@ -11296,7 +11460,7 @@
   var stepSuppressReset = false;
   var stepPending = null; /* 전환 중에 누른 단계는 끝나고 이어서 간다 */
   /* 조건 화면의 순서 바를 들어오기 전 화면과 똑같이 맞춘다:
-     색은 원래 화면을 따르고 3번 이름은 기관 둘러보기로 같으며,
+     색은 원래 화면을 따르고 3번 이름은 공고·정책 보기로 같으며,
      현재는 2번, 청약·정책에서 왔으면 이미 고른 1번은 완료로 표시한다 */
   function syncConditionSteps() {
     var view = document.getElementById("viewCondition");
@@ -11306,10 +11470,7 @@
     var bar = view.querySelector(".start-steps");
     if (!bar) return;
     var nextLabel = bar.querySelector('[data-cond-step-go="2"] .step-label');
-    if (nextLabel) {
-      nextLabel.textContent = origin === "policy" ? "정책 둘러보기"
-        : origin === "cheongyak" ? "기관 둘러보기" : "공고·정책 둘러보기";
-    }
+    if (nextLabel) nextLabel.textContent = "공고·정책 보기";
     Array.prototype.forEach.call(bar.children, function (li, i) {
       li.classList.toggle("is-current", i === 1);
       li.classList.toggle("is-done", i === 0 && origin !== "home");
@@ -11352,7 +11513,7 @@
       if (Math.abs(window.scrollY - stepSpyLockY) <= 24) return;
       stepSpyLockY = null;
     }
-    /* 이 화면에서 보고 있는 단계는 3번(기관 둘러보기)이다.
+    /* 이 화면에서 보고 있는 단계는 3번(공고·정책 보기)이다.
        1·2번은 다른 화면이라 스크롤만으로 현재가 되지 않는다 */
     if (sv.current !== 2) setStepCurrent(currentView, 2);
   }
@@ -11425,7 +11586,7 @@
       stepBarFadeTimer = setTimeout(clearStepBarFade, 340);
     });
   }, { passive: true });
-  /* 화면을 새로 열면 지금 보고 있는 3번(기관 둘러보기)부터,
+  /* 화면을 새로 열면 지금 보고 있는 3번(공고·정책 보기)부터,
      자리 유지로 열면 지금 위치대로. 떠나기 전 위치는 기억해 둔다 */
   var showViewBase = showView;
   showView = function (name, scrollTop) {
@@ -11699,7 +11860,7 @@
     }
     var sv = stepViews[currentView];
     if (!sv) return null;
-    /* 3번(기관 둘러보기)에서는 더 갈 다음 단계가 없으므로,
+    /* 3번(공고·정책 보기)에서는 더 갈 다음 단계가 없으므로,
        왼쪽으로 밀어도 막히지 않고 2번(내 조건)으로 간다.
        오른쪽으로 미는 기존 방식도 그대로 2번으로 간다 */
     return { prev: sv.current > 0, next: true };
@@ -13326,6 +13487,19 @@
     childList: true, subtree: true, attributes: true,
     attributeFilter: ["data-view", "class", "aria-pressed", "hidden"]
   });
+
+  /* 첫 화면 검색창 예시 문구 순환: 포커스 중에는 멈춘다 */
+  var homeSearchInput = document.getElementById("homeSearchInput");
+  if (homeSearchInput && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var placeholderExamples = ["수원시 행복주택", "신생아 특례대출", "청년 월세 지원", "공고명, 지역, 월세"];
+    var placeholderIndex = 0;
+    homeSearchInput.placeholder = placeholderExamples[placeholderIndex];
+    window.setInterval(function () {
+      if (document.activeElement === homeSearchInput || document.hidden) return;
+      placeholderIndex = (placeholderIndex + 1) % placeholderExamples.length;
+      homeSearchInput.placeholder = placeholderExamples[placeholderIndex];
+    }, 3000);
+  }
 
   syncSharePlacement();
   queueEnhanceTabs(true);
