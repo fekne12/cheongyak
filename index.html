@@ -2724,6 +2724,20 @@
   .region-chip:hover { background: #efeff1; }
   .region-chip[aria-pressed="true"] { background: #86202f; color: #fff; }
   .region-chip .region-count { opacity: .62; font-weight: 700; margin-left: 3px; }
+  /* 지역 칩 접기: 기본은 전체·수원·경기·서울만 보이고 나머지는
+     더보기로 펼친다. 접힌 상태에서도 지금 선택한 지역은 남겨둔다 */
+  .region-chips.is-collapsed .region-chip-extra:not([aria-pressed="true"]) {
+    display: none;
+  }
+  .region-more {
+    border: 0; border-radius: 999px; background: #f9e8ea; color: #86202f;
+    font-size: 13.5px; font-weight: 850; padding: 9px 13px; min-height: 40px;
+    white-space: nowrap;
+  }
+  .region-more:hover { background: #f3d7db; }
+  @media (max-width: 640px) {
+    .region-more { font-size: 13px; padding: 8px 11px; min-height: 38px; }
+  }
   .saved-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: #86868b; }
   .unified-region-note {
     max-width: 720px; margin: 10px auto 0; display: flex; align-items: center;
@@ -2738,7 +2752,10 @@
   /* 공고 줄: 제목 버튼이 줄 전체를 눌러 상세 요약을 열고,
      관심 별 버튼만 그 위에 따로 눌린다 */
   .notice-row { position: relative; }
-  .notice-row:focus-within { box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .45); }
+  /* 링은 키보드 포커스일 때만: 터치로 눌렀을 때 하이라이트만 남지 않게 */
+  .notice-row:has(.n-title-btn:focus-visible, .fav-btn:focus-visible) {
+    box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .45);
+  }
   .n-title-btn {
     border: 0; background: none; padding: 0; margin: 0; text-align: left;
     font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer;
@@ -2837,6 +2854,30 @@
     .detail-cell { padding: 12px 13px; border-radius: 16px; }
     .detail-cell .d-value { font-size: 14.5px; }
     .detail-fav, .detail-official { flex-basis: 140px; font-size: 14.5px; padding: 14px 10px; }
+  }
+
+  /* 터치 기기에서는 공고 줄 hover를 끈다. hover가 살아 있으면
+     첫 탭이 하이라이트만 켜고 클릭이 먹지 않아, 두 번째 탭에야
+     상세 요약이 열리는 기기가 있다. 마우스에서는 기존 hover 그대로 */
+  @media (hover: none) {
+    .notice-row:hover, .calendar-event:hover {
+      background: #fff; border-color: rgba(29, 29, 31, .04);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, .04),
+        0 4px 12px rgba(29, 29, 31, .04);
+    }
+    #unifiedResults .notice-group:nth-child(1) .notice-row:hover {
+      background: #fff; border-color: rgba(29, 29, 31, .04);
+    }
+    .notice-row.is-closed:hover { background: #f7f8fa; box-shadow: none; }
+    #viewCheongyak .notice-row:hover,
+    #viewCheongyak .calendar-event:hover {
+      background: #f5f5f7; border-color: transparent; box-shadow: none;
+    }
+    #viewCheongyak .explorer:is(.is-rent, .is-sale) .notice-row:hover {
+      background: linear-gradient(160deg, var(--kind-row-a) 0%, var(--kind-row-b) 100%);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, .04),
+        0 4px 12px rgba(29, 29, 31, .04);
+    }
   }
 
 </style>
@@ -4853,24 +4894,48 @@
     syncFavButtons();
   }
 
-  /* ---------- 지역 칩 · 건수 표시 ---------- */
+  /* ---------- 지역 칩 · 건수 표시 ----------
+     칩이 많아 화면이 길어지지 않게 기본은 전체·수원·경기·서울만
+     보이고, 나머지는 더보기로 펼치고 접기로 다시 접는다.
+     접힌 상태에서도 선택한 지역 칩은 보이게 남긴다(CSS) */
+  var REGION_PRIMARY = ["전체", "수원", "경기", "서울"];
+  var regionChipsExpanded = false;
+  function syncRegionChipsToggle() {
+    var chipsBox = document.getElementById("regionChips");
+    if (!chipsBox) return;
+    chipsBox.classList.toggle("is-collapsed", !regionChipsExpanded);
+    var moreBtn = document.getElementById("regionMoreBtn");
+    if (moreBtn) {
+      moreBtn.textContent = regionChipsExpanded ? "접기 ▴" : "더보기 ▾";
+      moreBtn.setAttribute("aria-expanded", String(regionChipsExpanded));
+    }
+  }
   function renderRegionTools() {
     var chipsBox = document.getElementById("regionChips");
     if (!chipsBox) return;
     if (!chipsBox.children.length) {
-      chipsBox.innerHTML = REGION_DEFS.filter(function (def) {
+      var defs = REGION_DEFS.filter(function (def) {
         return def[0] === "전체" ||
           notices.some(function (n) { return noticeRegionKeys(n).indexOf(def[0]) !== -1; });
-      }).map(function (def) {
+      });
+      var hasExtra = defs.some(function (def) {
+        return REGION_PRIMARY.indexOf(def[0]) === -1;
+      });
+      chipsBox.innerHTML = defs.map(function (def) {
         var count = def[0] === "전체" ? null
           : notices.filter(function (n) {
               return noticeRegionKeys(n).indexOf(def[0]) !== -1;
             }).length;
-        return '<button type="button" class="region-chip" data-region="' + def[0] +
+        return '<button type="button" class="region-chip' +
+          (REGION_PRIMARY.indexOf(def[0]) === -1 ? " region-chip-extra" : "") +
+          '" data-region="' + def[0] +
           '" aria-pressed="false">' + def[1] +
           (count === null ? "" : '<span class="region-count">' + count + "건</span>") +
           "</button>";
-      }).join("");
+      }).join("") + (hasExtra
+        ? '<button type="button" class="region-more" id="regionMoreBtn" ' +
+          'aria-expanded="false" aria-controls="regionChips">더보기 ▾</button>'
+        : "");
       chipsBox.querySelectorAll("[data-region]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           regionFilter = btn.getAttribute("data-region");
@@ -4879,7 +4944,15 @@
           if (lastUnifiedQuery) renderUnifiedResults(lastUnifiedQuery);
         });
       });
+      var moreBtn = document.getElementById("regionMoreBtn");
+      if (moreBtn) {
+        moreBtn.addEventListener("click", function () {
+          regionChipsExpanded = !regionChipsExpanded;
+          syncRegionChipsToggle();
+        });
+      }
     }
+    syncRegionChipsToggle();
     chipsBox.querySelectorAll("[data-region]").forEach(function (btn) {
       btn.setAttribute("aria-pressed",
         String(btn.getAttribute("data-region") === regionFilter));
@@ -5024,17 +5097,53 @@
     }
     detailReturnFocus = null;
   }
+  /* 터치 탭으로 요약을 연 직후 뒤따라오는 합성 click이
+     배경·닫기 버튼에 닿아 바로 닫아버리지 않게 잠깐 무시한다 */
+  var suppressDetailClickUntil = 0;
   document.getElementById("noticeDetailClose")
-    .addEventListener("click", closeNoticeDetail);
+    .addEventListener("click", function () {
+      if (Date.now() < suppressDetailClickUntil) return;
+      closeNoticeDetail();
+    });
   document.getElementById("noticeDetailBackdrop")
     .addEventListener("click", function (e) {
+      if (Date.now() < suppressDetailClickUntil) return;
       if (e.target === e.currentTarget) closeNoticeDetail();
     });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeNoticeDetail();
   });
   /* 공고 줄·달력 일정 클릭은 상세 요약으로, 별 버튼은 관심 저장으로.
-     목록이 다시 그려져도 동작하도록 문서 전체에서 한 번만 연결한다 */
+     목록이 다시 그려져도 동작하도록 문서 전체에서 한 번만 연결한다.
+     터치에서는 탭이 끝나는 순간(pointerup) 바로 요약을 연다:
+     일부 기기는 첫 탭을 hover 하이라이트로만 처리하고 click을
+     삼켜서, 두 번째 탭에야 요약이 열렸다. 뒤따라오는 click은
+     아래에서 한 번 무시해 요약이 두 번 열리거나 닫히지 않게 한다.
+     스크롤하려고 문지른 경우는 이동 거리·시간으로 걸러낸다 */
+  var detailTap = null;
+  document.addEventListener("pointerdown", function (e) {
+    detailTap = null;
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    if (e.target.closest && e.target.closest("[data-fav-id]")) return;
+    var detail = e.target.closest ? e.target.closest("[data-notice-detail]") : null;
+    if (!detail) return;
+    detailTap = {
+      id: detail.getAttribute("data-notice-detail"), el: detail,
+      x: e.clientX, y: e.clientY, t: Date.now()
+    };
+  }, { passive: true });
+  document.addEventListener("pointerup", function (e) {
+    if (!detailTap || e.pointerType === "mouse" || !e.isPrimary) return;
+    var tap = detailTap;
+    detailTap = null;
+    if (Date.now() - tap.t > 600) return;
+    if (Math.abs(e.clientX - tap.x) > 10 || Math.abs(e.clientY - tap.y) > 10) return;
+    if (!document.getElementById("noticeDetailBackdrop").hidden) return;
+    suppressDetailClickUntil = Date.now() + 500;
+    openNoticeDetail(tap.id, tap.el);
+  }, { passive: true });
+  document.addEventListener("pointercancel", function () { detailTap = null; },
+    { passive: true });
   document.addEventListener("click", function (e) {
     var fav = e.target.closest ? e.target.closest("[data-fav-id]") : null;
     if (fav) {
@@ -5053,6 +5162,8 @@
     var detail = e.target.closest ? e.target.closest("[data-notice-detail]") : null;
     if (detail) {
       e.preventDefault();
+      /* 터치 탭으로 이미 열었으면 뒤따라온 click은 무시 */
+      if (Date.now() < suppressDetailClickUntil) return;
       openNoticeDetail(detail.getAttribute("data-notice-detail"), detail);
     }
   });
