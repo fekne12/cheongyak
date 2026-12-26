@@ -3197,7 +3197,8 @@
   body.menu-open { overflow: hidden; }
   /* 화면 전환 페이드에서 상단바만 빼서 바는 늘 그대로 있게 한다 */
   .view:not([hidden]) { animation: none; }
-  .view:not([hidden]) > *:not(.view-top) { animation: view-fade .4s ease-out; }
+  /* 화면 전환 애니메이션 없음: 탭을 누르면 축소·페이드 없이 즉시 바뀐다 */
+  .view:not([hidden]) > *:not(.view-top) { animation: none; }
 
   .view-top {
     position: fixed; top: 0; left: 0; right: 0; z-index: 70;
@@ -3921,7 +3922,7 @@
      내용이 손가락을 따라 움직인다 */
   #viewCheongyak, #viewPolicy, #viewCondition { touch-action: pan-y; }
   #viewCondition input[type="range"] { touch-action: none; }
-  body { overflow-x: clip; }
+  html, body { overflow-x: clip; }
   #viewCheongyak .start-steps, #viewPolicy .start-steps {
     position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 40;
   }
@@ -8254,41 +8255,28 @@
       el.style.opacity = "";
     });
   }
-  /* dir 1: 다음 단계로(왼쪽으로 밀림), dir -1: 이전 단계로 */
+  /* 단계 전환은 애니메이션 없이 즉시 한다. 본문을 좌우로 밀어내며
+     투명하게 만드는 전환은 화면이 잠깐 축소됐다가 돌아오는 것처럼
+     보여서 없앴다. 스와이프로 손가락을 따라온 흔적(transform)만
+     지우고 바로 넘어가며, 보던 스크롤 위치는 navigate가 유지한다 */
   function stepTransition(fromName, toName, dir, navigate) {
     var fromEl = document.getElementById(viewIds[fromName]);
-    if (reduceMotion.matches || !fromEl) { navigate(); return; }
-    stepTransitioning = true;
-    document.body.classList.add("step-swiping");
-    var fromChildren = stepChildren(fromEl);
-    var travel = Math.min(window.innerWidth, 760);
-    setStepTransform(fromChildren, -dir * travel * 0.94, 0,
-      "transform .24s cubic-bezier(.32, .72, 0, 1), opacity .24s ease");
-    setTimeout(function () {
-      stepSuppressReset = true;
-      navigate();
-      stepSuppressReset = false;
-      var toEl = document.getElementById(viewIds[toName]);
-      var toChildren = toEl ? stepChildren(toEl) : [];
-      if (toEl !== fromEl) clearStepTransform(fromChildren);
-      setStepTransform(toChildren, dir * travel * 0.28, 0, "none");
-      void (toEl && toEl.offsetWidth); /* 들어오는 시작 위치를 확정 */
-      setStepTransform(toChildren, 0, 1,
-        "transform .32s cubic-bezier(.22, .61, .36, 1), opacity .26s ease");
-      setTimeout(function () {
-        clearStepTransform(toChildren);
-        document.body.classList.remove("step-swiping");
-        stepTransitioning = false;
-        updateStepSpy();
-        if (stepPending) {
-          var pending = stepPending;
-          stepPending = null;
-          if (currentView === pending.view) {
-            goToStep(pending.view, pending.idx, pending.dir, pending.keepPosition);
-          }
-        }
-      }, 340);
-    }, 250);
+    if (fromEl) clearStepTransform(stepChildren(fromEl));
+    document.body.classList.remove("step-swiping");
+    stepTransitioning = false;
+    stepSuppressReset = true;
+    navigate();
+    stepSuppressReset = false;
+    var toEl = document.getElementById(viewIds[toName]);
+    if (toEl) clearStepTransform(stepChildren(toEl));
+    updateStepSpy();
+    if (stepPending) {
+      var pending = stepPending;
+      stepPending = null;
+      if (currentView === pending.view) {
+        goToStep(pending.view, pending.idx, pending.dir, pending.keepPosition);
+      }
+    }
   }
   function goToStep(view, idx, dir, keepPosition) {
     if (!stepViews[view]) return;
