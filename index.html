@@ -4771,6 +4771,36 @@
   }
   body.is-scrolling-bottom .sticky-summary,
   body.is-scrolling-bottom .share-btn { transition-duration: .35s; }
+
+  .region-policy { margin: 18px 0 6px; }
+  .region-policy-head h3 { margin: 0 0 4px; font-size: 19px; font-weight: 850; }
+  .region-policy-head p { margin: 0 0 12px; font-size: 13.5px; color: #6e6e73; line-height: 1.5; }
+  .region-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .region-chip {
+    border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2;
+    border-radius: 999px; padding: 9px 18px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+  }
+  .region-chip.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
+  .region-cards { display: grid; gap: 10px; margin-top: 14px; }
+  .region-card {
+    background: linear-gradient(160deg, #eaf3fd, #dcecfb); border: 1.5px solid #a9c8ec;
+    border-radius: 20px; padding: 18px;
+  }
+  .region-card h4 { margin: 0 0 6px; font-size: 17px; font-weight: 850; }
+  .region-card .rc-benefit { margin: 0 0 8px; font-size: 15px; font-weight: 750; color: #004ea2; line-height: 1.45; }
+  .region-card .rc-who { margin: 0 0 4px; font-size: 13.5px; color: #424245; line-height: 1.55; }
+  .region-card .rc-when { margin: 0 0 12px; font-size: 13px; font-weight: 750; color: #6e6e73; }
+  .region-card a {
+    display: inline-block; background: #004ea2; color: #fff; text-decoration: none;
+    border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800;
+  }
+  html.theme-dark .region-policy-head p { color: #a1a1a6; }
+  html.theme-dark .region-chip { background: #2c2c34; color: #8fc4f5; border-color: rgba(143,196,245,.35); }
+  html.theme-dark .region-chip.is-on { background: #2f6fb8; color: #fff; border-color: #2f6fb8; }
+  html.theme-dark .region-card { background: linear-gradient(160deg, #26507c, #1c3d60); border-color: rgba(143,196,245,.3); }
+  html.theme-dark .region-card .rc-benefit { color: #a8d2f7; }
+  html.theme-dark .region-card .rc-who { color: #d6d6da; }
+  html.theme-dark .region-card .rc-when { color: #a1a1a6; }
 </style>
 <script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -4999,6 +5029,20 @@
     </button>
   </form>
   <div id="policySearchResults" hidden aria-live="polite"></div>
+
+  <section class="region-policy" aria-label="지역 대표 정책">
+    <div class="region-policy-head">
+      <h3>지역으로 보기</h3>
+      <p>사는 지역을 고르면 대표 정책만 보여줘요. 아래 전국 공통 정책은 그대로예요.</p>
+    </div>
+    <div class="region-chips" role="group" aria-label="정책 지역 고르기">
+      <button type="button" class="region-chip is-on" data-region="all">전체</button>
+      <button type="button" class="region-chip" data-region="seoul">서울</button>
+      <button type="button" class="region-chip" data-region="gyeonggi">경기</button>
+      <button type="button" class="region-chip" data-region="suwon">수원</button>
+    </div>
+    <div class="region-cards" id="regionCards" hidden></div>
+  </section>
   <div id="policyCards" aria-label="청년·신혼 지원받기 종류별"></div>
 
   <button type="button" class="check-entry" id="checkEntry" aria-controls="viewCondition">
@@ -9437,6 +9481,45 @@ document.addEventListener("click", function (e) {
     x.setAttribute("aria-label", dark ? "밝게 보기" : "어둡게 보기");
   });
 });
+</script>
+<script>
+(function () {
+  var DATA = {
+    seoul: [
+      { name: "서울 신혼부부 임차보증금 이자지원", benefit: "전세 대출 최대 3억원, 이자 최대 연 4.5%까지 지원", who: "혼인 7년 이내 무주택 신혼부부, 부부합산 연소득 1억 3천만원 이하, 서울 집 보증금 7억원 이하", when: "상시 신청 · 서울주거포털", url: "https://housing.seoul.go.kr" },
+      { name: "서울 청년월세지원", benefit: "월세 부담을 덜어주는 서울시 자체 지원", who: "서울 사는 19~39세 청년, 보증금 8천만원·월세 60만원 이하 (신혼부부 유형 있음)", when: "연 1회 모집 · 서울주거포털 공고 확인", url: "https://housing.seoul.go.kr" },
+      { name: "서울 청년안심주택", benefit: "역세권 청년·신혼 임대주택, 보증금 무이자 대출 연계", who: "청년·신혼부부 대상, 단지별 공고로 모집", when: "단지별 공고 · 서울주택도시개발공사", url: "https://www.i-sh.co.kr" }
+    ],
+    gyeonggi: [
+      { name: "경기 청년기본소득", benefit: "분기 25만원, 연 최대 100만원 지역화폐", who: "만 24세 경기도민 (3년 연속 또는 합산 10년 거주, 일부 시 제외)", when: "분기별 신청 · 잡아바 어플라이", url: "https://apply.gg.go.kr" },
+      { name: "경기청년 메디케어 플러스", benefit: "건강검진·예방접종비 최대 20만원", who: "경기도 거주 19~39세 청년, 선발제", when: "연 1회 모집 · 경기청년포털 공고 확인", url: "https://youth.gg.go.kr" },
+      { name: "경기 주거복지포털", benefit: "시·군별 주거 지원 사업을 한곳에서 확인", who: "경기도 거주 청년·신혼부부", when: "상시 · 우리 시 사업 찾기", url: "https://housing.gg.go.kr" }
+    ],
+    suwon: [
+      { name: "수원 청년·신혼 희망터치", benefit: "전월세 대출 이자 연 1% 지원, 신혼 최대 100만원·청년 최대 50만원", who: "수원 무주택 청년(18~39세)·혼인 7년 이내 신혼부부, 전월세 대출 받은 가구", when: "연 1회 모집 (보통 7월) · 수원시청 신청", url: "https://www.suwon.go.kr" },
+      { name: "수원 출산지원금", benefit: "첫째 50만원부터 자녀 수에 따라 늘어남", who: "수원시에 주민등록 둔 출산 가정", when: "출생 신고 때 주민센터·정부24", url: "https://www.suwon.go.kr" },
+      { name: "수원 청년 주거 패키지", benefit: "청년 주거 관련 지원을 묶어 안내", who: "수원 거주 청년", when: "수원시 청년정책 페이지에서 확인", url: "https://www.suwon.go.kr" }
+    ]
+  };
+  var chips = document.querySelectorAll(".region-chip");
+  var box = document.getElementById("regionCards");
+  if (!chips.length || !box) return;
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.toggle("is-on", c === chip); });
+      var r = chip.getAttribute("data-region");
+      if (r === "all" || !DATA[r]) { box.hidden = true; box.innerHTML = ""; return; }
+      box.innerHTML = DATA[r].map(function (x) {
+        return '<article class="region-card"><h4>' + x.name + '</h4>' +
+          '<p class="rc-benefit">' + x.benefit + '</p>' +
+          '<p class="rc-who">' + x.who + '</p>' +
+          '<p class="rc-when">' + x.when + '</p>' +
+          '<a href="' + x.url + '" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
+      }).join("");
+      box.hidden = false;
+    });
+  });
+})();
 </script>
 </body>
 </html>
