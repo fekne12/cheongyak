@@ -7645,6 +7645,30 @@
     content: none !important;
   }
 
+  /* ---------- 글자 겹침·순서 바 잘림 수정 ----------
+     마감 배지와 용어 칩은 나란히 서고, 좁아져도 찌그러지지 않는다.
+     청약·정책·조건 화면의 순서 바는 본문 폭에 맞춰 양끝을 카드와
+     나란히 둔다. 가운데 720px로 좁혀 두면 스크롤할 때 정렬 버튼이
+     바 오른쪽 밖으로 삐져나와 잘린 것처럼 보인다. 첫 화면 바는
+     가운데 정렬 그대로 둔다. */
+  .n-tags { gap: 6px; align-items: center; }
+  .n-tags > .n-tag, .n-tags > .term-chip { flex: 0 0 auto; }
+  :is(#viewCheongyak, #viewPolicy, #viewCondition) > .start-steps {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  /* 마감순·최신순: 선택 알약이 파란 면이라 글자는 흰색이어야 보인다.
+     앞 층의 검정 글자 규칙이 남아 있어 여기서 확실히 덮는다 */
+  body .sort-toggle button[aria-pressed="true"] {
+    color: #ffffff !important;
+  }
+  /* 순서 바가 상단바 아래 붙어 따라오므로, 펼친 패널로 스크롤할 때
+     제목·뒤로가기가 바 아래에 숨지 않게 도착 여백을 바 높이만큼 둔다 */
+  .explorer {
+    scroll-margin-top: calc(var(--topbar-h) + 82px);
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -10918,13 +10942,26 @@
     if (Math.abs(delta) < 2) return;
     window.scrollBy({ top: delta, behavior: reduceMotion.matches ? "auto" : "smooth" });
   }
+  /* 붙어 따라오는 순서 바 아래쪽 경계: 목적지 제목이 바에 가리지
+     않으려면 이 선 아래에 와야 한다 */
+  function stickyClearTop() {
+    var steps = document.querySelector(
+      ".view:not([hidden]) > .start-steps");
+    if (!steps) return 68;
+    /* 지금 위치가 아니라 붙었을 때의 아래쪽으로 계산한다.
+       아직 안 붙은 상태에서 현재 아래쪽을 쓰면 과하게 비운다 */
+    var stuckTop = parseFloat(window.getComputedStyle(steps).top);
+    if (isNaN(stuckTop)) return 68;
+    return Math.max(68, stuckTop + steps.offsetHeight + 14);
+  }
   /* 버튼 바로 아래 펼쳐지는 내용용: 시작이 보이면 그대로, 아니면 최소한만 */
   function revealStart(el) {
     if (!el || el.hidden) return;
     flashOpened(el);
     var top = el.getBoundingClientRect().top, vh = window.innerHeight;
-    if (top >= 68 && top <= vh - 120) return; /* 시작이 이미 보임: 화면 그대로 */
-    scrollByDelta(top > vh - 120 ? top - (vh - 180) : top - 76);
+    var clearTop = stickyClearTop();
+    if (top >= clearTop && top <= vh - 120) return; /* 시작이 이미 보임: 화면 그대로 */
+    scrollByDelta(top > vh - 120 ? top - (vh - 180) : top - clearTop);
   }
   /* '결과 보기'처럼 목적지가 분명한 이동용: 이미 보이면 그대로,
      멀면 긴 부드러운 이동 대신 바로 가서 위쪽 맥락을 남기고 강조 */
@@ -10932,8 +10969,9 @@
     if (!el || el.hidden) return;
     flashOpened(flashEl || el);
     var top = el.getBoundingClientRect().top, vh = window.innerHeight;
-    if (top >= 0 && top <= vh * 0.45) return;
-    var delta = top - Math.min(84, vh * 0.14);
+    var clearTop = stickyClearTop();
+    if (top >= clearTop && top <= vh * 0.45) return;
+    var delta = top - Math.max(clearTop, Math.min(84, vh * 0.14));
     if (Math.abs(delta) > vh * 1.6 || reduceMotion.matches) window.scrollBy(0, delta);
     else scrollByDelta(delta);
   }
@@ -11075,8 +11113,10 @@
     var tags = noticeTags(n);
     var termChips = detectedTermKeys(n, termKeyForText(n.type)).map(termChipHtml).join("");
     if (termChips) {
+      /* 마지막 </span>(n-tags 닫힘) 앞에 넣는다. 첫 </span>에 넣으면
+         용어 칩이 마감 배지 안으로 들어가 글자가 겹친다 */
       tags = tags
-        ? tags.replace("</span>", termChips + "</span>")
+        ? tags.replace(/<\/span>$/, termChips + "</span>")
         : '<span class="n-tags">' + termChips + "</span>";
     }
     return '<div class="notice-row' + (n.closed ? " is-closed" : "") + '">' +
