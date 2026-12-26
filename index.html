@@ -2880,6 +2880,27 @@
     }
   }
 
+  /* ---------- 댓글 (라이브리) ----------
+     공고·정책 목록 아래, 사이트 맨 끝에 전체 댓글창 하나로 둔다.
+     아래 여백은 폰 하단 바·고정 요약 바에 가려지지 않을 만큼 확보한다 */
+  footer { padding-bottom: 24px; }
+  .comment-section {
+    max-width: 880px; margin: 0 auto;
+    padding: 30px 0 calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    border-top: 1px solid rgba(29, 29, 31, .10);
+  }
+  .comment-section h2 {
+    margin: 0 0 16px; font-size: 22px; font-weight: 850;
+    letter-spacing: -0.01em; color: #1d1d1f;
+  }
+  .comment-section livere-comment {
+    display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 240px;
+  }
+  @media (max-width: 640px) {
+    .comment-section { padding-top: 24px; }
+    .comment-section h2 { font-size: 20px; margin-bottom: 12px; }
+  }
+
 </style>
 </head>
 <body data-view="home">
@@ -3284,6 +3305,12 @@
   <footer>
     <p>민간 도구이며 자격 판정은 참고용이에요. 공고는 2026년 12월 26일 기준 — 신청 전 공식 공고문을 꼭 확인하세요.</p>
   </footer>
+
+  <section class="comment-section" aria-label="댓글">
+    <h2>댓글</h2>
+    <livere-comment client-id="Hjv0VvVUw04kXNwrMpON"></livere-comment>
+    <script type="module" src="https://www.livere.org/livere-widget.js"></script>
+  </section>
 </div>
 
 <div class="notice-detail-backdrop" id="noticeDetailBackdrop" hidden>
