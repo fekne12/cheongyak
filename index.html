@@ -4288,6 +4288,29 @@
     display: grid; place-items: center;
     color: #fff; font-size: 12.5px; font-weight: 900; line-height: 1;
   }
+  /* ---------- 스크롤 중에는 순서 바를 비운다 ----------
+     순서 바는 상단바 아래에 붙어 따라오느라 그 아래로 지나가는
+     글을 가린다. 스크롤이 이어지는 동안만 바 전체(배경·글자·
+     그림자)를 옅게 비워 아래 글이 비쳐 보이게 하고, 멈추면
+     다시 또렷하게 돌아온다. 연해지는 쪽은 빠르게, 돌아오는
+     쪽은 조금 느리게 해 깜빡이는 느낌을 줄인다.
+     키보드로 바를 조작 중일 때는 또렷하게 유지한다 */
+  :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
+    transition: opacity .28s ease;
+  }
+  body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
+    opacity: .15;
+    transition-duration: .14s;
+  }
+  body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps:has(:focus-visible) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
+      transition: none;
+    }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -7909,6 +7932,47 @@
     window.requestAnimationFrame(function () {
       stepSpyTicking = false;
       updateStepSpy();
+    });
+  }, { passive: true });
+  /* 스크롤하는 동안에는 붙어 따라오는 순서 바를 옅게 비워
+     아래 글을 가리지 않게 하고, 멈추면 다시 또렷하게 한다.
+     아직 붙지 않은 맨 위 구간에서는 바가 글을 가리지 않으므로
+     건드리지 않고, 화면 전환 같은 순간 이동 한 번으로는
+     깜빡이지 않게 스크롤이 이어질 때만 연하게 한다 */
+  var stepBarFadeTimer = null;
+  var stepBarScrollStart = 0;
+  var stepBarFadeTicking = false;
+  function stepBarIsStuck() {
+    if (currentView !== "cheongyak" && currentView !== "policy" &&
+        currentView !== "condition") return false;
+    var bar = document.querySelector(
+      "#" + viewIds[currentView] + " .start-steps");
+    if (!bar) return false;
+    var stickyTop = parseFloat(window.getComputedStyle(bar).top);
+    return !isNaN(stickyTop) &&
+      bar.getBoundingClientRect().top <= stickyTop + 1;
+  }
+  function clearStepBarFade() {
+    document.body.classList.remove("is-scrolling");
+    stepBarScrollStart = 0;
+    if (stepBarFadeTimer) {
+      clearTimeout(stepBarFadeTimer);
+      stepBarFadeTimer = null;
+    }
+  }
+  window.addEventListener("scroll", function () {
+    if (stepBarFadeTicking) return;
+    stepBarFadeTicking = true;
+    window.requestAnimationFrame(function () {
+      stepBarFadeTicking = false;
+      if (!stepBarIsStuck()) { clearStepBarFade(); return; }
+      var now = Date.now();
+      if (!stepBarScrollStart) stepBarScrollStart = now;
+      if (now - stepBarScrollStart >= 50) {
+        document.body.classList.add("is-scrolling");
+      }
+      if (stepBarFadeTimer) clearTimeout(stepBarFadeTimer);
+      stepBarFadeTimer = setTimeout(clearStepBarFade, 180);
     });
   }, { passive: true });
   /* 화면을 새로 열면 지금 보고 있는 3번(기관·종류 보기)부터,
