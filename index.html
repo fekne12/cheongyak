@@ -6565,8 +6565,8 @@
     --flash-rgb: 28, 25, 23;
   }
   html, body { color: var(--ink); }
-  /* 컬러 글자 전면 삭제: 기본은 차콜로 통일한다 */
-  body, body * { color: var(--ink) !important; }
+  /* 기본 글자색은 body에서 상속한다. 상태·카테고리 색은
+     아래 토큰 규칙이 각자 맡으므로 전역 강제 규칙은 두지 않는다. */
   body .hero h1 .mixed, body .hero h1 .blue,
   body .hero h1 .mixed-a, body .hero h1 .mixed-b {
     background-image: none !important;
@@ -7316,6 +7316,335 @@
     }
   }
 
+
+  /* ---------- 1번 정리: 컬러·시각 위계 ----------
+     색의 역할을 나눈다.
+     · 브랜드/카테고리: 청약·임대 블루, 정책·분양 코랄 (기존 유지)
+     · 상태(의미): 가능·접수중 초록, 확인 필요·마감 임박 주황,
+       어려움·마감 빨강. 상태 배지에 브랜드 색을 쓰지 않는다.
+     전역 강제 규칙(body, body *)은 걷어냈고, 아래 토큰이
+     상태·카테고리 위계를 맡는다. */
+  :root {
+    --brand-cheongyak: #2f5ea8;
+    --brand-cheongyak-soft: #ebf2fc;
+    --brand-policy: #d95f43;
+    --brand-policy-soft: #fceee9;
+    --status-ok: #067647;
+    --status-ok-bg: #e6f4ec;
+    --status-warn: #b54708;
+    --status-warn-bg: #fff4e5;
+    --status-danger: #b42318;
+    --status-danger-bg: #feeceb;
+    --status-closed: #667085;
+    --status-closed-bg: #f2f4f6;
+    --flash-rgb: 47, 94, 168;
+  }
+  body[data-view="policy"] { --flash-rgb: 217, 95, 67; }
+
+  /* 상태: 가능·접수중 = 초록 */
+  body :is(.pill-ok, .st-ok, .nb-ok, .cat-ok, .open-pill, .mark-pass,
+      .now-label.is-open, .calendar-group-head.g-ok, .ev-start) {
+    background: var(--status-ok-bg) !important;
+    border-color: transparent !important;
+    color: var(--status-ok) !important; box-shadow: none !important;
+  }
+  body .dot-start { background: var(--status-ok) !important; }
+  body .sticky-summary .counts .c-ok { color: var(--status-ok) !important; }
+  body .policy-cat-head .cat-ok { color: var(--status-ok) !important; }
+
+  /* 상태: 확인 필요·마감 임박 = 주황 */
+  body :is(.pill-check, .st-check, .nb-check, .mark-check,
+      .calendar-group-head.g-check, .tag-soon, .tag-urgent,
+      .n-tag.tag-urgent) {
+    background: var(--status-warn-bg) !important;
+    border-color: transparent !important;
+    color: var(--status-warn) !important; box-shadow: none !important;
+  }
+  body :is(.deadline-date.is-soon, .deadline-date.is-urgent,
+      .calendar-day.has-urgent-end .d-num) {
+    color: var(--status-warn) !important;
+  }
+  body .sticky-summary .counts .c-check { color: var(--status-warn) !important; }
+
+  /* 상태: 어려움·마감 = 빨강 (마감된 공고는 회색으로 눌러 구분) */
+  body :is(.pill-no, .st-no, .nb-no, .mark-fail,
+      .calendar-group-head.g-no, .ev-end,
+      .part-meta .today-deadline.is-due) {
+    background: var(--status-danger-bg) !important;
+    border-color: transparent !important;
+    color: var(--status-danger) !important; box-shadow: none !important;
+  }
+  body .dot-end { background: var(--status-danger) !important; }
+  body .sticky-summary .counts .c-no { color: var(--status-danger) !important; }
+  body :is(.pill-pending, .st-pending, .nb-pending, .mark-info,
+      .nb-closed, .calendar-group-head.g-closed, .tag-past) {
+    background: var(--status-closed-bg) !important;
+    border-color: transparent !important;
+    color: var(--status-closed) !important; box-shadow: none !important;
+  }
+  /* 관심 표시는 상태가 아니므로 브랜드 코랄 대신 차콜로 */
+  body .tag-saved, body #viewCheongyak .tag-saved {
+    color: var(--ink) !important;
+  }
+
+  /* 정책 카테고리 토큰 복원: 카테고리마다 다른 톤으로 구분하되
+     제목 글자는 차콜, 색은 아이콘·배지·테두리에만 쓴다. */
+  body #viewPolicy .tint-blue {
+    --cat-rgb: 47, 94, 168; --cat-accent: #2f5ea8;
+    --cat-ring: rgba(47, 94, 168, .38);
+    --cat-soft: #ebf2fc; --cat-panel: #ffffff;
+  }
+  body #viewPolicy .tint-mint {
+    --cat-rgb: 42, 123, 118; --cat-accent: #2a7b76;
+    --cat-ring: rgba(42, 123, 118, .38);
+    --cat-soft: #e6f2f1; --cat-panel: #ffffff;
+  }
+  body #viewPolicy .tint-lav {
+    --cat-rgb: 71, 82, 158; --cat-accent: #47529e;
+    --cat-ring: rgba(71, 82, 158, .38);
+    --cat-soft: #f0f2fa; --cat-panel: #ffffff;
+  }
+  body #viewPolicy .tint-peach {
+    --cat-rgb: 168, 74, 101; --cat-accent: #a84a65;
+    --cat-ring: rgba(168, 74, 101, .38);
+    --cat-soft: #faf0f3; --cat-panel: #ffffff;
+  }
+  body #viewPolicy .tint-yellow {
+    --cat-rgb: 154, 99, 36; --cat-accent: #9a6324;
+    --cat-ring: rgba(154, 99, 36, .38);
+    --cat-soft: #fbf5eb; --cat-panel: #ffffff;
+  }
+  body #viewPolicy :is(.policy-cat-toggle .cat-title,
+      .policy-cat-body-head h3, .policy-search-group h4) {
+    color: var(--ink) !important;
+  }
+  body #viewPolicy .policy-cat-toggle .cat-count,
+  body #viewPolicy .policy-cat-body-head .cat-count {
+    background: var(--cat-soft) !important;
+    color: var(--cat-accent) !important;
+    border-color: transparent !important;
+  }
+  body #viewPolicy .policy-cat-toggle .cat-icon {
+    display: grid; place-items: center; flex: none;
+    width: 38px; height: 38px; margin-bottom: 10px;
+    border-radius: 12px; background: var(--cat-soft);
+    color: var(--cat-accent);
+  }
+  body #viewPolicy .policy-cat-toggle .cat-icon svg {
+    width: 22px; height: 22px;
+  }
+  body #viewPolicy .policy-cat-list.is-expand-all .cat-icon {
+    width: 32px; height: 32px; margin-bottom: 6px;
+  }
+  /* 아이콘이 들어가 정사각형 고정 높이면 펼침 버튼이 잘리므로
+     높이는 내용에 맡기고, 버튼은 카드 아래에 붙인다. */
+  body #viewPolicy .policy-cat-toggle {
+    aspect-ratio: auto; min-height: 0;
+  }
+  body #viewPolicy .policy-cat-toggle .cat-names { margin-bottom: 12px; }
+  body #viewPolicy .policy-cat-toggle .cat-expand { margin-top: auto; }
+
+  /* 첫 화면 밀도: 히어로를 줄여 공고·핵심 정보가 바로 보이게 */
+  body .home-view .hero { padding: 18px 0 2px; }
+  body .home-view .hero h1 {
+    font-size: clamp(32px, 5vw, 44px); line-height: 1.12;
+  }
+  body .home-view .hero p { margin-top: 10px; font-size: 15.5px; }
+  body .home-search { margin-top: 20px; }
+  body .part-card { padding: 22px; }
+  body .part-card h2 { margin-top: 12px; font-size: 34px; }
+  body .part-meta { padding-top: 16px; }
+  @media (max-width: 640px) {
+    body .home-view .hero { padding-top: 10px; }
+    body .home-view .hero h1 { font-size: 31px; }
+    body .home-view .hero p { font-size: 14px; margin-top: 8px; }
+    body .home-search { margin-top: 16px; }
+    body .part-card { padding: 18px; }
+    body .part-card h2 { font-size: 29px; margin-top: 10px; }
+  }
+
+
+  /* ---------- 2번 정리: 모션·인터랙션 ----------
+     열기/닫기 대칭, 뷰 전환 톤 통일, 스크롤 흐려짐 완화,
+     눌림 효과 차등. 전부 0.15~0.25초, 같은 이징을 쓴다. */
+
+  /* 뷰 전환: 상단바만 빼고 본문이 짧게 페이드인한다.
+     다른 화면 전환(시트·토글)과 같은 속도와 이징이다. */
+  body .view:not([hidden]) > *:not(.view-top) {
+    animation: micro-view-in var(--micro) var(--micro-ease);
+  }
+  @keyframes micro-view-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* 조건 시트는 자체 슬라이드업이 있으니 본문 페이드를 겹치지 않는다 */
+  @media (max-width: 899px) {
+    body[data-view="condition"] #viewCondition > *:not(.view-top) {
+      animation: none;
+    }
+  }
+
+  /* 스크롤 중 순서 바·하단 바: 너무 흐려져 안 불러와진 것처럼
+     보이지 않게 최소 0.65까지만 옅어진다. */
+  body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps:not(:has(:focus-visible)) {
+    opacity: .65;
+  }
+  body.is-scrolling-bottom .sticky-summary:not(:has(:focus-visible)),
+  body.is-scrolling-bottom .share-btn:not(:focus-visible) {
+    opacity: .65;
+  }
+
+  /* 눌림 차등: 작은 버튼은 0.97, 넓은 카드·행은 0.99와
+     배경 틴트로만 반응해 출렁이지 않는다. */
+  body :is(.notice-row, .part-card, .agency-card, .policy-cat-toggle,
+      .type-row, .program-row, .calendar-event, .menu-item,
+      .policy-card, .result-card .detail-btn, .region-card .rc-detail-btn,
+      .cond-group-head, .check-entry, .glossary-entry,
+      .programs-entry, .saved-entry):active:not(:has(button:active, a:active)) {
+    transform: scale(.99) !important;
+    filter: brightness(.985);
+  }
+  body :is(.notice-row, .type-row, .program-row, .calendar-event):active:not(:has(button:active, a:active)) {
+    background-color: rgba(25, 31, 40, .045) !important;
+  }
+
+  /* 모달·바텀시트 닫힘: 열릴 때와 대칭으로 사라진다.
+     실제 hidden 처리는 애니메이션이 끝난 뒤 스크립트가 한다. */
+  body :is(.term-backdrop, .notice-detail-backdrop).is-closing {
+    animation: micro-backdrop-out var(--micro) var(--micro-ease) both;
+    pointer-events: none;
+  }
+  body :is(.term-backdrop, .notice-detail-backdrop).is-closing
+      :is(.term-popup, .notice-detail) {
+    animation: micro-sheet-down var(--micro) var(--micro-ease) both;
+  }
+  @keyframes micro-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes micro-sheet-down {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: .35; transform: translateY(28px); }
+  }
+  @media (min-width: 720px) {
+    body :is(.term-backdrop, .notice-detail-backdrop).is-closing
+        :is(.term-popup, .notice-detail) {
+      animation: micro-dialog-out var(--micro) var(--micro-ease) both;
+    }
+    @keyframes micro-dialog-out {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(6px) scale(.985); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body .view:not([hidden]) > *:not(.view-top),
+    body :is(.term-backdrop, .notice-detail-backdrop).is-closing,
+    body :is(.term-backdrop, .notice-detail-backdrop).is-closing
+        :is(.term-popup, .notice-detail) {
+      animation: none !important;
+    }
+    body :is(.notice-row, .part-card, .agency-card, .policy-cat-toggle,
+        .type-row, .program-row, .calendar-event, .menu-item,
+        .policy-card):active {
+      transform: none !important; filter: none;
+    }
+  }
+
+
+  /* ---------- 3번 정리: 실사용 UX 보강 ---------- */
+  .badge-date-row { margin: 10px 0 0; }
+  .badge-date {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--tag-bg, #f2f4f6); color: var(--body-text, #6e6e73);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .part-head .badge-date-row { margin-top: 8px; }
+
+  /* 조건 입력 확장: 거주지·자녀 상세·자산 분리·통장 납입 */
+  .cond-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .cond-grid-2 { grid-template-columns: 1fr; } }
+  .cond-text-input, .cond-select {
+    width: 100%; min-height: 46px; padding: 10px 13px;
+    border: 1.5px solid var(--line, #e5e8eb); border-radius: 13px;
+    background: #fff; color: var(--ink, #191f28);
+    font: inherit; font-size: 15px; font-weight: 650;
+  }
+  .cond-text-input:focus, .cond-select:focus {
+    outline: none; border-color: rgba(25,31,40,.35);
+    box-shadow: 0 0 0 4px rgba(25,31,40,.07);
+  }
+  .cond-num-input {
+    width: 100%; min-height: 46px; padding: 10px 13px;
+    border: 1.5px solid var(--line, #e5e8eb); border-radius: 13px;
+    background: #fff; color: var(--ink, #191f28);
+    font: inherit; font-size: 15px; font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .cond-num-input:focus {
+    outline: none; border-color: rgba(25,31,40,.35);
+    box-shadow: 0 0 0 4px rgba(25,31,40,.07);
+  }
+  .asset-detail-box {
+    margin-top: 12px; padding: 16px; border-radius: 16px;
+    background: var(--bg, #f7f8fa); border: 1px solid var(--line, #eaecf0);
+  }
+  .asset-detail-box[hidden] { display: none; }
+  .asset-detail-box .field { margin-bottom: 14px; }
+  .asset-detail-box .field:last-child { margin-bottom: 0; }
+  .asset-detail-total {
+    margin: 4px 0 0; font-size: 13.5px; line-height: 1.55;
+    color: var(--body-text, #6e6e73);
+  }
+  .asset-detail-total b { color: var(--ink, #191f28); }
+
+  /* 공고 금액: 카드 한 줄 + 상세 자금 정보 */
+  .n-money {
+    display: flex; flex-wrap: wrap; gap: 4px 10px;
+    margin-top: 5px; font-size: 13px; line-height: 1.5;
+    color: var(--body-text, #6e6e73); font-variant-numeric: tabular-nums;
+  }
+  .n-money b { color: var(--ink, #191f28); font-weight: 800; }
+  .n-money .money-unknown { color: var(--body-text, #6e6e73); }
+  .detail-money { margin-top: 14px; }
+  .detail-money h4 {
+    margin: 0 0 8px; font-size: 14px; font-weight: 850;
+    color: var(--ink, #191f28); letter-spacing: -0.01em;
+  }
+  .detail-money .detail-grid { margin-top: 0; }
+  .detail-money-note {
+    margin: 8px 0 0; font-size: 12.5px; line-height: 1.55;
+    color: var(--body-text, #6e6e73);
+  }
+
+  /* 관심 공고 캘린더 추가 버튼 */
+  .notice-cal-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 34px; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid var(--line, #e5e8eb); background: #fff;
+    color: var(--ink, #191f28); font: inherit;
+    font-size: 12.5px; font-weight: 750; white-space: nowrap;
+  }
+  .notice-cal-btn:hover { background: var(--tag-bg, #f2f4f6); }
+  .detail-actions .detail-cal { white-space: nowrap; }
+
+  /* 순서 바 2번: 조건 없이 바로 들어와도 빨간 ✕로 겁주지 않는다.
+     아직 안 한 단계는 회색 번호 그대로 두고, 완료만 체크로 갈린다. */
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) {
+    background: transparent;
+    color: var(--body-text, #6e6e73);
+  }
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) .step-num {
+    background: var(--tag-bg, #f2f4f6);
+    border-color: transparent;
+    color: var(--tag-text, #4e5968);
+  }
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+    .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) .step-num::after {
+    content: none !important;
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -7331,6 +7660,7 @@
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
       <p>집이 필요하면 청약, 지원이 필요하면 정책을 고르세요.</p>
+      <p class="badge-date-row"><span class="badge-date">공고·정책 기준일 2026.12.26 · 공식 공고문 확인 필요</span></p>
     </header>
     <form class="searchbar home-search" id="homeSearchForm" role="search">
       <input id="homeSearchInput" type="search" placeholder="공고명, 지역, 월세" aria-label="청약·정책 통합 검색" autocomplete="off" />
@@ -7345,7 +7675,7 @@
       <ol class="start-steps" aria-label="시작 순서">
         <li class="is-current" aria-current="step"><span class="step-static"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></span></li>
         <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
+        <li><button type="button" class="step-btn" data-home-step-guard aria-describedby="homeStepAlert"><span class="step-num" aria-hidden="true">3</span><span class="step-label">공고·정책 둘러보기</span></button></li>
       </ol>
       <p class="home-step-alert" id="homeStepAlert" role="status" aria-live="polite">청약이나 정책을 먼저 선택하세요</p>
     </div>
@@ -7382,6 +7712,7 @@
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
     <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span></p>
+    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
@@ -7536,11 +7867,12 @@
   <header class="part-head part-head-policy">
     <h2>정책</h2>
     <p>대출·월세·적금·출산 지원을 종류별로 모았습니다.</p>
+    <p class="badge-date-row"><span class="badge-date">기준일 2026.12.26 업데이트</span></p>
   </header>
   <ol class="start-steps" aria-label="단계 이동 — 눌러서 이동하거나 화면을 좌우로 미세요">
     <li class="is-done"><button type="button" class="step-btn" data-step-go="0" aria-label="1단계 청약·정책 선택, 완료"><span class="step-num" aria-hidden="true">1</span><span class="step-label">청약·정책 선택</span></button></li>
     <li><button type="button" class="step-btn" data-step-go="1"><span class="step-num" aria-hidden="true">2</span><span class="step-label">내 조건 정하기</span></button></li>
-    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">기관 둘러보기</span></button></li>
+    <li><button type="button" class="step-btn" data-step-go="2"><span class="step-num" aria-hidden="true">3</span><span class="step-label">정책 둘러보기</span></button></li>
   </ol>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
     <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
@@ -7631,6 +7963,77 @@
               <button class="chip" type="button" data-value="2">2명 이상</button>
             </div>
           </div>
+
+          <div class="field">
+            <div class="field-head"><label>거주지</label></div>
+            <div class="cond-grid-2">
+              <div>
+                <label class="hint" for="residenceSido">시·도</label>
+                <select class="cond-select" id="residenceSido">
+                  <option value="">선택 안 함</option>
+                  <option>서울특별시</option><option>경기도</option><option>인천광역시</option>
+                  <option>부산광역시</option><option>대구광역시</option><option>광주광역시</option>
+                  <option>대전광역시</option><option>울산광역시</option><option>세종특별자치시</option>
+                  <option>강원특별자치도</option><option>충청북도</option><option>충청남도</option>
+                  <option>전북특별자치도</option><option>전라남도</option><option>경상북도</option>
+                  <option>경상남도</option><option>제주특별자치도</option>
+                </select>
+              </div>
+              <div>
+                <label class="hint" for="residenceSigungu">시·군·구</label>
+                <input class="cond-text-input" id="residenceSigungu" type="text" maxlength="30" placeholder="예: 수원시, 강남구" autocomplete="off" />
+              </div>
+            </div>
+            <p class="hint">지역 정책과 거주 요건 판정에 써요. 입력하지 않으면 지역 조건은 확인 필요로 남습니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>자녀 상세</label></div>
+            <div class="cond-grid-2">
+              <div>
+                <label class="hint" for="youngestChildAgeNum">막내 만 나이</label>
+                <input class="cond-num-input" id="youngestChildAgeNum" type="number" min="0" max="30" step="1" placeholder="모르면 비워두세요" />
+              </div>
+              <div>
+                <label class="hint" for="childBirthYearNum">막내 출생연도</label>
+                <input class="cond-num-input" id="childBirthYearNum" type="number" min="1990" max="2035" step="1" placeholder="예: 2025" />
+              </div>
+            </div>
+            <p class="hint">신생아(2세 미만)·만 6세 이하 자녀 요건을 가르는 데 써요. 둘 중 하나만 넣어도 됩니다.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>태아(임신 중) 여부</label></div>
+            <div class="chips" data-group="hasFetus">
+              <button class="chip" type="button" data-value="unknown">모름·해당 없음 표시 안 함</button>
+              <button class="chip" type="button" data-value="yes">임신 중이에요</button>
+              <button class="chip" type="button" data-value="no">아니에요</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>병역</label></div>
+            <div class="chips" data-group="militaryService">
+              <button class="chip" type="button" data-value="unknown">선택 안 함</button>
+              <button class="chip" type="button" data-value="done">복무 완료</button>
+              <button class="chip" type="button" data-value="serving">복무 중</button>
+              <button class="chip" type="button" data-value="exempt">면제·해당 없음</button>
+              <button class="chip" type="button" data-value="notyet">미필</button>
+            </div>
+            <p class="hint">청년 나이 계산에서 군 복무 기간을 빼는 제도(중소기업 소득세 감면 등)를 확인할 때 써요.</p>
+          </div>
+          <div class="field">
+            <div class="field-head"><label>중소기업 재직 여부</label></div>
+            <p class="hint">본인</p>
+            <div class="chips" data-group="smeSelf">
+              <button class="chip" type="button" data-value="unknown">선택 안 함</button>
+              <button class="chip" type="button" data-value="yes">중소기업 재직 중</button>
+              <button class="chip" type="button" data-value="no">아니에요</button>
+            </div>
+            <p class="hint">배우자</p>
+            <div class="chips" data-group="smeSpouse">
+              <button class="chip" type="button" data-value="unknown">선택 안 함</button>
+              <button class="chip" type="button" data-value="yes">중소기업 재직 중</button>
+              <button class="chip" type="button" data-value="no">아니에요</button>
+            </div>
+          </div>
             <button type="button" class="cond-next" data-cond-next="money">다음 · 소득·자산·집 <span aria-hidden="true">›</span></button>
           </div>
         </div>
@@ -7667,6 +8070,36 @@
             <input id="assetsRange" type="range" min="0" max="60000" step="500" aria-label="순자산 (만원)" />
             <p class="hint" id="assetsHint"></p>
           </div>
+
+          <div class="field">
+            <div class="field-head"><label>자산 입력 방식</label></div>
+            <div class="chips" data-group="assetMode">
+              <button class="chip" type="button" data-value="simple">순자산 하나로</button>
+              <button class="chip" type="button" data-value="detail">자동차·부동산·부채 나눠서</button>
+            </div>
+            <div class="asset-detail-box" id="assetDetailBox" hidden>
+              <div class="field">
+                <div class="field-head"><label for="financialAssetsNum">예금·주식·보증금 등 금융자산</label>
+                <span class="val"><input id="financialAssetsNum" type="number" min="0" max="500000" step="500" />만원</span></div>
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="carValueNum">자동차 가액</label>
+                <span class="val"><input id="carValueNum" type="number" min="0" max="50000" step="100" />만원</span></div>
+                <p class="hint">자동차 기준(예: 4,542만원 이하)을 따로 보는 제도에서 써요. 없으면 0으로 두세요.</p>
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="propertyValueNum">부동산 가액</label>
+                <span class="val"><input id="propertyValueNum" type="number" min="0" max="500000" step="500" />만원</span></div>
+                <p class="hint">부동산 기준을 따로 보는 제도에서 써요. 없으면 0으로 두세요.</p>
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="debtAmountNum">부채</label>
+                <span class="val"><input id="debtAmountNum" type="number" min="0" max="500000" step="500" />만원</span></div>
+              </div>
+              <p class="asset-detail-total" id="assetDetailTotal"></p>
+            </div>
+          </div>
+
           <div class="field">
             <div class="field-head"><label>주택 보유 여부</label></div>
             <div class="chips" data-group="housing">
@@ -7706,6 +8139,22 @@
             <input id="bankbookRange" type="range" min="0" max="180" step="6" aria-label="청약통장 가입 기간 (개월)" />
             <p class="hint" id="bankbookHint"></p>
           </div>
+
+          <div class="field">
+            <div class="field-head"><label>청약통장 납입 상세</label></div>
+            <div class="cond-grid-2">
+              <div>
+                <label class="hint" for="bankbookPaymentsNum">납입 횟수</label>
+                <input class="cond-num-input" id="bankbookPaymentsNum" type="number" min="0" max="600" step="1" placeholder="예: 24" />
+              </div>
+              <div>
+                <label class="hint" for="bankbookRecognizedNum">인정금액(만원)</label>
+                <input class="cond-num-input" id="bankbookRecognizedNum" type="number" min="0" max="100000" step="10" placeholder="예: 600" />
+              </div>
+            </div>
+            <p class="hint">특별공급 월 납입 6회, 국민주택 저축액 600만원, 지역별 예치기준금액을 확인할 때 써요. 모르면 비워두세요.</p>
+          </div>
+
           <div class="field">
             <div class="field-head">
               <label for="nohouseNum">무주택 기간</label>
@@ -7871,7 +8320,15 @@
     age: 31, marital: "married", marriageYears: 2,
     incomeSelf: 4200, incomeSpouse: 3200, assets: 18000,
     housing: "none", residence: "jeonse", children: 0,
-    bankbookMonths: 60, nohouseYears: 3, history: "none", tax5: "yes"
+    bankbookMonths: 60, nohouseYears: 3, history: "none", tax5: "yes",
+    /* 3번 확장 입력: 모르는 값은 unknown/-1/빈칸으로 두어
+       기존 판정을 임의로 뒤집지 않는다 */
+    residenceSido: "", residenceSigungu: "",
+    youngestChildAge: -1, childBirthYear: 0, hasFetus: "unknown",
+    militaryService: "unknown", smeSelf: "unknown", smeSpouse: "unknown",
+    assetMode: "simple", financialAssets: 0, carValue: 0,
+    propertyValue: 0, debtAmount: 0,
+    bankbookPayments: -1, bankbookRecognized: -1
   };
   var state = {};
   function resetStateToDefault() {
@@ -7891,7 +8348,7 @@
       Object.keys(state).forEach(function (k) {
         var v = savedCondition.state[k];
         if (typeof state[k] === "number" && typeof v === "number" && isFinite(v)) state[k] = v;
-        else if (typeof state[k] === "string" && typeof v === "string" && v) state[k] = v;
+        else if (typeof state[k] === "string" && typeof v === "string") state[k] = v;
       });
       conditionSet = savedCondition.conditionSet === true;
     }
@@ -7910,12 +8367,25 @@
     housing: ["none", "bunyang", "own"],
     residence: ["wolse", "jeonse", "own", "parents"],
     history: ["none", "yes"],
-    tax5: ["yes", "no"]
+    tax5: ["yes", "no"],
+    residenceSido: ["", "서울특별시", "경기도", "인천광역시", "부산광역시",
+      "대구광역시", "광주광역시", "대전광역시", "울산광역시", "세종특별자치시",
+      "강원특별자치도", "충청북도", "충청남도", "전북특별자치도", "전라남도",
+      "경상북도", "경상남도", "제주특별자치도"],
+    hasFetus: ["unknown", "yes", "no"],
+    militaryService: ["unknown", "done", "serving", "exempt", "notyet"],
+    smeSelf: ["unknown", "yes", "no"],
+    smeSpouse: ["unknown", "yes", "no"],
+    assetMode: ["simple", "detail"]
   };
   var CONDITION_NUMBER_RANGES = {
     age: [15, 80], marriageYears: [0, 40], incomeSelf: [0, 100000],
     incomeSpouse: [0, 100000], assets: [0, 1000000], children: [0, 10],
-    bankbookMonths: [0, 600], nohouseYears: [0, 60]
+    bankbookMonths: [0, 600], nohouseYears: [0, 60],
+    youngestChildAge: [-1, 30], childBirthYear: [0, 2035],
+    financialAssets: [0, 1000000], carValue: [0, 100000],
+    propertyValue: [0, 1000000], debtAmount: [0, 1000000],
+    bankbookPayments: [-1, 600], bankbookRecognized: [-1, 100000]
   };
   function encodeConditionParam() {
     var json = JSON.stringify(state);
@@ -7940,6 +8410,10 @@
             var range = CONDITION_NUMBER_RANGES[k];
             state[k] = Math.min(range[1], Math.max(range[0], v));
           }
+        } else if (k === "residenceSigungu") {
+          if (typeof v === "string") {
+            state[k] = v.slice(0, 30).replace(/[<>"']/g, "");
+          }
         } else if (CONDITION_STRING_VALUES[k]) {
           if (CONDITION_STRING_VALUES[k].indexOf(v) !== -1) state[k] = v;
         }
@@ -7955,6 +8429,15 @@
     bunyang:  { age: 33, marital: "married", marriageYears: 3, incomeSelf: 5000, incomeSpouse: 3400, assets: 26000, housing: "bunyang", residence: "jeonse", children: 0, bankbookMonths: 72, nohouseYears: 0, history: "none", tax5: "yes" }
   };
 
+  Object.keys(presets).forEach(function (name) {
+    ["residenceSido", "residenceSigungu", "youngestChildAge", "childBirthYear",
+     "hasFetus", "militaryService", "smeSelf", "smeSpouse", "assetMode",
+     "financialAssets", "carValue", "propertyValue", "debtAmount",
+     "bankbookPayments", "bankbookRecognized"].forEach(function (k) {
+      if (!(k in presets[name])) presets[name][k] = defaultState[k];
+    });
+  });
+
   /* ---------- 숫자 표기 ---------- */
   function fmtMan(v) { /* 만원 단위 -> "3억 4,500만원" */
     v = Math.round(v);
@@ -7969,12 +8452,44 @@
     return "월 약 " + Math.round(v / 10000).toLocaleString("ko-KR") + "만원";
   }
 
+  function youngestChildAgeValue() {
+    if (state.youngestChildAge >= 0) return state.youngestChildAge;
+    if (state.childBirthYear >= 1990) {
+      return Math.max(0, new Date().getFullYear() - state.childBirthYear);
+    }
+    return null;
+  }
+  /* limit세 미만/이하 자녀(태아 포함)가 있는지: true/false/모름(null) */
+  function hasChildUnder(limit, inclusive) {
+    if (state.hasFetus === "yes") return true;
+    var age = youngestChildAgeValue();
+    if (state.children > 0 && age != null) {
+      return inclusive ? age <= limit : age < limit;
+    }
+    if (state.children === 0 && state.hasFetus === "no") return false;
+    if (state.children === 0 && state.hasFetus === "unknown") return null;
+    return null;
+  }
+  function residenceText() {
+    return [state.residenceSido, state.residenceSigungu]
+      .filter(Boolean).join(" ");
+  }
+  function assetDetailNet() {
+    return Math.max(0, (state.financialAssets || 0) + (state.carValue || 0) +
+      (state.propertyValue || 0) - (state.debtAmount || 0));
+  }
   function derived() {
     var couple = state.marital !== "single";
     var incomeSum = state.incomeSelf + (couple ? state.incomeSpouse : 0);
     var household = (couple ? 2 : 1) + state.children;
     var dual = couple && state.incomeSelf > 0 && state.incomeSpouse > 0;
-    return { couple: couple, incomeSum: incomeSum, household: household, dual: dual };
+    return {
+      couple: couple, incomeSum: incomeSum, household: household, dual: dual,
+      youngestAge: youngestChildAgeValue(),
+      under2: hasChildUnder(2, false),
+      under7: hasChildUnder(6, true),
+      residencePlace: residenceText()
+    };
   }
 
   /* ---------- 판정 ---------- */
@@ -8151,8 +8666,20 @@
     return { s: "fail", label: "무주택세대구성원", detail: "주택을 보유한 세대는 특별공급 대상이 아니에요." };
   }
   function bankbookCheck(detail) {
-    if (state.bankbookMonths >= 6) return { s: "pass", label: "청약통장", detail: "가입 " + bankbookText() + "로 6개월 기준을 채웠어요. " + detail };
-    return { s: "fail", label: "청약통장", detail: "가입 " + bankbookText() + "로, 기준 6개월을 아직 못 채웠어요. " + detail };
+    var extra = "";
+    if (state.bankbookPayments >= 0) {
+      extra += " 납입 " + state.bankbookPayments + "회로 입력하셨어요.";
+    }
+    if (state.bankbookRecognized >= 0) {
+      extra += " 인정금액은 " + fmtMan(state.bankbookRecognized) + "이에요.";
+    }
+    if (state.bankbookMonths < 6) {
+      return { s: "fail", label: "청약통장", detail: "가입 " + bankbookText() + "로, 기준 6개월을 아직 못 채웠어요." + extra + " " + detail };
+    }
+    if (state.bankbookPayments >= 0 && state.bankbookPayments < 6) {
+      return { s: "check", label: "청약통장", detail: "가입 " + bankbookText() + "로 기간은 채웠지만 납입이 " + state.bankbookPayments + "회예요. 월 납입 6회 기준을 확인하세요." + extra + " " + detail };
+    }
+    return { s: "pass", label: "청약통장", detail: "가입 " + bankbookText() + "로 6개월 기준을 채웠어요." + extra + " " + detail };
   }
   function historyCheck() {
     if (state.history === "yes") return { s: "fail", label: "주택 소유 이력", detail: "세대원 중 과거에 주택을 소유한 적이 있으면 이 특별공급은 어려워요." };
@@ -8250,8 +8777,12 @@
       checks.push({ s: "pass", label: "신혼부부 자격", detail: "예비신혼부부도 신청할 수 있어요. 입주 전까지 혼인 사실을 증명해야 합니다." });
     } else if (state.marital === "married" && state.marriageYears <= 7) {
       checks.push({ s: "pass", label: "신혼부부 자격", detail: "혼인 " + state.marriageYears + "년차로 7년 이내예요." });
+    } else if (state.marital === "married" && hasChildUnder(6, true) === true) {
+      checks.push({ s: "pass", label: "신혼부부 자격", detail: "혼인 " + state.marriageYears + "년차로 7년을 넘었지만, 만 6세 이하 자녀(태아 포함)가 있어 신청할 수 있어요." });
     } else if (state.marital === "married" && state.children > 0) {
-      checks.push({ s: "check", label: "신혼부부 자격", detail: "혼인 " + state.marriageYears + "년차로 7년을 넘었지만, 만 6세 이하 자녀(태아 포함)가 있으면 신청할 수 있어요. 자녀 나이를 확인하세요." });
+      checks.push({ s: "check", label: "신혼부부 자격", detail: "혼인 " + state.marriageYears + "년차로 7년을 넘었어요. 만 6세 이하 자녀(태아 포함)가 있으면 신청할 수 있으니 막내 나이를 입력해 확인하세요." });
+    } else if (state.marital === "single" && hasChildUnder(6, true) === true) {
+      checks.push({ s: "check", label: "신혼부부 자격", detail: "만 6세 이하 자녀(태아 포함)가 있어요. 한부모가족이면 신청할 수 있으니 가족관계 증명을 확인하세요." });
     } else if (state.marital === "single" && state.children > 0) {
       checks.push({ s: "check", label: "신혼부부 자격", detail: "만 6세 이하 자녀를 둔 한부모가족이면 신청할 수 있어요. 자녀 나이와 가족관계 증명을 확인하세요." });
     } else {
@@ -8437,7 +8968,11 @@
   }
   function evalPregnancyCare(d) {
     return { checks: [
-      { s: "check", label: "임신 확인", detail: "임신이 확인된 건강보험 가입자·피부양자가 대상이고 소득 기준은 없어요. 임신 확인 후 국민행복카드 바우처로 신청합니다." },
+      state.hasFetus === "yes"
+        ? { s: "pass", label: "임신 확인", detail: "임신 중으로 입력하셨어요. 건강보험 가입자·피부양자이면 국민행복카드 바우처로 신청할 수 있어요." }
+        : state.hasFetus === "no"
+          ? { s: "info", label: "임신 확인", detail: "지금은 임신 중이 아니라고 입력하셨어요. 임신이 확인되면 바로 신청할 수 있어요." }
+          : { s: "check", label: "임신 확인", detail: "임신이 확인된 건강보험 가입자·피부양자가 대상이고 소득 기준은 없어요. 임신 확인 후 국민행복카드 바우처로 신청합니다." },
       { s: "info", label: "지원 내용", detail: "태아 1명당 100만원(쌍둥이 200만원)을 진료비 바우처로 받아요. 분만취약지는 주민등록 후 30일 이상 거주한 경우 20만원이 추가됩니다." }],
       timing: "임신 확인 직후부터 신청할 수 있어요. 사용 기간은 분만예정일(출산 후 신청 시 출산일)부터 2년이에요.",
       note: "임산부 진료비뿐 아니라 2세 미만 영유아 진료비에도 쓸 수 있어요.",
@@ -8456,7 +8991,10 @@
   function evalParentChild(d) {
     return { checks: [
       state.children > 0
-        ? { s: "check", label: "자녀 나이", detail: "자녀가 있다고 입력하셨어요. 부모급여는 0세 월 100만원·1세 월 50만원, 아동수당은 2026년 9세 미만 월 10만~13만원(지역별)이에요. 자녀 나이로 해당 구간을 확인하세요." }
+        ? { s: "check", label: "자녀 나이", detail: (youngestChildAgeValue() != null
+            ? "막내 만 " + youngestChildAgeValue() + "세로 입력하셨어요. "
+            : "자녀가 있다고 입력하셨어요. ") +
+            "부모급여는 0세 월 100만원·1세 월 50만원, 아동수당은 2026년 9세 미만 월 10만~13만원(지역별)이에요." }
         : { s: "check", label: "자녀 나이", detail: "아직 자녀가 없으면 출산 후 대상이에요. 부모급여 0세 월 100만원·1세 월 50만원에 아동수당 월 10만~13만원(지역별)이 더해집니다." },
       { s: "info", label: "소득 기준·신청 기한", detail: "소득·재산 기준은 없어요. 출생일 포함 60일 안에 신청하면 태어난 달부터 소급해 받습니다." }],
       timing: "출생신고와 함께 신청하세요. 어린이집을 이용하면 부모급여 일부가 보육료 바우처로 바뀝니다.",
@@ -8492,10 +9030,18 @@
       link: { href: "https://nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40397&cntntsId=238977", text: "국세청 신청 안내 보기" } };
   }
   function evalSmeTax(d) {
+    var smeNote = state.smeSelf === "yes"
+      ? " 중소기업 재직 중으로 입력하셨어요."
+      : state.smeSelf === "no"
+        ? " 중소기업 재직이 아니라고 입력하셨어요. 배우자가 중소기업 청년이면 배우자 쪽으로 확인하세요."
+        : "";
+    var milNote = state.militaryService === "done"
+      ? " 군 복무 완료로 입력하셨어요. 복무 기간만큼 나이 기준이 늘어날 수 있어요."
+      : "";
     return { checks: [
       state.age <= 34
-        ? { s: "check", label: "나이·회사", detail: "만 " + state.age + "세예요. 근로계약 체결일 기준 만 15~34세이고 감면 대상 업종의 중소기업에 다녀야 해요. 회사 업종과 입사 시점 나이를 확인하세요." }
-        : { s: "check", label: "나이·회사", detail: "만 " + state.age + "세예요. 근로계약 체결일 나이 기준이라 입사 때 34세 이하였거나, 군 복무 기간(최대 6년)을 빼면 34세 이하인지 확인하세요." },
+        ? { s: state.smeSelf === "no" ? "check" : "check", label: "나이·회사", detail: "만 " + state.age + "세예요. 근로계약 체결일 기준 만 15~34세이고 감면 대상 업종의 중소기업에 다녀야 해요." + smeNote + milNote + " 회사 업종과 입사 시점 나이를 확인하세요." }
+        : { s: "check", label: "나이·회사", detail: "만 " + state.age + "세예요. 근로계약 체결일 나이 기준이라 입사 때 34세 이하였거나, 군 복무 기간(최대 6년)을 빼면 34세 이하인지 확인하세요." + smeNote + milNote },
       { s: "info", label: "감면 내용", detail: "청년은 취업일부터 근로소득세의 90%를 연 200만원 한도로 감면받아요 (현행 5년, 2027년부터 사업장 권역별 5·6·7·10년으로 확대되고 취업 기한은 2029년 12월 31일까지 연장됐어요. 권역 세부 지역은 확인 필요). 회사에 감면신청서를 내야 적용됩니다." }],
       timing: "회사 급여 담당에게 신청서를 내세요. 놓친 해의 경정청구 가능 여부는 국세청 안내로 확인하세요 (확인 필요).",
       note: "배우자도 중소기업 재직 청년이면 각자 신청할 수 있어요.",
@@ -8504,9 +9050,13 @@
 
   function evalNewbornTeuk(d) {
     var checks = [];
-    checks.push(state.children > 0
-      ? { s: "check", label: "2세 미만 자녀", detail: "자녀가 있다고 입력하셨어요. 공고일 현재 2세 미만(2세가 되는 날 포함) 자녀, 태아 포함이 대상이에요. 자녀 나이를 확인하세요." }
-      : { s: "check", label: "2세 미만 자녀", detail: "아직 자녀가 없으면 지금은 대상이 아니에요. 임신·출산 후 2세 미만 자녀가 있으면 혼인 기간과 상관없이 신청할 수 있어요." });
+    checks.push(hasChildUnder(2, false) === true
+      ? { s: "pass", label: "2세 미만 자녀", detail: state.hasFetus === "yes"
+          ? "태아가 있어 2세 미만 자녀 요건에 들어가요. 공고일 기준 임신 확인 서류를 준비하세요."
+          : "막내 만 " + youngestChildAgeValue() + "세로 2세 미만 자녀 요건에 들어가요." }
+      : hasChildUnder(2, false) === false
+        ? { s: "fail", label: "2세 미만 자녀", detail: "2세 미만 자녀(태아 포함)가 없다고 입력하셨어요. 임신·출산 후에는 혼인 기간과 상관없이 신청할 수 있어요." }
+        : { s: "check", label: "2세 미만 자녀", detail: "공고일 현재 2세 미만(2세가 되는 날 포함) 자녀, 태아 포함이 대상이에요. 막내 나이·출생연도나 태아 여부를 입력하면 바로 판정해요." });
     checks.push(housingCheck("무주택세대구성원"));
     checks.push(bankbookCheck("가입 6개월에 월 납입 6회 이상이 필요해요."));
     var size = Math.min(Math.max(d.household, 3), 6);
@@ -8531,46 +9081,46 @@
   var programs = [
     { id: "didimdol", category: "집 살 때 대출", name: "내집마련 디딤돌대출", benefit: "연 2.85~4.15% · 신혼 최대 3억 2,000만원", tint: "tint-blue",
       nowLabel: "지금 신청 가능", nowText: "기금e든든·수탁은행", applyPeriod: "상시",
-      keywords: "디딤돌 대출 주택구입 신혼 생애최초 집살때", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalDidimdol },
+      keywords: "디딤돌 대출 주택구입 신혼 생애최초 집살때", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M12 16.8v-4.2M14 13.8c-.5-.6-1.2-.9-2-.9-1.1 0-2 .6-2 1.4 0 1.9 4 1 4 2.6 0 .8-.9 1.4-2 1.4-.8 0-1.5-.3-2-.9"/></svg>', evalFn: evalDidimdol },
     { id: "newbornLoan", category: "집 살 때 대출", name: "신생아 특례대출", benefit: "구입 최대 4억원 · 전세 최대 2억 4,000만원", tint: "tint-peach",
       nowLabel: "지금 신청 가능", nowText: "기금e든든", applyPeriod: "출산 후 2년 이내",
-      keywords: "신생아 특례 디딤돌 버팀목 출산 대출", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalNewbornLoan },
+      keywords: "신생아 특례 디딤돌 버팀목 출산 대출", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M12 16.8v-4.2M14 13.8c-.5-.6-1.2-.9-2-.9-1.1 0-2 .6-2 1.4 0 1.9 4 1 4 2.6 0 .8-.9 1.4-2 1.4-.8 0-1.5-.3-2-.9"/></svg>', evalFn: evalNewbornLoan },
     { id: "bogeumjari", category: "집 살 때 대출", name: "보금자리론", benefit: "고정금리 · 최대 3억 6,000만원", tint: "tint-lav",
       nowLabel: "지금 신청 가능", nowText: "주택금융공사", applyPeriod: "상시",
-      keywords: "보금자리론 주택담보대출 고정금리 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalBogeumjari },
+      keywords: "보금자리론 주택담보대출 고정금리 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M12 16.8v-4.2M14 13.8c-.5-.6-1.2-.9-2-.9-1.1 0-2 .6-2 1.4 0 1.9 4 1 4 2.6 0 .8-.9 1.4-2 1.4-.8 0-1.5-.3-2-.9"/></svg>', evalFn: evalBogeumjari },
     { id: "youthButeom", category: "전세·월세", name: "청년 버팀목 전세대출", benefit: "연 2.2~3.3% · 최대 1억 5,000만원", tint: "tint-mint",
       nowLabel: "지금 신청 가능", nowText: "중소기업 우대 0.3%p", applyPeriod: "상시",
-      keywords: "청년 버팀목 전세 대출 중기청 중소기업 보증금", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalYouthButeom },
+      keywords: "청년 버팀목 전세 대출 중기청 중소기업 보증금", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.2 2.2"/></svg>', evalFn: evalYouthButeom },
     { id: "housingBenefit", category: "전세·월세", name: "주거급여", benefit: "기준임대료 상한 월세 지원", tint: "tint-peach",
       nowLabel: "지금 신청 가능", nowText: "복지로·행정복지센터", applyPeriod: "상시",
-      keywords: "주거급여 월세 임차급여 청년 분리 생활비", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalHousingBenefit },
+      keywords: "주거급여 월세 임차급여 청년 분리 생활비", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.2 2.2"/></svg>', evalFn: evalHousingBenefit },
     { id: "dreamAccount", category: "목돈·적금", name: "청년주택드림 청약통장", benefit: "최고 연 4.5% · 월 최대 100만원", tint: "tint-blue",
       nowLabel: "지금 신청 가능", nowText: "취급은행", applyPeriod: "상시 가입",
-      keywords: "청년주택드림 청약통장 적금 우대금리 목돈", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalDreamAccount },
+      keywords: "청년주택드림 청약통장 적금 우대금리 목돈", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>', evalFn: evalDreamAccount },
     { id: "marriageTax", category: "결혼·출산·육아", name: "혼인세액공제", benefit: "부부 각각 50만원 세액공제", tint: "tint-lav",
       nowLabel: "연말정산 때 신청", nowText: "2024~2026년 혼인신고분", applyPeriod: "혼인신고한 해 연말정산 (다음 해 1~2월)",
-      keywords: "혼인 결혼 세액공제 연말정산 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalMarriageTax },
+      keywords: "혼인 결혼 세액공제 연말정산 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>', evalFn: evalMarriageTax },
     { id: "infertility", category: "결혼·출산·육아", name: "난임시술비 지원", benefit: "소득 기준 없음 · 출산당 최대 25회", tint: "tint-mint",
       nowLabel: "시술 전 신청", nowText: "보건소 지원결정 먼저 받기", applyPeriod: "시술 시작 전",
-      keywords: "난임 시술비 체외수정 인공수정 보건소", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalInfertility },
+      keywords: "난임 시술비 체외수정 인공수정 보건소", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>', evalFn: evalInfertility },
     { id: "pregnancyCare", category: "결혼·출산·육아", name: "임신·출산 진료비", benefit: "태아 1명당 100만원 바우처", tint: "tint-peach",
       nowLabel: "임신 확인 후 신청", nowText: "국민행복카드 바우처", applyPeriod: "임신 확인 후",
-      keywords: "임신 출산 진료비 국민행복카드 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalPregnancyCare },
+      keywords: "임신 출산 진료비 국민행복카드 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>', evalFn: evalPregnancyCare },
     { id: "firstMeet", category: "결혼·출산·육아", name: "첫만남이용권", benefit: "첫째 200만원 · 둘째 이상 300만원", tint: "tint-blue",
       nowLabel: "출생신고 때 신청", nowText: "행복출산 원스톱", applyPeriod: "출생신고 때",
-      keywords: "첫만남이용권 출산 축하금 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalFirstMeet },
+      keywords: "첫만남이용권 출산 축하금 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>', evalFn: evalFirstMeet },
     { id: "parentChild", category: "결혼·출산·육아", name: "부모급여·아동수당", benefit: "0세 월 100만원 + 아동수당 월 10만~13만원", tint: "tint-lav",
       nowLabel: "출생신고 때 신청", nowText: "60일 안에 신청하면 소급", applyPeriod: "출생신고 때",
-      keywords: "부모급여 아동수당 육아 양육수당", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalParentChild },
+      keywords: "부모급여 아동수당 육아 양육수당", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>', evalFn: evalParentChild },
     { id: "kpass", category: "생활비·일", name: "K-패스 모두의카드", benefit: "청년 교통비 30% 환급", tint: "tint-mint",
       nowLabel: "지금 신청 가능", nowText: "카드 등록 후 월 15회 이상", applyPeriod: "상시 가입",
-      keywords: "K패스 모두의카드 교통비 환급 생활비 대중교통", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalKpass },
+      keywords: "K패스 모두의카드 교통비 환급 생활비 대중교통", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5M3.5 13h17"/></svg>', evalFn: evalKpass },
     { id: "eitc", category: "생활비·일", name: "근로·자녀장려금", benefit: "가구 유형별 최대 330만원", tint: "tint-peach",
       nowLabel: "신청 기간 확인", nowText: "근로소득만 있으면 반기신청 가능", applyPeriod: "정기 5월 · 반기 3월·9월",
-      keywords: "근로장려금 자녀장려금 생활비 국세청 홈택스", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalEitc },
+      keywords: "근로장려금 자녀장려금 생활비 국세청 홈택스", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5M3.5 13h17"/></svg>', evalFn: evalEitc },
     { id: "smeTax", category: "생활비·일", name: "중소기업 취업청년 소득세 감면", benefit: "소득세 90% 감면 · 연 200만원 한도", tint: "tint-blue",
       nowLabel: "회사에 신청", nowText: "감면신청서 제출",
-      keywords: "중소기업 취업청년 소득세 감면 연말정산", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalSmeTax },
+      keywords: "중소기업 취업청년 소득세 감면 연말정산", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5M3.5 13h17"/></svg>', evalFn: evalSmeTax },
     { id: "wolse", category: "전세·월세", name: "청년월세지원", benefit: "월 최대 20만원 × 최장 24개월", tint: "tint-peach",
       nowLabel: "다음 모집 · 공고 0건", nowText: "복지로", applyPeriod: "2027년 3월 접수 예정 (잠정)",
       keywords: "월세 청년 임대료 지원 자취",
@@ -8614,7 +9164,7 @@
     { id: "newbornTeuk", category: "청약", name: "신생아 특별공급", benefit: "2세 미만 자녀 · 뉴:홈 물량 20~35%", tint: "tint-peach",
       nowLabel: "뉴:홈 공고 때 신청", nowText: "일반공급 신생아 우선공급도 함께 확인",
       keywords: "청약 신생아 특별공급 특공 우선공급 뉴홈 출산",
-      icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+      icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>',
       evalFn: evalNewbornTeuk }
   ];
 
@@ -8774,6 +9324,11 @@
       applyStart: "2027.01.18", deadline: "2027.01.20", url: "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000534&pblancNo=2026000534" }
   ];
   notices = notices.concat(bunyangNotices);
+  /* 공고 금액 구조 (선택 필드, 만원 단위 숫자 또는 표시 문자열):
+     price 분양가 · deposit 보증금 · monthlyRent 월세 ·
+     contractAmount 예상 계약금. 값이 있는 공고만 카드에 금액 줄이
+     뜨고, 상세에서는 없는 항목도 "공고문 확인"으로 자리를 잡는다.
+     금액을 지어내지 않는다 — 확인된 값만 데이터에 넣는다. */
   /* ---------- 최근 3개월 마감 공고 (검색 전용, 2026.12.26 확인) ----------
      마감일 2026.09.26~12.26. 기관 목록 건수·달력에는 넣지 않고
      청약 검색과 통합 검색에서만 현재 공고 뒤에 마감 표시로 보여준다.
@@ -9498,6 +10053,66 @@
       '" aria-label="' + escapeHtml(label) + ' 용어 설명 보기">' +
       escapeHtml(label) + "</button>";
   }
+  /* ---------- 모션 공통 ----------
+     토글 패널은 높이+페이드로, 모달은 닫힘 애니메이션 뒤에
+     hidden으로 바꾼다. 모션 줄이기 환경에서는 즉시 바꾼다. */
+  var motionReduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function animatePanel(el, open) {
+    if (!el) return;
+    if (el._motionAnim) { el._motionAnim.cancel(); el._motionAnim = null; }
+    if (motionReduceQuery.matches || !el.animate) {
+      el.hidden = !open;
+      el.style.overflow = "";
+      return;
+    }
+    if (open) {
+      if (!el.hidden) return;
+      el.hidden = false;
+      var targetH = el.scrollHeight;
+      el.style.overflow = "hidden";
+      var openAnim = el.animate(
+        [{ height: "0px", opacity: 0 },
+         { height: targetH + "px", opacity: 1 }],
+        { duration: 220, easing: "cubic-bezier(.2, .8, .2, 1)" });
+      el._motionAnim = openAnim;
+      openAnim.onfinish = openAnim.oncancel = function () {
+        if (el._motionAnim === openAnim) el._motionAnim = null;
+        el.style.overflow = "";
+      };
+    } else {
+      if (el.hidden) return;
+      var startH = el.offsetHeight;
+      el.style.overflow = "hidden";
+      var closeAnim = el.animate(
+        [{ height: startH + "px", opacity: 1 },
+         { height: "0px", opacity: 0 }],
+        { duration: 200, easing: "cubic-bezier(.2, .8, .2, 1)" });
+      el._motionAnim = closeAnim;
+      closeAnim.onfinish = function () {
+        if (el._motionAnim === closeAnim) el._motionAnim = null;
+        el.hidden = true;
+        el.style.overflow = "";
+      };
+      closeAnim.oncancel = function () {
+        if (el._motionAnim === closeAnim) el._motionAnim = null;
+        el.style.overflow = "";
+      };
+    }
+  }
+  function closeBackdropAnimated(backdrop, done) {
+    if (!backdrop || backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    if (motionReduceQuery.matches) {
+      backdrop.hidden = true;
+      if (done) done();
+      return;
+    }
+    backdrop.classList.add("is-closing");
+    window.setTimeout(function () {
+      backdrop.classList.remove("is-closing");
+      backdrop.hidden = true;
+      if (done) done();
+    }, 200);
+  }
   var termReturnFocus = null;
   function openTermPopup(key, trigger) {
     var def = TERM_DEFS[key];
@@ -9506,18 +10121,22 @@
     document.getElementById("termPopupKind").textContent = def.kind;
     document.getElementById("termPopupTitle").textContent = def.name;
     document.getElementById("termPopupBody").textContent = def.body;
-    document.getElementById("termBackdrop").hidden = false;
+    var termBackdrop = document.getElementById("termBackdrop");
+    termBackdrop.classList.remove("is-closing");
+    termBackdrop.hidden = false;
     document.getElementById("termPopupClose").focus();
   }
   function closeTermPopup() {
     var backdrop = document.getElementById("termBackdrop");
-    if (backdrop.hidden) return;
-    backdrop.hidden = true;
-    if (termReturnFocus && termReturnFocus.focus) {
-      try { termReturnFocus.focus({ preventScroll: true }); }
-      catch (e) { termReturnFocus.focus(); }
-    }
+    if (backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    var returnFocus = termReturnFocus;
     termReturnFocus = null;
+    closeBackdropAnimated(backdrop, function () {
+      if (returnFocus && returnFocus.focus) {
+        try { returnFocus.focus({ preventScroll: true }); }
+        catch (e) { returnFocus.focus(); }
+      }
+    });
   }
   var SHARE_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7 4.5-4 4.5 4"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>';
   function noticeShareBtnHtml(n, withLabel) {
@@ -9530,6 +10149,97 @@
     return '<button type="button" class="card-share-btn" data-share-policy="' +
       escapeHtml(id) + '" aria-label="' + escapeHtml(name) + ' 공유하기" title="이 정책 공유하기">' +
       SHARE_ICON_SVG + "<span>공유</span></button>";
+  }
+  function moneyValueText(v) {
+    if (v == null || v === "") return null;
+    if (typeof v === "number") return fmtMan(v);
+    return String(v);
+  }
+  function noticeMoneyItems(n) {
+    var sale = /분양/.test(n.type || "");
+    var defs = sale
+      ? [["분양가", n.price], ["예상 계약금", n.contractAmount],
+         ["보증금", n.deposit], ["월세", n.monthlyRent]]
+      : [["보증금", n.deposit], ["월세", n.monthlyRent],
+         ["분양가", n.price], ["예상 계약금", n.contractAmount]];
+    return defs.map(function (d) {
+      return { label: d[0], value: moneyValueText(d[1]) };
+    });
+  }
+  function noticeMoneyHtml(n) {
+    var items = noticeMoneyItems(n).filter(function (x) { return x.value; });
+    if (!items.length) return "";
+    return '<span class="n-money">' + items.map(function (x) {
+      return "<span>" + x.label + " <b>" + escapeHtml(x.value) + "</b></span>";
+    }).join("") + "</span>";
+  }
+  function noticeMoneyDetailHtml(n) {
+    var items = noticeMoneyItems(n);
+    /* 분양은 분양가·계약금, 임대는 보증금·월세를 기본으로 보여주고
+       나머지 항목은 값이 있을 때만 덧붙인다 */
+    var primary = items.slice(0, 2);
+    var extra = items.slice(2).filter(function (x) { return x.value; });
+    var cells = primary.concat(extra).map(function (x) {
+      return '<div class="detail-cell"><span class="d-label">' + x.label + "</span>" +
+        '<span class="d-value">' + (x.value ? escapeHtml(x.value) : "공고문 확인") + "</span>" +
+        (x.value ? "" : '<span class="d-sub">금액 정보 없음</span>') + "</div>";
+    }).join("");
+    return '<div class="detail-money"><h4>자금 정보</h4>' +
+      '<div class="detail-grid">' + cells + "</div>" +
+      '<p class="detail-money-note">금액은 단지·평형·소득 구간마다 달라요. ' +
+      "표시되지 않은 금액은 공식 공고문에서 확인하세요.</p></div>";
+  }
+  /* 관심 공고 캘린더 추가: 접수 시작~마감을 종일 일정 .ics로 내려받는다 */
+  function icsDateText(dateText, addDays) {
+    var m = String(dateText || "").match(/(\d{4})\.(\d{2})\.(\d{2})/);
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + (addDays || 0)));
+    function pad(v) { return (v < 10 ? "0" : "") + v; }
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
+  }
+  function downloadNoticeCalendar(n) {
+    var start = icsDateText(n.applyStart || n.deadline, 0);
+    var end = icsDateText(n.deadline || n.applyStart, 1);
+    if (!start || !end) {
+      showShareToast("일정 날짜가 없어 캘린더에 넣을 수 없어요");
+      return;
+    }
+    function esc(t) {
+      return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+        .replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    }
+    var money = noticeMoneyItems(n).filter(function (x) { return x.value; })
+      .map(function (x) { return x.label + " " + x.value; }).join(" · ");
+    var desc = [n.agency + " " + n.type, n.region, money,
+      "공식 공고문: " + n.url].filter(Boolean).join("\n");
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0",
+      "PRODID:-//cheongyakhannune//notice//KO", "BEGIN:VEVENT",
+      "UID:" + esc(n.url) + "@cheongyakhannune.kr",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z",
+      "DTSTART;VALUE=DATE:" + start,
+      "DTEND;VALUE=DATE:" + end,
+      "SUMMARY:" + esc("[청약 마감] " + n.title),
+      "DESCRIPTION:" + esc(desc),
+      "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY",
+      "DESCRIPTION:" + esc("내일 청약 접수 마감: " + n.title),
+      "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cheongyak-notice.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showShareToast("캘린더 파일을 내려받았어요");
+  }
+  function noticeCalendarBtnHtml(n, withLabel) {
+    return '<button type="button" class="' +
+      (withLabel ? "detail-fav detail-cal" : "notice-cal-btn") +
+      '" data-calendar-notice="' + escapeHtml(noticeId(n)) +
+      '" aria-label="' + escapeHtml(n.title) + ' 캘린더에 추가" ' +
+      'title="접수 일정을 캘린더에 추가">📅' +
+      (withLabel ? " 캘린더에 추가" : "<span>캘린더</span>") + "</button>";
   }
   function noticeTags(n) {
     var tags = [];
@@ -9647,7 +10357,11 @@
         agency: n.agency, type: n.type, target: n.target, title: n.title,
         region: n.region, status: n.status, meta: n.meta, url: n.url,
         closed: !!n.closed, deadline: n.deadline || null,
-        applyStart: n.applyStart || null, posted: postedDate(n)
+        applyStart: n.applyStart || null, posted: postedDate(n),
+        price: n.price != null ? n.price : null,
+        deposit: n.deposit != null ? n.deposit : null,
+        monthlyRent: n.monthlyRent != null ? n.monthlyRent : null,
+        contractAmount: n.contractAmount != null ? n.contractAmount : null
       });
     }
     persistFavorites();
@@ -9920,17 +10634,20 @@
       '<div class="detail-eligibility"><strong>자격 요약</strong> · ' +
         escapeHtml(basisText[n.target] || "공고별 기준 확인 필요") + "<br />" +
         eligibility + "</div>" +
+      noticeMoneyDetailHtml(n) +
       (n.meta ? '<p class="detail-meta">' + noticeMetaHtml(n) + "</p>" : "") +
       '<div class="detail-actions">' +
         '<button type="button" class="detail-fav" data-fav-id="' + escapeHtml(noticeId(n)) +
           '" aria-pressed="' + isSavedNotice(n) + '">' +
           (isSavedNotice(n) ? "★ 관심 저장됨" : "☆ 관심 공고 저장") + "</button>" +
+        noticeCalendarBtnHtml(n, true) +
         '<button type="button" class="detail-fav detail-share" data-share-notice="' +
           escapeHtml(noticeId(n)) + '">이 공고 공유하기</button>' +
         '<a class="detail-official" href="' + escapeHtml(n.url) +
           '" target="_blank" rel="noopener">공식 공고문 보기 ↗</a>' +
       "</div>";
     var backdrop = document.getElementById("noticeDetailBackdrop");
+    backdrop.classList.remove("is-closing");
     backdrop.hidden = false;
     lockDetailScroll();
     var setBtn = document.getElementById("detailSetCondition");
@@ -9942,15 +10659,17 @@
   }
   function closeNoticeDetail() {
     var backdrop = document.getElementById("noticeDetailBackdrop");
-    if (backdrop.hidden) return;
-    backdrop.hidden = true;
-    unlockDetailScroll();
-    clearSelectedNotice();
-    if (detailReturnFocus && detailReturnFocus.focus) {
-      try { detailReturnFocus.focus({ preventScroll: true }); }
-      catch (e) { detailReturnFocus.focus(); }
-    }
+    if (backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    var returnFocus = detailReturnFocus;
     detailReturnFocus = null;
+    closeBackdropAnimated(backdrop, function () {
+      unlockDetailScroll();
+      clearSelectedNotice();
+      if (returnFocus && returnFocus.focus) {
+        try { returnFocus.focus({ preventScroll: true }); }
+        catch (e) { returnFocus.focus(); }
+      }
+    });
   }
   /* 터치 탭으로 요약을 연 직후 뒤따라오는 합성 click이
      배경·닫기 버튼에 닿아 바로 닫아버리지 않게 잠깐 무시한다 */
@@ -9985,7 +10704,7 @@
   document.addEventListener("pointerdown", function (e) {
     detailTap = null;
     if (e.pointerType === "mouse" || !e.isPrimary) return;
-    if (e.target.closest && e.target.closest("[data-fav-id]")) return;
+    if (e.target.closest && e.target.closest("[data-fav-id], [data-calendar-notice], [data-share-notice]")) return;
     var detail = e.target.closest ? e.target.closest("[data-notice-detail]") : null;
     if (!detail) return;
     detailTap = {
@@ -10011,6 +10730,14 @@
       e.preventDefault();
       e.stopPropagation();
       openTermPopup(termBtn.getAttribute("data-term"), termBtn);
+      return;
+    }
+    var calNoticeBtn = e.target.closest ? e.target.closest("[data-calendar-notice]") : null;
+    if (calNoticeBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      var cn = findNoticeById(calNoticeBtn.getAttribute("data-calendar-notice"));
+      if (cn) downloadNoticeCalendar(cn);
       return;
     }
     var shareNoticeBtn = e.target.closest ? e.target.closest("[data-share-notice]") : null;
@@ -10163,16 +10890,16 @@
     /* 본래 그림자를 담아 강조 그림자 아래 겹으로 유지 (끝에 툭 돌아오지 않게) */
     /* 강조 색은 그 항목이 속한 카테고리 색으로 (전세·월세는 초록 등) */
     var catRgb = "";
-    var catMap = { "집 살 때 대출": "0, 78, 162", "전세·월세": "6, 112, 60",
-      "목돈·적금": "87, 65, 156", "결혼·출산·육아": "178, 94, 9",
-      "생활비·일": "146, 110, 0", "청약": "173, 84, 15" };
+    var catMap = { "집 살 때 대출": "47, 94, 168", "전세·월세": "42, 123, 118",
+      "목돈·적금": "71, 82, 158", "결혼·출산·육아": "168, 74, 101",
+      "생활비·일": "154, 99, 36", "청약": "47, 94, 168" };
     if (el.getAttribute && catMap[el.getAttribute("data-cat")]) {
       catRgb = catMap[el.getAttribute("data-cat")];
     } else {
       var tintEl = el.closest ? el.closest(".tint-blue, .tint-mint, .tint-lav, .tint-peach, .tint-yellow") : null;
       if (tintEl) catRgb = window.getComputedStyle(tintEl).getPropertyValue("--cat-rgb").trim();
-      else if (el.classList && el.classList.contains("is-rent")) catRgb = "173, 31, 58";
-      else if (el.classList && el.classList.contains("is-sale")) catRgb = "192, 106, 30";
+      else if (el.classList && el.classList.contains("is-rent")) catRgb = "47, 94, 168";
+      else if (el.classList && el.classList.contains("is-sale")) catRgb = "217, 95, 67";
     }
     if (catRgb) el.style.setProperty("--flash-rgb", catRgb);
     var baseShadow = window.getComputedStyle(el).boxShadow;
@@ -10363,6 +11090,8 @@
       '<span><span class="n-type">' + n.agency + " " + termTypeHtml(n) + '</span> · ' + n.region + '</span>' +
       '<span><span class="n-status' + (n.closed ? " closed" : "") + '">● ' + n.status + '</span> · ' + noticeMetaHtml(n) + '</span>' +
       '<span class="n-basis"><b>' + (conditionSet ? "내 조건" : "판정 기준") + '</b> · ' + basisText[n.target] + '</span>' +
+      noticeMoneyHtml(n) +
+      (isSavedNotice(n) ? '<span class="n-cal-row">' + noticeCalendarBtnHtml(n, false) + '</span>' : "") +
       '</span></div>';
   }
   function countBy(list, s) {
@@ -10408,8 +11137,20 @@
           : "<span>확인해볼 공고</span> <span class=\"mine-count\">" + check + "건</span>";
     });
     if (!explorer.mode) {
-      box.hidden = true; box.innerHTML = "";
-      box.classList.remove("is-rent", "is-sale");
+      if (!box.hidden && box.innerHTML) {
+        /* 닫힐 때도 짧게 접히며 사라진다 */
+        var closingBox = box;
+        animatePanel(closingBox, false);
+        window.setTimeout(function () {
+          if (!explorer.mode) {
+            closingBox.innerHTML = "";
+            closingBox.classList.remove("is-rent", "is-sale");
+          }
+        }, motionReduceQuery.matches ? 0 : 210);
+      } else {
+        box.hidden = true; box.innerHTML = "";
+        box.classList.remove("is-rent", "is-sale");
+      }
       return;
     }
     /* 펼침 패널은 누른 카드가 속한 영역 바로 아래에 연다:
@@ -10431,6 +11172,7 @@
     box.classList.toggle("is-sale",
       explorer.mode !== "search" && explorer.mode !== "saved" &&
       explorer.agency === "청약홈");
+    var explorerWasHidden = box.hidden;
     box.hidden = false;
     var html = "";
     if (explorer.mode === "agency") {
@@ -10548,6 +11290,7 @@
       }
     }
     box.innerHTML = html + explorerFoot();
+    if (explorerWasHidden) { box.hidden = true; animatePanel(box, true); }
     var back = document.getElementById("explorerBack");
     if (back) back.addEventListener("click", function () {
       if (explorer.mode === "type" && explorer.agency !== "청약홈") { explorer.mode = "agency"; explorer.type = null; }
@@ -10596,6 +11339,14 @@
     "집 살 때 대출": "tint-blue", "전세·월세": "tint-mint", "목돈·적금": "tint-lav",
     "결혼·출산·육아": "tint-peach", "생활비·일": "tint-yellow"
   };
+  /* 카테고리마다 다른 아이콘으로 한눈에 구분한다 (체크 하나로 통일하지 않는다) */
+  var policyCatIcons = {
+    "집 살 때 대출": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/><path d="M12 16.8v-4.2M14 13.8c-.5-.6-1.2-.9-2-.9-1.1 0-2 .6-2 1.4 0 1.9 4 1 4 2.6 0 .8-.9 1.4-2 1.4-.8 0-1.5-.3-2-.9"/></svg>',
+    "전세·월세": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.2 2.2"/></svg>',
+    "목돈·적금": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>',
+    "결혼·출산·육아": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>',
+    "생활비·일": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5M3.5 13h17"/></svg>'
+  };
   function render() {
     persistCondition(); /* 입력한 조건은 이 브라우저에 저장해 다시 열어도 유지 */
     /* 지역 세부 정책 스크립트도 같은 내 조건으로 자격을 판정하게 공유한다 */
@@ -10634,6 +11385,7 @@
       var card =
         '<button type="button" class="policy-cat-toggle ' + (policyCatTints[cat] || "tint-blue") + '" data-policy-cat="' + cat + '"' +
         ' aria-expanded="' + isOpen + '" aria-controls="policyCatBody' + catIdx + '">' +
+        '<span class="cat-icon" aria-hidden="true">' + (policyCatIcons[cat] || "") + '</span>' +
         '<span class="cat-title">' + cat + '</span>' +
         '<span class="cat-badges">' + badges + '</span>' +
         '<span class="cat-names">' + names + '</span>' +
@@ -10763,7 +11515,13 @@
     derivedBox.innerHTML =
       (conditionSet ? "지금 조건: " : "예시 조건: ") + "<b>" + maritalText + "</b> · " + d.household + "인 가구" + (d.dual ? " · 맞벌이" : "") + "<br />" +
       (d.couple ? "부부합산 연소득 <b>" + fmtMan(d.incomeSum) + "</b> (" + fmtManMonth(d.incomeSum * 10000 / 12) + ")<br />" : "연소득 <b>" + fmtMan(d.incomeSum) + "</b><br />") +
-      "순자산 <b>" + fmtMan(state.assets) + "</b> 기준입니다. 자산 산정 방식은 제도마다 다릅니다.";
+      "순자산 <b>" + fmtMan(state.assets) + "</b> 기준입니다. 자산 산정 방식은 제도마다 다릅니다." +
+      (state.assetMode === "detail"
+        ? "<br />자동차 " + fmtMan(state.carValue) + " · 부동산 " +
+          fmtMan(state.propertyValue) + " · 부채 " + fmtMan(state.debtAmount) +
+          "로 나눠 입력했어요."
+        : "") +
+      (d.residencePlace ? "<br />거주지 <b>" + escapeHtml(d.residencePlace) + "</b> 기준입니다." : "");
 
     /* 청약 가점 추정 (민영 일반공급 가점제, 84점 만점) */
     var nohouseScore = 0;
@@ -10780,8 +11538,20 @@
       "점 · 부양가족 " + dependentScore + "점 · 청약통장 " + bankbookScore + "점). 민영 일반공급 가점제 기준 참고값입니다.";
 
     updateCondSummaries(d);
-    assetsHint.textContent = "예금·주식·차·보증금에서 빚을 뺀 대략적인 금액이면 됩니다.";
-    document.getElementById("bankbookHint").textContent = "가입 " + bankbookText() + " · 특별공급은 대부분 6개월부터 신청할 수 있습니다.";
+    assetsHint.textContent = state.assetMode === "detail"
+      ? "아래 나눠 입력한 합계가 순자산에 자동으로 반영됩니다."
+      : "예금·주식·차·보증금에서 빚을 뺀 대략적인 금액이면 됩니다.";
+    var assetBox = document.getElementById("assetDetailBox");
+    if (assetBox) assetBox.hidden = state.assetMode !== "detail";
+    var assetTotal = document.getElementById("assetDetailTotal");
+    if (assetTotal) {
+      assetTotal.innerHTML = "금융자산 + 자동차 + 부동산 − 부채 = 순자산 <b>" +
+        fmtMan(assetDetailNet()) + "</b>";
+    }
+    document.getElementById("bankbookHint").textContent = "가입 " + bankbookText() +
+      (state.bankbookPayments >= 0 ? " · 납입 " + state.bankbookPayments + "회" : "") +
+      (state.bankbookRecognized >= 0 ? " · 인정금액 " + fmtMan(state.bankbookRecognized) : "") +
+      " · 특별공급은 대부분 6개월부터 신청할 수 있습니다.";
 
     applySearch();
     bindGoto();
@@ -10824,7 +11594,7 @@
       var isOpen = card.id === "card-" + openId;
       card.classList.toggle("open", isOpen);
       var detail = card.querySelector(".result-detail");
-      if (detail) detail.hidden = !isOpen;
+      if (detail) animatePanel(detail, isOpen);
       var btn = card.querySelector(".detail-btn");
       if (btn) {
         btn.setAttribute("aria-expanded", String(isOpen));
@@ -10926,7 +11696,7 @@
       var head = g.querySelector(".cond-group-head");
       head.setAttribute("aria-expanded", String(open));
       head.querySelector(".cond-toggle-label").textContent = open ? "접기" : "바꾸기";
-      g.querySelector(".cond-group-body").hidden = !open;
+      animatePanel(g.querySelector(".cond-group-body"), open);
     });
   }
   function updateCondSummaries(d) {
@@ -10934,7 +11704,9 @@
       : state.marital === "soon" ? "결혼 예정" : "기혼 " + state.marriageYears + "년차";
     var children = state.children === 0 ? "자녀 없음" : "자녀 " + state.children + (state.children >= 2 ? "명 이상" : "명");
     document.getElementById("condSummaryBasic").textContent =
-      "만 " + state.age + "세 · " + marital + " · " + children;
+      "만 " + state.age + "세 · " + marital + " · " + children +
+      (state.hasFetus === "yes" ? " · 태아 있음" : "") +
+      (d.residencePlace ? " · " + d.residencePlace : "");
     var housing = state.housing === "none" ? "무주택"
       : state.housing === "bunyang" ? "분양권·입주권 보유" : "주택 보유";
     var residence = { wolse: "월세", jeonse: "전세", own: "자가", parents: "부모님과 동거" }[state.residence] || "";
@@ -10942,7 +11714,10 @@
       (d.couple ? "부부합산 연 " : "연 ") + fmtMan(d.incomeSum) +
       " · 순자산 " + fmtMan(state.assets) + " · " + housing + " · " + residence;
     document.getElementById("condSummaryCheongyak").textContent =
-      "통장 " + bankbookText() + " · 무주택 " + state.nohouseYears + "년 · " +
+      "통장 " + bankbookText() +
+      (state.bankbookPayments >= 0 ? " · 납입 " + state.bankbookPayments + "회" : "") +
+      (state.bankbookRecognized >= 0 ? " · 인정 " + fmtMan(state.bankbookRecognized) : "") +
+      " · 무주택 " + state.nohouseYears + "년 · " +
       (state.history === "none" ? "소유 이력 없음" : "소유한 적 있음") + " · " +
       (state.tax5 === "yes" ? "소득세 5년 이상" : "소득세 5년 미만");
   }
@@ -11130,7 +11905,7 @@
      열리면 청약 제목 바로 아래에 펼쳐진다 */
   var calendarSection = document.getElementById("calendarSection");
   function setCalendarOpen(open) {
-    calendarSection.hidden = !open;
+    animatePanel(calendarSection, open);
     document.getElementById("menuCalendarItem")
       .setAttribute("aria-expanded", String(open));
     if (open) renderCalendar();
@@ -11154,7 +11929,7 @@
   var glossaryEntry = document.getElementById("glossaryEntry");
   glossaryEntry.addEventListener("click", function () {
     var willOpen = glossarySection.hidden;
-    glossarySection.hidden = !willOpen;
+    animatePanel(glossarySection, willOpen);
     glossaryEntry.setAttribute("aria-expanded", String(willOpen));
     glossaryEntry.querySelector("span").textContent = willOpen ? "청약 용어 접기" : "청약 용어 설명";
     if (willOpen) revealStart(glossarySection.querySelector(".glossary") || glossarySection);
@@ -11244,7 +12019,10 @@
     var bar = view.querySelector(".start-steps");
     if (!bar) return;
     var nextLabel = bar.querySelector('[data-cond-step-go="2"] .step-label');
-    if (nextLabel) nextLabel.textContent = "기관 둘러보기";
+    if (nextLabel) {
+      nextLabel.textContent = origin === "policy" ? "정책 둘러보기"
+        : origin === "cheongyak" ? "기관 둘러보기" : "공고·정책 둘러보기";
+    }
     Array.prototype.forEach.call(bar.children, function (li, i) {
       li.classList.toggle("is-current", i === 1);
       li.classList.toggle("is-done", i === 0 && origin !== "home");
@@ -11839,7 +12617,7 @@
     toggle.setAttribute("aria-expanded", String(open));
     toggle.classList.toggle("is-open", open);
     var body = document.getElementById(toggle.getAttribute("aria-controls"));
-    if (body) body.hidden = !open;
+    if (body) animatePanel(body, open);
     var label = toggle.querySelector(".cat-expand-label");
     if (label) label.textContent = open ? "접기" : "펼쳐보기";
   }
@@ -12099,6 +12877,11 @@
         conditionSet = true;
         var v = chip.getAttribute("data-value");
         state[key] = key === "children" ? Number(v) : v;
+        if (key === "assetMode" && v === "detail" &&
+            !state.financialAssets && !state.carValue &&
+            !state.propertyValue && !state.debtAmount) {
+          state.financialAssets = state.assets;
+        }
         syncInputs();
         render();
       });
@@ -12129,7 +12912,79 @@
     });
     document.getElementById("marriageYearsField").classList.toggle("disabled", state.marital !== "married");
     document.getElementById("incomeSpouseField").classList.toggle("disabled", state.marital === "single");
+    var sido = document.getElementById("residenceSido");
+    if (sido) sido.value = state.residenceSido || "";
+    var sigungu = document.getElementById("residenceSigungu");
+    if (sigungu && document.activeElement !== sigungu) {
+      sigungu.value = state.residenceSigungu || "";
+    }
+    [["youngestChildAgeNum", state.youngestChildAge],
+     ["childBirthYearNum", state.childBirthYear],
+     ["bankbookPaymentsNum", state.bankbookPayments],
+     ["bankbookRecognizedNum", state.bankbookRecognized]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && document.activeElement !== el) {
+        el.value = pair[1] >= 0 && pair[1] !== 0 ? pair[1] : (pair[0] === "childBirthYearNum" && pair[1] > 0 ? pair[1] : "");
+        if (pair[1] === 0 && pair[0] !== "childBirthYearNum") el.value = "0";
+        if (pair[1] < 0) el.value = "";
+      }
+    });
+    [["financialAssetsNum", state.financialAssets],
+     ["carValueNum", state.carValue],
+     ["propertyValueNum", state.propertyValue],
+     ["debtAmountNum", state.debtAmount]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && document.activeElement !== el) el.value = pair[1] || 0;
+    });
   }
+  /* 확장 입력 연결: 거주지·자녀 상세·자산 분리·통장 납입 */
+  (function bindExpandedConditionInputs() {
+    function markSet() { conditionSet = true; }
+    var sido = document.getElementById("residenceSido");
+    if (sido) sido.addEventListener("change", function () {
+      markSet(); state.residenceSido = sido.value; render();
+    });
+    var sigungu = document.getElementById("residenceSigungu");
+    if (sigungu) sigungu.addEventListener("input", function () {
+      markSet();
+      state.residenceSigungu = sigungu.value.slice(0, 30);
+      render();
+    });
+    [["youngestChildAgeNum", "youngestChildAge", -1],
+     ["childBirthYearNum", "childBirthYear", 0],
+     ["bankbookPaymentsNum", "bankbookPayments", -1],
+     ["bankbookRecognizedNum", "bankbookRecognized", -1]].forEach(function (cfg) {
+      var el = document.getElementById(cfg[0]);
+      if (!el) return;
+      el.addEventListener("input", function () {
+        markSet();
+        var v = el.value === "" ? cfg[2] : Number(el.value);
+        if (isNaN(v) || v < 0) v = cfg[2];
+        state[cfg[1]] = v;
+        render();
+      });
+    });
+    [["financialAssetsNum", "financialAssets"],
+     ["carValueNum", "carValue"],
+     ["propertyValueNum", "propertyValue"],
+     ["debtAmountNum", "debtAmount"]].forEach(function (cfg) {
+      var el = document.getElementById(cfg[0]);
+      if (!el) return;
+      el.addEventListener("input", function () {
+        markSet();
+        var v = Number(el.value);
+        state[cfg[1]] = isNaN(v) || v < 0 ? 0 : v;
+        state.assets = assetDetailNet();
+        var assetsNum = document.getElementById("assetsNum");
+        var assetsRange = document.getElementById("assetsRange");
+        if (assetsNum) assetsNum.value = state.assets;
+        if (assetsRange) {
+          assetsRange.value = Math.min(state.assets, Number(assetsRange.max));
+        }
+        render();
+      });
+    });
+  })();
 
   document.getElementById("searchForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -12451,7 +13306,7 @@
   if (!mapBox || !box) return;
   /* ---------- 세부 정책 자격 검증 (2번 내 조건 기준) ----------
      가능/불가능을 먼저 보여주고, 항목별 이유는 상세 버튼 뒤에 둔다.
-     거주 지역·보증금·대출처럼 내 조건에 없는 값은 판정을 뒤집지 않고
+     보증금·대출처럼 내 조건에 없는 값은 판정을 뒤집지 않고
      상세에 확인 항목으로 남긴다. */
   var conditionSnapshot = null;
   function readConditionSnapshot(detail) {
@@ -12527,7 +13382,32 @@
       else push("fail", "거주 형태", (st.residence === "jeonse" ? "전세" : "자가") + " 거주로 입력하셨어요. 월세 지원 대상이 아니에요.");
     }
     function regionInfo(place) {
-      push("info", "거주 지역", place + " 거주·소재 조건이 있어요. 내 조건에는 거주 지역이 없어 판정에 넣지 않았으니, 신청 전에 확인하세요.");
+      var sido = st.residenceSido || "";
+      var sigungu = st.residenceSigungu || "";
+      var placeSido = { "서울": "서울특별시", "경기도": "경기도",
+        "경기": "경기도", "인천": "인천광역시", "수원시": "경기도" }[place] || place;
+      if (!sido && !sigungu) {
+        push("info", "거주 지역", place + " 거주·소재 조건이 있어요. 내 조건에 거주지를 입력하면 판정에 넣어요. 신청 전에 확인하세요.");
+        return;
+      }
+      if (place === "수원시") {
+        if (sigungu.indexOf("수원") !== -1) {
+          push("pass", "거주 지역", "수원시 거주로 입력하셨어요. 거주 기간 등 세부 조건은 공식 공고에서 확인하세요.");
+        } else if (sido === "경기도" && !sigungu) {
+          push("check", "거주 지역", "경기도 거주로 입력하셨어요. 수원시 거주인지 시·군·구를 입력해 확인하세요.");
+        } else {
+          push("fail", "거주 지역", (sido + " " + sigungu).trim() + " 거주로 입력하셨어요. 수원시 거주 대상이라 어려워요.");
+        }
+        return;
+      }
+      if (sido === placeSido) {
+        push("pass", "거주 지역", sido + (sigungu ? " " + sigungu : "") +
+          " 거주로 입력하셨어요. 거주 기간 등 세부 조건은 공식 공고에서 확인하세요.");
+      } else if (sido) {
+        push("fail", "거주 지역", sido + " 거주로 입력하셨어요. " + place + " 거주 대상이라 어려워요.");
+      } else {
+        push("check", "거주 지역", place + " 거주 조건이 있어요. 시·도를 입력하면 판정에 넣어요.");
+      }
     }
 
     switch (x.name) {
@@ -12653,7 +13533,7 @@
             '<div class="check-body"><div class="check-label">' + c.label + '</div>' +
             '<div class="check-detail">' + c.detail + '</div></div></li>';
         }).join("") + '</ul>' +
-        '<p class="rc-detail-note">내 조건 기준 참고 판정이에요. 거주 지역·보증금·대출처럼 입력하지 않은 조건은 공식 공고에서 확인하세요.</p>';
+        '<p class="rc-detail-note">내 조건 기준 참고 판정이에요. 보증금·대출처럼 입력하지 않은 조건은 공식 공고에서 확인하세요.</p>';
     }
     return '<article class="region-card has-verdict"><div class="rc-head">' + verdict + '<h4>' + x.name + '</h4></div>' +
       '<p class="rc-benefit">' + x.benefit + '</p>' +
@@ -12688,7 +13568,7 @@
         var panel = document.getElementById(btn.getAttribute("aria-controls"));
         var open = panel.hidden;
         openRegionDetails[key] = open;
-        panel.hidden = !open;
+        animatePanel(panel, open);
         btn.setAttribute("aria-expanded", String(open));
         btn.textContent = open ? "접기" : "상세";
       });
