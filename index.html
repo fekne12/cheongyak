@@ -4612,7 +4612,7 @@
   .region-side .region-card .rc-who { grid-area: who; margin: 0; }
   .region-side .region-card .rc-when { grid-area: when; margin: 0; line-height: 1.5; }
   .region-side .region-card a { grid-area: link; padding: 8px 13px; white-space: nowrap; }
-  /* 세부 정책 자격 검증: 된다/안 된다를 먼저, 이유는 상세 버튼 뒤에 */
+  /* 세부 정책 자격 검증: 된다/불가능을 먼저, 이유는 상세 버튼 뒤에 */
   .region-condition-note {
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     margin: 0; padding: 12px 18px; font-size: 13.5px; line-height: 1.55;
@@ -4632,7 +4632,7 @@
     display: inline-flex; align-items: center; border: 1.5px solid; border-radius: 999px;
     padding: 5px 11px; font-size: 12.5px; font-weight: 850; line-height: 1.25; white-space: nowrap;
   }
-  .rc-head h4 { margin-top: 7px; }
+  .rc-head h4 { margin-top: 13px; }
   .rc-actions { grid-area: actions; display: flex; flex-direction: column; gap: 7px; align-items: stretch; }
   .rc-actions a { text-align: center; }
   .rc-detail-btn {
@@ -9600,7 +9600,7 @@
   var box = document.getElementById("regionCards");
   if (!mapBox || !box) return;
   /* ---------- 세부 정책 자격 검증 (2번 내 조건 기준) ----------
-     된다/안 된다를 먼저 보여주고, 항목별 이유는 상세 버튼 뒤에 둔다.
+     된다/불가능을 먼저 보여주고, 항목별 이유는 상세 버튼 뒤에 둔다.
      거주 지역·보증금·대출처럼 내 조건에 없는 값은 판정을 뒤집지 않고
      상세에 확인 항목으로 남긴다. */
   var conditionSnapshot = null;
@@ -9787,11 +9787,11 @@
     var verdict, detailBody;
     if (!conditionSnapshot.conditionSet) {
       verdict = '<span class="rc-verdict pill-pending">조건 입력 전</span>';
-      detailBody = '<div class="rc-condition-guide"><span>내 조건을 입력하면 이 정책이 <b>된다 / 안 된다</b>로 표시돼요.</span>' +
+      detailBody = '<div class="rc-condition-guide"><span>내 조건을 입력하면 이 정책이 <b>된다 / 불가능</b>으로 표시돼요.</span>' +
         '<button type="button" data-region-condition>내 조건 입력하기</button></div>';
     } else {
       var result = evaluateRegionPolicy(x, context);
-      var verdictText = { ok: "된다", check: "확인 필요", no: "안 된다" }[result.status];
+      var verdictText = { ok: "된다", check: "확인 필요", no: "불가능" }[result.status];
       var summary = result.status === "ok" ? "내 조건으로는 신청할 수 있어 보여요."
         : result.status === "check" ? "내 조건으로는 확인이 더 필요해요."
         : "내 조건으로는 신청이 어려워 보여요.";
@@ -9853,8 +9853,8 @@
     var html = lastCardsRender();
     if (html.indexOf("has-verdict") !== -1) {
       var note = conditionSnapshot.conditionSet
-        ? '<p class="region-condition-note"><span><b>내 조건</b>으로 판정했어요. 정책마다 <b>된다 / 안 된다</b>를 먼저 보고, 이유는 상세에서 확인하세요.</span></p>'
-        : '<p class="region-condition-note"><span>아직 내 조건이 없어요. 입력하면 정책마다 <b>된다 / 안 된다</b>가 표시돼요.</span>' +
+        ? '<p class="region-condition-note"><span><b>내 조건</b>으로 판정했어요. 정책마다 <b>된다 / 불가능</b>을 먼저 보고, 이유는 상세에서 확인하세요.</span></p>'
+        : '<p class="region-condition-note"><span>아직 내 조건이 없어요. 입력하면 정책마다 <b>된다 / 불가능</b>이 표시돼요.</span>' +
           '<button type="button" data-region-condition>내 조건 입력하기</button></p>';
       var titleEnd = html.indexOf("</p>");
       html = titleEnd === -1 ? note + html
