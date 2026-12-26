@@ -5506,7 +5506,7 @@
   .condition-reset { background: var(--tag-bg); color: var(--tag-text); }
   .condition-reset:hover { background: #e8ebef; color: var(--ink); }
 
-  /* 지역 선택: 지도 대신 서울·경기·인천 탭 + 시·군/구 칩 버튼.
+  /* 지역 선택: 지도 대신 서울·경기·타지역(예정) 탭 + 시·군/구 칩 버튼.
      선택된 지역만 다크 네이비 배경에 흰 글자 */
   .region-picker { min-width: 0; }
   .region-tabs {
@@ -5538,7 +5538,7 @@
   .region-sub-chip-btn:hover { background: #e8ebef; color: #0f172a; }
   .region-sub-chip-btn.is-on { background: #0f172a; color: #fff; }
   @media (max-width: 720px) {
-    .region-tab { font-size: 14.5px; min-height: 44px; }
+    .region-tab { font-size: 13.5px; min-height: 44px; white-space: nowrap; }
     .region-sub-chips { gap: 7px; }
     .region-sub-chip-btn { padding: 9px 14px; font-size: 13.5px; min-height: 40px; }
   }
@@ -6063,7 +6063,7 @@
   <section class="region-policy" aria-label="지역 세부 정책">
     <div class="region-policy-head">
       <h3>지역 세부정책을 찾으시나요?</h3>
-      <p>현재 서울·경기·인천만 표기하고 있어요. 경기는 시·군별 청년·신혼 정책만 추려 보여줘요. 타지역은 업데이트 예정이에요.</p>
+      <p>현재 서울·경기만 표기하고 있어요. 경기는 시·군별 청년·신혼 정책만 추려 보여줘요. 타지역은 업데이트 예정이에요.</p>
     </div>
     <div class="region-layout">
       <div class="region-picker" id="regionMap"></div>
@@ -10916,12 +10916,12 @@
     "경남": [{"name": "경남 청년 주택 임차보증금 이자지원", "benefit": "임차보증금 대출 5천만원 한도 이자 연 3% 지원, 최장 6년(연 최대 150만원)", "who": "무주택 청년·청년부부, 본인 연소득 5천만원 이하(부부 합산 1억원), 보증금 3억원 이하", "when": "연 1회 모집(보통 7~8월) · 경남바로서비스 온라인 신청", "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/648000001072"}, {"name": "경남 신혼부부·출산가구 주택구입 대출이자 지원", "benefit": "주택구입 대출잔액 5천만원 한도 이자 연 3% 이내, 연 최대 150만원·최대 5년 지원", "who": "혼인 7년 이내 신혼부부(합산 연소득 1억원 이하)·출산가구, 주택가격 6억원 이하", "when": "연 1회 모집(보통 7~8월) · 경남바로서비스·시군 방문 신청", "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/648000001097"}],
     "제주": [{"name": "제주 3만원 주택", "benefit": "공공임대 월 임대료 중 본인부담 3만원을 제외한 금액 지원", "who": "공공임대 입주 신혼부부·자녀출산 가구(7년 이내), 도시근로자 월평균소득 130% 이하(맞벌이 200%)", "when": "연 1회 모집 · 정부24 온라인 신청", "url": "https://www.jeju.go.kr"}, {"name": "제주 신혼부부 주택전세자금 대출이자 지원", "benefit": "전세자금 대출잔액의 1.5%(최대 150만원), 다자녀 등은 2%(최대 190만원) 지원", "who": "혼인·자녀출산 7년 이내 무주택 신혼부부·출산 가구", "when": "연 1회 모집 · 제주도청 누리집·읍면동 주민센터 신청", "url": "https://www.jeju.go.kr"}]
   };
-  /* 지역 선택은 지도 대신 버튼으로: 서울·경기·인천 탭, 경기는 시·군 칩, 서울은 구 칩 */
+  /* 지역 선택은 지도 대신 버튼으로: 서울·경기·타지역(예정) 탭, 경기는 시·군 칩, 서울은 구 칩 */
   var GG_CITY_NAMES = ["수원", "성남", "의정부", "안양", "부천", "광명", "평택", "동두천", "안산", "고양", "과천", "구리", "남양주", "오산", "시흥", "군포", "의왕", "하남", "용인", "파주", "이천", "안성", "김포", "화성", "광주", "양주", "포천", "여주", "연천", "가평", "양평"];
   var SEOUL_GU_NAMES = ["종로구", "중구", "용산구", "성동구", "광진구", "동대문구", "중랑구", "성북구", "강북구", "도봉구", "노원구", "은평구", "서대문구", "마포구", "양천구", "강서구", "구로구", "금천구", "영등포구", "동작구", "관악구", "서초구", "강남구", "송파구", "강동구"];
   var REGION_KEYS = { "경기": ["gyeonggi"], "서울": ["seoul"] };
   var REGION_TITLES = {
-    "경기": "경기 청년·신혼 정책", "서울": "서울 대표 정책", "인천": "인천 청년·신혼 정책", "강원": "강원 대표 정책", "충북": "충북 대표 정책",
+    "경기": "경기 청년·신혼 정책", "서울": "서울 대표 정책", "강원": "강원 대표 정책", "충북": "충북 대표 정책",
     "충남": "충남 대표 정책", "전북": "전북 대표 정책", "전남": "전남 대표 정책",
     "경북": "경북 대표 정책", "경남": "경남 대표 정책", "제주": "제주 대표 정책"
   };
@@ -11147,7 +11147,7 @@
   }
   function regionNotice(name) {
     return '<p class="region-list-title">' + name + '</p>' +
-      '<article class="region-card"><h4>현재 서울·경기·인천만 표기하고 있어요</h4>' +
+      '<article class="region-card"><h4>현재 서울·경기만 표기하고 있어요</h4>' +
       '<p class="rc-benefit">' + name + ' 정책은 아직 이 사이트에 정리하지 않았어요.</p>' +
       '<p class="rc-who">타지역 정책은 업데이트 예정이에요.</p>' +
       '<p class="rc-when">온통청년에서 지역을 골라 청년 정책을 찾을 수도 있어요</p>' +
@@ -11217,7 +11217,7 @@
     });
     return html || official(key);
   }
-  var pickerTab = ""; /* 서울 · 경기 · 인천 */
+  var pickerTab = ""; /* 서울 · 경기 · 타지역(예정) */
   var pickerSub = ""; /* 경기 시·군 또는 서울 구 */
   function pickerButton(name, attr, selected) {
     return '<button type="button" class="' + (attr === "data-region-tab" ? "region-tab" : "region-sub-chip-btn") +
@@ -11226,7 +11226,7 @@
   }
   function renderPicker(focusAttr, focusName) {
     var html = '<div class="region-tabs" role="group" aria-label="지역 선택">' +
-      ["서울", "경기", "인천"].map(function (tab) {
+      ["서울", "경기", "타지역(예정)"].map(function (tab) {
         return pickerButton(tab, "data-region-tab", pickerTab === tab);
       }).join("") + '</div>';
     if (pickerTab === "경기") {
@@ -11241,6 +11241,8 @@
         SEOUL_GU_NAMES.map(function (gu) {
           return pickerButton(gu, "data-region-sub", pickerSub === gu);
         }).join("") + '</div>';
+    } else if (pickerTab === "타지역(예정)") {
+      html += '<p class="region-picker-note">서울·경기 외 지역 정책은 업데이트 예정이에요.</p>';
     }
     mapBox.innerHTML = html;
     mapBox.querySelectorAll("[data-region-tab]").forEach(function (btn) {
@@ -11258,6 +11260,10 @@
     pickerTab = tab;
     pickerSub = "";
     renderPicker("data-region-tab", tab);
+    if (tab === "타지역(예정)") {
+      showCards(function () { return regionNotice("타지역"); });
+      return;
+    }
     showCards(function () { return regionCards(tab); });
   }
   function selectSub(name) {
