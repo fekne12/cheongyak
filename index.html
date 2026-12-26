@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="only light" />
 <meta name="theme-color" content="#fbfbfd" />
 <link rel="icon" href="data:," />
 <title>청년·신혼 청약 한눈에 — LH·SH·GH 공고 통합</title>
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root { color-scheme: light dark; }
+  :root { color-scheme: only light; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   /* 터치 시 브라우저 기본 파란 네모 하이라이트 대신, 둥근 모서리 모양 그대로 살짝 어두워지는 눌림 효과 */
   button:active, a:active, [role="button"]:active, summary:active, label:active {
@@ -4467,295 +4467,6 @@
     .share-btn, .sticky-summary { transition: none; }
   }
 
-  /* ---------- 어둡게 모드 ---------- */
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  /* 삼성 브라우저 강제 어둡게 대응: 감지 시 어둡게 색 직접 적용 */
-  html.theme-dark {
-
-    & { color-scheme: dark; }
-    body, body[data-view="home"], body[data-view="search"],
-    body[data-view="cheongyak"], body[data-view="policy"], body[data-view="condition"] {
-      background: linear-gradient(180deg, #141418 0%, #0e0e11 520px);
-      color: #f5f5f7;
-    }
-    h1, h2, h3, h4, strong, b { color: #f5f5f7; }
-    p, li, span, div, button, a, label, summary { }
-    .topbar { background: rgba(20, 20, 24, .82); border-bottom-color: rgba(255,255,255,.08); }
-    .topbar-brand, .menu-btn { color: #f5f5f7; }
-    .menu-scrim { background: rgba(10, 10, 13, .55); }
-    .main-menu, .menu-panel { background: rgba(28, 28, 33, .92); color: #f5f5f7; }
-    .main-menu a, .main-menu button { color: #f5f5f7; }
-    .hero h1 { color: #f5f5f7; }
-    .hero p, .area-head p, .section-sub, footer, footer p { color: #a7a7ae; }
-    .part-cheongyak { background: linear-gradient(155deg, #3d2716 0%, #2e1d10 55%, #241609 100%); border-color: rgba(240,163,94,.28); }
-    .part-policy { background: linear-gradient(155deg, #16304d 0%, #11263d 55%, #0d1d30 100%); border-color: rgba(109,179,242,.28); }
-    .part-card h2, .part-card .part-title { color: #f5f5f7; }
-    .part-card p { color: #c9c9cf; }
-    .part-cheongyak h2 { color: #f6b57e; }
-    .part-policy h2 { color: #8fc4f5; }
-    .part-meta span { background: rgba(255,255,255,.10); color: #e8e8ec; }
-    .part-meta .today-deadline.is-due { background: rgba(240,163,94,.18); color: #f6b57e; }
-    .home-search, .searchbar, #viewCheongyak .searchbar, #viewPolicy .searchbar {
-      background: #1e1e24; border-color: rgba(255,255,255,.10); color: #f5f5f7;
-      box-shadow: 0 14px 40px rgba(0,0,0,.45);
-    }
-    .searchbar input, .home-search input { color: #f5f5f7; }
-    .searchbar input::placeholder, .home-search input::placeholder { color: #8e8e96; }
-    .condition-entry, .check-entry, #viewPolicy .check-entry {
-      background: linear-gradient(155deg, #1d2f47 0%, #16273c 55%, #122034 100%); color: #f5f5f7;
-    }
-    .start-steps { background: #1e1e24; border-color: rgba(255,255,255,.10); box-shadow: 0 10px 24px rgba(0,0,0,.4); color: #c9c9cf; }
-    .start-steps li { color: #a7a7ae; }
-    .start-steps li.is-current { color: #f5f5f7; }
-    body:not(.condition-set) :is(#viewCheongyak, #viewPolicy) .start-steps:has(> li:nth-child(3).is-current) > li:nth-child(2) { background: #26262d; color: #8e8e96; }
-    .back-btn { background: rgba(34,34,40,.85); color: #8fc4f5; border-color: rgba(109,179,242,.35); box-shadow: 0 4px 14px rgba(0,0,0,.4); }
-    #viewCheongyak .back-btn { color: #f6b57e; border-color: rgba(240,163,94,.35); }
-    .saved-entry, #viewCheongyak .saved-entry { background: rgba(34,34,40,.9); color: #e8e8ec; border-color: rgba(255,255,255,.12); }
-    .region-chip { background: #232329; color: #c9c9cf; }
-    .region-chip[aria-pressed="true"] { background: #c96a1e; color: #fff; }
-    .region-more, .unified-region-note button { background: rgba(240,163,94,.16); color: #f6b57e; }
-    .sort-toggle { background: rgba(34,34,40,.9); border-color: rgba(255,255,255,.12); }
-    .sort-toggle button { color: #a7a7ae; }
-    #viewCheongyak .kind-rent .agency-card, #viewCheongyak .kind-sale .agency-card {
-      background: linear-gradient(155deg, #3d2716 0%, #2e1d10 55%, #26180b 100%);
-      border-color: rgba(240,163,94,.22); color: #f5f5f7; box-shadow: 0 10px 24px rgba(0,0,0,.4);
-    }
-    .agency-card, .policy-cat, .result-card, .term-card, .calendar-box, .explorer,
-    #viewCheongyak .explorer, #viewCheongyak .calendar-box, #viewCheongyak .glossary,
-    .policy-cat-body, .policy-search-panel, .notice-detail, .form-card {
-      background: #1a1a1f; border-color: rgba(255,255,255,.09); color: #f5f5f7;
-      box-shadow: 0 16px 40px rgba(0,0,0,.42);
-    }
-    #viewCheongyak .explorer:is(.is-rent, .is-sale) { background: linear-gradient(180deg, #2a1c0f 0%, #1a1a1f 55%); border-color: rgba(240,163,94,.3); }
-    #viewPolicy .policy-cat-body { background: linear-gradient(180deg, #152a42 0%, #1a1a1f 55%); border-color: rgba(109,179,242,.3); }
-    #viewCheongyak .type-row, #viewCheongyak .notice-row, #viewCheongyak .calendar-event,
-    .type-row, .notice-row, .calendar-event, .detail-cell, .card-note, .derived,
-    .detail-pending, .explorer-pending, .calendar-filter, .timing-tag, .cat-tag,
-    .chip, .preset-btn, .filter-btn, .detail-btn, .calendar-day {
-      background: #232329; color: #e8e8ec; border-color: rgba(255,255,255,.07); box-shadow: none;
-    }
-    #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row,
-    #viewCheongyak .explorer:is(.is-rent, .is-sale) .notice-row {
-      background: linear-gradient(160deg, #2e2013 0%, #26201a 100%); color: #f0e9e2;
-    }
-    .type-row.zero, #viewCheongyak .type-row.zero,
-    #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row.zero { background: #17171c; color: #8e8e96; }
-    .type-row .t-count, #viewCheongyak .type-row .t-count,
-    #viewCheongyak .explorer:is(.is-rent, .is-sale) .type-row .t-count { background: rgba(240,163,94,.16); color: #f6b57e; }
-    #viewCheongyak .condition-bar, #viewPolicy .condition-bar, .condition-bar {
-      background: #1e1e24; border-color: rgba(255,255,255,.09); color: #e8e8ec; box-shadow: none;
-    }
-    .condition-bar.is-set, #viewCheongyak .condition-bar.is-set, #viewPolicy .condition-bar.is-set {
-      background: linear-gradient(160deg, #17301f, #12261a); border-color: rgba(76,195,138,.25);
-    }
-    #viewCheongyak .condition-bar button, #viewPolicy .condition-bar button, .condition-bar button {
-      background: #2c2c33; color: #f5f5f7; box-shadow: 0 4px 16px rgba(0,0,0,.4);
-    }
-    .sticky-summary, body[data-view="cheongyak"] .sticky-summary {
-      background: rgba(22,22,27,.92); border-top-color: rgba(255,255,255,.10); color: #e8e8ec;
-    }
-    body.is-scrolling-bottom .sticky-summary { background: rgba(22,22,27,.55); }
-    .share-btn, .scroll-top-btn { background: rgba(34,34,40,.92); color: #e8e8ec; border-color: rgba(255,255,255,.12); box-shadow: 0 8px 24px rgba(0,0,0,.45); }
-    .policy-cat-toggle { color: #f5f5f7; }
-    .policy-cat-toggle .cat-count, .policy-cat-body-head .cat-count { background: rgba(255,255,255,.10); color: #c9c9cf; }
-    .policy-cat-toggle .cat-expand { background: rgba(255,255,255,.12); color: #8fc4f5; }
-    .policy-card .now-box { background: rgba(255,255,255,.08); }
-    .tint-blue { background: linear-gradient(160deg, #16304d, #10253c); }
-    .tint-peach { background: linear-gradient(160deg, #3d2716, #2a1a0e); }
-    .tint-mint { background: linear-gradient(160deg, #17301f, #10241a); }
-    .tint-lav { background: linear-gradient(160deg, #2b2340, #1e1830); }
-    .tint-yellow { background: linear-gradient(160deg, #38300f, #292208); }
-    .detail-eligibility { background: #2a2013; color: #f0e9e2; }
-    .detail-fav { background: #232329; color: #c9c9cf; }
-    .empty-soft { --empty-bg: #241a0f; }
-    .empty-soft-icon { background: #2c2114; }
-    .empty-soft-chip { background: rgba(255,255,255,.08); color: #f6b57e; }
-    .notice-group h3 { background: #2c2c33; }
-    .calendar-day.has-event, #viewCheongyak .calendar-day.has-event { background: rgba(240,163,94,.18); color: #f6b57e; }
-    input, select, textarea { background: #232329; color: #f5f5f7; border-color: rgba(255,255,255,.14); }
-    .cond-group { background: #1a1a1f; border-color: rgba(255,255,255,.09); color: #e8e8ec; }
-    .result-detail, #viewCheongyak .result-detail { background: #17171c; border-top-color: rgba(255,255,255,.08); }
-    .explorer-empty { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: #c9c9cf; }
-    .badge-private, .check-entry .entry-counts { background: rgba(255,255,255,.12); color: #e8e8ec; }
-    footer { border-top-color: rgba(255,255,255,.10); }
-    
-
-    .view-top { background: rgba(18,18,22,.86); border-bottom-color: rgba(255,255,255,.08); }
-    .hero h1 { color: #f5f5f7; }
-    .hero h1 .blue { color: #6db3f2; }
-    .closed-exclude { background: #232329; color: #e8e8ec; border-color: rgba(255,255,255,.12); }
-    .start-steps li .step-label, .start-steps li { color: #a7a7ae; }
-    .start-steps li.is-current { color: #f5f5f7; }
-    .start-steps li.is-current .step-label { color: inherit; }
-    .area-head h2, .area-head h3, .section-head h2, .kind-head h2 { color: #f5f5f7; }
-    .agency-card .agency-count, .agency-card strong, .agency-card .count,
-    .agency-summary strong { color: #f5f5f7; }
-    .agency-card hr, .agency-card .divider { border-color: rgba(255,255,255,.16); background: rgba(255,255,255,.16); }
-    .sticky-summary .counts, .sticky-summary span { color: #a7a7ae; }
-    .part-card .part-go, .part-cheongyak .part-go { color: #f6b57e; }
-    .part-policy .part-go { color: #8fc4f5; }
-    .share-btn svg, .share-btn { color: #e8e8ec; }
-    .region-more { background: rgba(240,163,94,.16); color: #f6b57e; }
-    .kind-rent h2, .kind-sale h2 { color: #f6b57e; }
-    #viewPolicy h2 { }
-    .policy-cat-toggle .cat-title { color: #f5f5f7; }
-    .notice-row .n-title, .type-row .t-title { color: #f5f5f7; }
-    .notice-row .n-meta, .type-row .t-meta { color: #a7a7ae; }
-  
-
-    .home-view .hero h1 { color: #f5f5f7; }
-    .hero h1 .mixed { background: linear-gradient(90deg, #f0a35e 0%, #e8b877 34%, #8fb6dd 68%, #6db3f2 100%); -webkit-background-clip: text; background-clip: text; }
-    .closed-exclude, .closed-exclude span { color: #e8e8ec; }
-    .area-head h2, .kind-head, .policy-head h2, #viewPolicy .area-head h2 { color: #f5f5f7; }
-    #viewPolicy .back-btn { color: #8fc4f5; }
-    .tint-blue { --cat-accent: #8fc4f5; }
-    .tint-mint { --cat-accent: #5fd598; }
-    .tint-lav { --cat-accent: #c4aef0; }
-    .tint-peach { --cat-accent: #f6b57e; }
-    .tint-yellow { --cat-accent: #e8cf6e; }
-    .policy-expand-all { background: rgba(109,179,242,.14); border-color: rgba(109,179,242,.3); color: #8fc4f5; }
-    .agency-card .agency-name, .agency-card h3, .agency-card h4 { color: #f6b57e; }
-    .agency-card .agency-open, .agency-card .open-count { color: #5fd598; }
-    .agency-card .agency-open strong, .agency-card .open-count strong { color: #f5f5f7; }
-  
-
-    #viewCheongyak strong, #viewPolicy strong, #viewCondition strong { color: #f5f5f7; }
-    #viewCheongyak .region-more { background: rgba(240,163,94,.16); color: #f6b57e; }
-    #viewCheongyak .agency-card strong { color: #f5f5f7; }
-    #viewCheongyak .saved-entry { background: rgba(34,34,40,.9); color: #e8e8ec; }
-  
-
-    #viewPolicy .policy-expand-all { color: #8fc4f5; }
-    .policy-head strong, .policy-cat-head strong { color: #f5f5f7; }
-  
-
-    #viewPolicy h3 { color: #f5f5f7; }
-  
-
-    /* 박스는 투명도 없이 단단하게 */
-    .view-top { background: #141418; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .main-menu, .menu-panel { background: #1c1c21; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .menu-scrim { background: #0a0a0d; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .back-btn { background: #232329; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    .saved-entry, #viewCheongyak .saved-entry { background: #232329; }
-    .start-steps { background: #1e1e24; }
-    body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps { opacity: 1; }
-    .sticky-summary, body[data-view="cheongyak"] .sticky-summary { background: #17171c; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    body.is-scrolling-bottom .sticky-summary { opacity: 1; background: #17171c; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    body.is-scrolling-bottom .share-btn { opacity: 1; }
-    .share-btn, .scroll-top-btn { background: #26262d; }
-    .part-cheongyak .part-meta span { background: #4a3421; }
-    .part-policy .part-meta span { background: #24405e; }
-    .policy-card .now-box { background: #26262d; }
-    .policy-cat-toggle .cat-count, .policy-cat-body-head .cat-count { background: #2c2c33; }
-    .policy-cat-toggle .cat-expand { background: #2c2c33; }
-    .badge-private, .check-entry .entry-counts { background: #2c2c33; }
-    .sort-toggle { background: #232329; }
-    .explorer-empty { background: #1a1a1f; }
-    /* 초록 줄이기 */
-    .open-pill { color: #f6b57e; }
-    .open-dot { background: #f0a35e; }
-    .open-count { color: #f5f5f7; }
-    .now-label.is-open { color: #8fc4f5 !important; }
-    .n-status { color: #f6b57e; }
-    .nb-ok, .pill-ok, .mark-pass, .ev-start { background: #2e2013; color: #f6b57e; border-color: rgba(240,163,94,.35); }
-    .st-ok { background: #c96a1e; }
-    .sticky-summary .counts .c-ok { color: #f6b57e; }
-    body .start-steps li.is-done:not(.is-current) .step-num,
-    body.condition-set :is(#viewCheongyak, #viewPolicy) .start-steps li:nth-child(2):not(.is-current) .step-num { background: #3a3a42; color: #fff; }
-    .condition-bar.is-set, #viewCheongyak .condition-bar.is-set, #viewPolicy .condition-bar.is-set {
-      background: #232329; border-color: rgba(255,255,255,.14);
-    }
-    .tint-mint { background: linear-gradient(160deg, #1e2a24, #16201b); --cat-accent: #93b8a4; }
-    .calendar-group-head.g-ok { background: #2e2013; color: #f6b57e; }
-    .calendar-group-head.g-ok span { color: #f6b57e !important; }
-  
-
-    #viewCheongyak .agency-card .open-count { color: #f5f5f7; }
-    #viewCheongyak .agency-card .open-pill { color: #f6b57e; }
-    body .start-steps li.is-done .step-num { background: #3a3a42 !important; color: #fff !important; }
-  
-
-    .home-search, .searchbar, #viewCheongyak .searchbar, #viewPolicy .searchbar {
-      background: #26262e; border: 1.5px solid rgba(255,255,255,.24);
-      box-shadow: 0 14px 36px rgba(0,0,0,.55);
-    }
-    .start-steps {
-      background: #26262e; border: 1.5px solid rgba(255,255,255,.24);
-      box-shadow: 0 12px 30px rgba(0,0,0,.55);
-    }
-  
-
-    .hero h1 .mixed {
-      background: linear-gradient(90deg, #ffb066 0%, #f5c98a 34%, #a8c8e8 68%, #7cc0ff 100%);
-      -webkit-background-clip: text; background-clip: text;
-    }
-  
-  }
-
-  html.theme-dark .hero h1 .mixed { background: none; -webkit-background-clip: initial; background-clip: initial; color: #f5f5f7; }
-  html.theme-dark .home-search button, html.theme-dark .searchbar button { background: #c96a1e; }
-
-  
-  html.theme-dark .home-search input, html.theme-dark .searchbar input { background: transparent; }
-
-  html { color-scheme: light; }
-  html.theme-dark { color-scheme: dark; }
-  .theme-btn {
-    margin-left: auto; flex: none; width: 44px; height: 44px;
-    display: grid; place-items: center; border: 0; background: transparent;
-    color: #1d1d1f; cursor: pointer; border-radius: 50%;
-  }
-  .theme-btn:active { transform: scale(.92); }
-  .theme-icon-sun { display: none; }
-  html.theme-dark .theme-icon-sun { display: block; }
-  html.theme-dark .theme-icon-moon { display: none; }
-  html.theme-dark .theme-btn { color: #f5f5f7; }
-  #viewCheongyak .theme-btn { color: #ad540f; }
-  #viewPolicy .theme-btn { color: #004ea2; }
-  html.theme-dark #viewCheongyak .theme-btn { color: #f6b57e; }
-  html.theme-dark #viewPolicy .theme-btn { color: #8fc4f5; }
-
-  /* 어둡게 모드 박스 밝게 + 전환 부드럽게 */
-  html.theme-dark .part-cheongyak { background: linear-gradient(160deg, #5a3d22, #45301c); }
-  html.theme-dark .part-policy { background: linear-gradient(160deg, #26507c, #1c3d60); }
-  html.theme-dark #viewCheongyak .agency-card { background: linear-gradient(160deg, #543a20, #402c18); }
-  html.theme-dark .tint-blue { background: linear-gradient(160deg, #2a4a6e, #1f3a58); }
-  html.theme-dark .tint-peach { background: linear-gradient(160deg, #5c3f24, #47301c); }
-  html.theme-dark .tint-mint { background: linear-gradient(160deg, #2c463a, #21362c); }
-  html.theme-dark .tint-lav { background: linear-gradient(160deg, #403a63, #302c4e); }
-  html.theme-dark .home-search, html.theme-dark .searchbar,
-  html.theme-dark #viewCheongyak .searchbar, html.theme-dark #viewPolicy .searchbar,
-  html.theme-dark .start-steps { background: #30303a; }
-  html.theme-dark .policy-card, html.theme-dark .notice-row,
-  html.theme-dark .check-entry, html.theme-dark .detail-sheet,
-  html.theme-dark .calendar-sheet { background: #26262e; }
-  html.theme-dark .region-chip, html.theme-dark .saved-entry,
-  html.theme-dark #viewCheongyak .saved-entry { background: #2c2c34; }
-  html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
-    transition: background-color .45s ease, color .45s ease, border-color .45s ease,
-      fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
-  }
-
   /* 스크롤 바 옅어짐/돌아옴 부드럽게 */
   :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
     transition: opacity .5s cubic-bezier(.4, 0, .2, 1);
@@ -4794,19 +4505,10 @@
     display: inline-block; background: #004ea2; color: #fff; text-decoration: none;
     border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800;
   }
-  html.theme-dark .region-policy-head p { color: #a1a1a6; }
-  html.theme-dark .region-chip { background: #2c2c34; color: #8fc4f5; border-color: rgba(143,196,245,.35); }
-  html.theme-dark .region-chip.is-on { background: #2f6fb8; color: #fff; border-color: #2f6fb8; }
-  html.theme-dark .region-card { background: linear-gradient(160deg, #26507c, #1c3d60); border-color: rgba(143,196,245,.3); }
-  html.theme-dark .region-card .rc-benefit { color: #a8d2f7; }
-  html.theme-dark .region-card .rc-who { color: #d6d6da; }
-  html.theme-dark .region-card .rc-when { color: #a1a1a6; }
   .region-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .region-tile { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 14px; padding: 12px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; }
   .region-tile.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
   .region-sub-btn { border: 1.5px solid rgba(0,78,162,.35); background: #fff; color: #004ea2; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
-  html.theme-dark .region-tile, html.theme-dark .region-sub-btn { background: #2c2c34; color: #8fc4f5; border-color: rgba(143,196,245,.35); }
-  html.theme-dark .region-tile.is-on { background: #2f6fb8; color: #fff; }
   .region-map { max-width: 350px; margin: 0 auto; }
   .region-map svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.10)); }
   .region-map .rm-shape { fill: #eef5fd; stroke: #9fc2ea; stroke-width: 1.6; stroke-linejoin: round; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: fill .18s ease; }
@@ -4819,21 +4521,13 @@
   .region-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px; max-width: 640px; margin: 12px auto 0; }
   .region-city { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 999px; padding: 8px 2px; font-size: 13.5px; font-weight: 800; text-align: center; white-space: nowrap; cursor: pointer; }
   .region-city.is-on { background: #004ea2; color: #fff; }
-  html.theme-dark .region-map svg { filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
-  html.theme-dark .region-map .rm-shape { fill: #26507c; stroke: rgba(143,196,245,.45); }
-  html.theme-dark .region-map .rm-shape.rm-city-shape { fill: #2f639c; }
-  html.theme-dark .region-map .rm-shape:hover { fill: #356ea9; }
-  html.theme-dark .region-map .rm-shape.is-on, html.theme-dark .region-map .rm-shape.is-on:hover { fill: #2f6fb8; }
-  html.theme-dark .region-map .rm-label { fill: #a8d2f7; stroke: rgba(0,0,0,.25); }
-  html.theme-dark .region-map .rm-label.is-on { fill: #fff; stroke: none; }
-  html.theme-dark .region-city { background: #2c2c34; color: #8fc4f5; }
   @media (prefers-reduced-motion: reduce) {
     .region-map .rm-shape { transition: none; }
   }
 
 
 </style>
-<script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
+<script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
 </head>
 <body data-view="home">
@@ -4842,7 +4536,7 @@
   <div class="view home-view" id="viewHome">
     <div class="view-top">
       <button type="button" class="topbar-brand" data-view-go="home">청년·신혼 청약</button>
-      <button type="button" class="theme-btn" aria-label="어둡게 보기"><span class="theme-icon-moon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
@@ -4893,7 +4587,7 @@
   <div class="view" id="viewCheongyak" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-    <button type="button" class="theme-btn" aria-label="어둡게 보기"><span class="theme-icon-moon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
@@ -5042,7 +4736,7 @@
   <div class="view" id="viewPolicy" hidden>
   <div class="view-top">
     <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-    <button type="button" class="theme-btn" aria-label="어둡게 보기"><span class="theme-icon-moon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
   </div>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
@@ -5264,7 +4958,7 @@
   <div class="view" id="viewCondition" data-origin="home" hidden>
     <div class="view-top">
       <button type="button" class="back-btn" id="conditionBackBtn"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-      <button type="button" class="theme-btn" aria-label="어둡게 보기"><span class="theme-icon-moon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="part-head">
       <h2>내 조건 작성</h2>
@@ -5281,7 +4975,7 @@
   <div class="view" id="viewSearch" hidden>
     <div class="view-top">
       <button type="button" class="back-btn" data-view-go="home"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기</button>
-      <button type="button" class="theme-btn" aria-label="어둡게 보기"><span class="theme-icon-moon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="theme-icon-sun"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></button><button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <div class="search-view-head">
       <h2 id="unifiedSearchTitle">통합 검색 결과</h2>
@@ -9465,19 +9159,6 @@
     }
   })();
 })();
-</script>
-<script>
-document.addEventListener("click", function (e) {
-  var b = e.target.closest(".theme-btn");
-  if (!b) return;
-  document.documentElement.classList.add("theme-switching");
-  var dark = document.documentElement.classList.toggle("theme-dark");
-  setTimeout(function () { document.documentElement.classList.remove("theme-switching"); }, 500);
-  try { localStorage.setItem("cheongyak-theme", dark ? "dark" : "light"); } catch (err) {}
-  document.querySelectorAll(".theme-btn").forEach(function (x) {
-    x.setAttribute("aria-label", dark ? "밝게 보기" : "어둡게 보기");
-  });
-});
 </script>
 <script>
 (function () {
