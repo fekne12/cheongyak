@@ -6398,6 +6398,243 @@
       var(--bottom-padding, 0px)));
   }
 
+
+  /* ---------- 모바일·태블릿 녹화 기준 최종 조정 ----------
+     단계 바는 은은한 유리 면으로 되돌리고 높이를 줄인다.
+     스와이프 중에는 합성 레이어만 움직이며 무거운 그림자·블러를
+     잠시 낮춘다. 분양 카드 안쪽 여백과 하단 고정 요소 간격도
+     같은 층에서 확정한다. */
+  :root {
+    --floating-safe-bottom: max(env(safe-area-inset-bottom, 0px),
+      var(--bottom-padding, 0px));
+  }
+
+  /* 1·2. 단계 바 투명도 복원 + 슬림화 */
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    padding: 6px 12px !important;
+    background: rgba(255, 255, 255, 0.86) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 4px 14px rgba(25, 31, 40, .055);
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps li {
+    min-height: 32px;
+    padding: 0 !important;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps :is(.step-btn, .step-static) {
+    min-height: 32px;
+    padding: 4px 12px;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps .step-num {
+    width: 20px;
+    height: 20px;
+    font-size: 11.5px;
+  }
+  @media (max-width: 640px) {
+    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+        .start-steps {
+      padding: 6px 12px !important;
+      gap: 2px;
+    }
+    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+        .start-steps li {
+      min-height: 32px;
+      padding: 0 !important;
+      font-size: clamp(10.5px, 3vw, 11.5px);
+      letter-spacing: -0.055em;
+    }
+    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+        .start-steps :is(.step-btn, .step-static) {
+      min-height: 32px;
+      /* 폰 폭에서는 좌우 12px을 그대로 쓰면 긴 단계명이 잘린다 */
+      padding: 4px 2px;
+      gap: 3px;
+      font-size: clamp(10.5px, 3vw, 11.5px);
+    }
+    body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+        .start-steps .step-num {
+      width: 18px;
+      height: 18px;
+      font-size: 10.5px;
+    }
+  }
+
+  /* 3. 스와이프 합성 최적화: 세로 스크롤은 브라우저에 맡긴다 */
+  body .view {
+    touch-action: pan-y;
+  }
+  body #viewCondition input[type="range"] {
+    touch-action: none;
+  }
+  body.step-transitioning .view.step-slide {
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+    pointer-events: none;
+  }
+  body.step-transitioning
+      :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition).step-slide
+      :is(.part-card, .home-condition, .cheongyak-panel, .explorer,
+        .calendar-box, .glossary, .form-card, .policy-cat-toggle,
+        .policy-cat-body, .policy-search-panel, .notice-tools,
+        .region-policy, .check-entry, .condition-bar, .start-steps,
+        .searchbar, .agency-card, .type-row, .notice-row, .program-row,
+        .result-card, .term-card, .calendar-event, .policy-card) {
+    box-shadow: 0 1px 3px rgba(25, 31, 40, .035) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body.step-transitioning
+      :is(.sticky-summary, .share-btn, .scroll-top-btn) {
+    pointer-events: none !important;
+  }
+  body .micro-tab-pill {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* 4. 청약홈·분양 카드와 목록 박스 여백 */
+  body #viewCheongyak .kind-sale .agency-card,
+  body #viewCheongyak .explorer.is-sale :is(.notice-row, .type-row) {
+    padding: 20px 22px;
+  }
+  body #viewCheongyak .explorer.is-sale .notice-row {
+    column-gap: 14px;
+    row-gap: 10px;
+  }
+  body #viewCheongyak .explorer.is-sale .notice-row .n-title {
+    line-height: 1.55;
+  }
+  body #viewCheongyak .explorer.is-sale .notice-row .n-meta {
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 12px;
+    line-height: 1.65;
+  }
+  body #viewCheongyak .explorer.is-sale .notice-row .n-money {
+    gap: 6px 12px;
+    margin-top: 7px;
+    line-height: 1.6;
+  }
+  body #viewCheongyak .kind-sale .agency-card :is(strong, .mine) {
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    body #viewCheongyak .kind-sale .agency-card,
+    body #viewCheongyak .explorer.is-sale :is(.notice-row, .type-row) {
+      padding: 16px 18px;
+    }
+    body #viewCheongyak .explorer.is-sale .notice-row {
+      column-gap: 10px;
+      row-gap: 9px;
+    }
+    body #viewCheongyak .explorer.is-sale .notice-row .n-title {
+      line-height: 1.52;
+    }
+    body #viewCheongyak .explorer.is-sale .notice-row .n-meta {
+      gap: 5px;
+      padding-top: 11px;
+      line-height: 1.62;
+    }
+  }
+
+  /* 5. 하단 플로팅 요소: 조건 바(50) 위에 공유·맨위로(55),
+     메뉴·상세 시트보다는 아래에 둔다 */
+  body .sticky-summary {
+    z-index: 50;
+  }
+  body .share-btn,
+  body .scroll-top-btn {
+    z-index: 55;
+  }
+  body .sticky-summary .counts {
+    min-width: 0;
+  }
+  body .sticky-summary button {
+    flex: none;
+  }
+  body :is(.policy-expand-all, .cat-expand, .cond-group-toggle) {
+    position: relative;
+    z-index: 1;
+    scroll-margin-bottom: calc(156px + var(--floating-safe-bottom));
+  }
+  body[data-view="cheongyak"],
+  body[data-view="policy"],
+  body[data-view="condition"] {
+    padding-bottom: calc(156px + var(--floating-safe-bottom)) !important;
+  }
+  body .share-toast {
+    bottom: calc(148px + var(--floating-safe-bottom));
+  }
+
+  @media (max-width: 899px) {
+    body .sticky-summary {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 16px calc(10px + var(--floating-safe-bottom));
+    }
+    body[data-view="cheongyak"] .sticky-summary,
+    body[data-view="policy"] .sticky-summary,
+    body[data-view="condition"] .sticky-summary {
+      padding-left: 74px;
+    }
+    body[data-view="cheongyak"] .share-btn,
+    body[data-view="policy"] .share-btn,
+    body[data-view="condition"] .share-btn {
+      left: 16px;
+      bottom: calc(12px + var(--floating-safe-bottom));
+    }
+    body .scroll-top-btn {
+      right: 16px;
+      bottom: calc(88px + var(--floating-safe-bottom));
+    }
+    body[data-view="home"] .scroll-top-btn,
+    body[data-view="search"] .scroll-top-btn {
+      right: 16px;
+      bottom: calc(22px + var(--floating-safe-bottom));
+    }
+  }
+
+  @media (min-width: 900px) {
+    body[data-view="cheongyak"] .sticky-summary,
+    body[data-view="policy"] .sticky-summary,
+    body.check-open .sticky-summary {
+      right: 24px;
+      bottom: 24px;
+    }
+    body .share-btn {
+      left: 24px;
+      bottom: 24px;
+    }
+    body .scroll-top-btn {
+      right: 24px;
+      bottom: 24px;
+    }
+    body[data-view="cheongyak"] .scroll-top-btn,
+    body[data-view="policy"] .scroll-top-btn,
+    body.check-open .scroll-top-btn {
+      right: 24px;
+      /* 조건 바 높이(약 74px) + 간격 18px */
+      bottom: 116px;
+    }
+    body[data-view="cheongyak"],
+    body[data-view="policy"],
+    body[data-view="condition"] {
+      padding-bottom: 156px !important;
+    }
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -11247,8 +11484,8 @@
     fromEl.style.transition = "none";
     toEl.style.transition = "none";
     fromEl.style.transform =
-      "translate(0px, " + shiftY + "px)";
-    toEl.style.transform = "translateX(" + inX + ")";
+      "translate3d(0px, " + shiftY + "px, 0px)";
+    toEl.style.transform = "translate3d(" + inX + ", 0px, 0px)";
     void toEl.offsetWidth; /* 시작 위치를 먼저 확정한다 */
     var finished = false;
     /* transitionend가 어떤 이유로든 오지 않으면 헤더가 body에
@@ -11293,8 +11530,8 @@
       fromEl.style.transition = "";
       toEl.style.transition = "";
       fromEl.style.transform =
-        "translate(" + outX + ", " + shiftY + "px)";
-      toEl.style.transform = "translateX(0)";
+        "translate3d(" + outX + ", " + shiftY + "px, 0px)";
+      toEl.style.transform = "translate3d(0px, 0px, 0px)";
       /* 헤더는 제자리에서 본문과 같은 속도로 교차 페이드만 한다 */
       if (fromTop) {
         fromTop.style.transition = "";
@@ -12838,8 +13075,8 @@
     if (!animate || reduceMotion.matches) pill.style.transition = "none";
     pill.style.width = item.offsetWidth + "px";
     pill.style.height = item.offsetHeight + "px";
-    pill.style.transform = "translate(" + item.offsetLeft + "px," +
-      item.offsetTop + "px)";
+    pill.style.transform = "translate3d(" + item.offsetLeft + "px," +
+      item.offsetTop + "px, 0px)";
     pill.style.opacity = "1";
     if (!animate || reduceMotion.matches) {
       void pill.offsetWidth;
