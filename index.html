@@ -4760,6 +4760,22 @@
     transition: background-color .45s ease, color .45s ease, border-color .45s ease,
       fill .45s ease, stroke .45s ease, box-shadow .45s ease !important;
   }
+
+  /* 스크롤 바 옅어짐/돌아옴 부드럽게 */
+  :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
+    transition: opacity .5s cubic-bezier(.4, 0, .2, 1);
+  }
+  body.is-scrolling :is(#viewCheongyak, #viewPolicy, #viewCondition) .start-steps {
+    opacity: .3; transition-duration: .35s;
+  }
+  .sticky-summary, .share-btn {
+    transition: opacity .5s cubic-bezier(.4, 0, .2, 1),
+      background-color .5s cubic-bezier(.4, 0, .2, 1),
+      border-color .5s cubic-bezier(.4, 0, .2, 1),
+      box-shadow .5s cubic-bezier(.4, 0, .2, 1);
+  }
+  body.is-scrolling-bottom .sticky-summary,
+  body.is-scrolling-bottom .share-btn { transition-duration: .35s; }
 </style>
 <script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
 </head>
@@ -8462,14 +8478,14 @@
         document.body.classList.add("is-scrolling-bottom");
       }
       if (bottomBarFadeTimer) clearTimeout(bottomBarFadeTimer);
-      bottomBarFadeTimer = setTimeout(clearBottomBarFade, 180);
+      bottomBarFadeTimer = setTimeout(clearBottomBarFade, 340);
       if (!stepBarIsStuck()) { clearStepBarFade(); return; }
       if (!stepBarScrollStart) stepBarScrollStart = now;
       if (now - stepBarScrollStart >= 50) {
         document.body.classList.add("is-scrolling");
       }
       if (stepBarFadeTimer) clearTimeout(stepBarFadeTimer);
-      stepBarFadeTimer = setTimeout(clearStepBarFade, 180);
+      stepBarFadeTimer = setTimeout(clearStepBarFade, 340);
     });
   }, { passive: true });
   /* 화면을 새로 열면 지금 보고 있는 3번(기관 둘러보기)부터,
