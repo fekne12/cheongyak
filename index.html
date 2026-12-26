@@ -3921,7 +3921,7 @@
      내용이 손가락을 따라 움직인다 */
   #viewCheongyak, #viewPolicy, #viewCondition { touch-action: pan-y; }
   #viewCondition input[type="range"] { touch-action: none; }
-  body.step-swiping { overflow-x: clip; }
+  body { overflow-x: clip; }
   #viewCheongyak .start-steps, #viewPolicy .start-steps {
     position: sticky; top: calc(var(--topbar-h) + 10px); z-index: 40;
   }
@@ -4807,6 +4807,21 @@
   .region-sub-btn { border: 1.5px solid rgba(0,78,162,.35); background: #fff; color: #004ea2; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
   html.theme-dark .region-tile, html.theme-dark .region-sub-btn { background: #2c2c34; color: #8fc4f5; border-color: rgba(143,196,245,.35); }
   html.theme-dark .region-tile.is-on { background: #2f6fb8; color: #fff; }
+  .region-map { max-width: 340px; margin: 0 auto; }
+  .region-map svg { width: 100%; height: auto; display: block; }
+  .region-map .rm-shape { fill: #eaf3fd; stroke: #a9c8ec; stroke-width: 1.5; cursor: pointer; }
+  .region-map .rm-shape.is-on { fill: #004ea2; }
+  .region-map .rm-label { font-size: 13px; font-weight: 800; fill: #004ea2; text-anchor: middle; pointer-events: none; }
+  .region-map .rm-label.is-on { fill: #fff; }
+  .region-cities { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .region-city { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .region-city.is-on { background: #004ea2; color: #fff; }
+  html.theme-dark .region-map .rm-shape { fill: #26507c; stroke: rgba(143,196,245,.4); }
+  html.theme-dark .region-map .rm-shape.is-on { fill: #2f6fb8; }
+  html.theme-dark .region-map .rm-label { fill: #a8d2f7; }
+  html.theme-dark .region-map .rm-label.is-on { fill: #fff; }
+  html.theme-dark .region-city { background: #2c2c34; color: #8fc4f5; }
+
 
 </style>
 <script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
@@ -5043,7 +5058,7 @@
       <h3>세부 정책을 찾으시나요?</h3>
       <p>사는 지역을 고르면 그 지역 대표 정책을 보여줘요. 서울·경기·수원은 자세히, 다른 지역은 공식 페이지로 안내해요.</p>
     </div>
-    <div class="region-tiles" role="group" aria-label="정책 지역 고르기"><button type="button" class="region-tile" data-region-tile="서울">서울</button><button type="button" class="region-tile" data-region-tile="경기">경기</button><button type="button" class="region-tile" data-region-tile="인천">인천</button><button type="button" class="region-tile" data-region-tile="부산">부산</button><button type="button" class="region-tile" data-region-tile="대구">대구</button><button type="button" class="region-tile" data-region-tile="광주">광주</button><button type="button" class="region-tile" data-region-tile="대전">대전</button><button type="button" class="region-tile" data-region-tile="울산">울산</button><button type="button" class="region-tile" data-region-tile="세종">세종</button><button type="button" class="region-tile" data-region-tile="강원">강원</button><button type="button" class="region-tile" data-region-tile="충북">충북</button><button type="button" class="region-tile" data-region-tile="충남">충남</button><button type="button" class="region-tile" data-region-tile="전북">전북</button><button type="button" class="region-tile" data-region-tile="전남">전남</button><button type="button" class="region-tile" data-region-tile="경북">경북</button><button type="button" class="region-tile" data-region-tile="경남">경남</button><button type="button" class="region-tile" data-region-tile="제주">제주</button></div>
+    <div class="region-map" id="regionMap"></div><div class="region-cities" id="regionCities" hidden></div>
     <div class="region-cards" id="regionCards" hidden></div>
   </section>
 
@@ -8568,7 +8583,7 @@
       var toEl = document.getElementById(viewIds[toName]);
       var toChildren = toEl ? stepChildren(toEl) : [];
       if (toEl !== fromEl) clearStepTransform(fromChildren);
-      setStepTransform(toChildren, dir * travel * 0.55, 0, "none");
+      setStepTransform(toChildren, dir * travel * 0.28, 0, "none");
       void (toEl && toEl.offsetWidth); /* 들어오는 시작 위치를 확정 */
       setStepTransform(toChildren, 0, 1,
         "transform .32s cubic-bezier(.22, .61, .36, 1), opacity .26s ease");
@@ -9503,9 +9518,38 @@ document.addEventListener("click", function (e) {
       { name: "수원 청년 주거 패키지", benefit: "청년 주거 관련 지원을 묶어 안내", who: "수원 거주 청년", when: "수원시 청년정책 페이지에서 확인", url: "https://www.suwon.go.kr" }
     ]
   };
-  var tiles = document.querySelectorAll(".region-tile");
+  var SHAPES = [
+    ["강원", "230,18 322,38 338,118 282,150 252,140 232,108", 288, 92],
+    ["경기", "132,58 230,18 232,108 252,140 202,160 142,150 122,98", 176, 66],
+    ["인천", "102,82 132,58 122,98 142,150 116,140 100,112", 116, 108],
+    ["충북", "202,160 252,140 282,150 302,212 262,252 232,242 192,208", 248, 198],
+    ["충남", "142,150 202,160 192,208 232,242 202,292 122,282 112,200", 158, 228],
+    ["경북", "282,150 338,118 372,182 352,262 302,262 262,252 302,212", 332, 202],
+    ["전북", "122,282 202,292 212,342 142,352 112,320", 162, 320],
+    ["전남", "112,320 142,352 212,342 232,392 180,432 102,392", 152, 402],
+    ["경남", "202,292 232,242 262,252 302,262 352,262 362,332 302,392 232,392 212,342", 288, 338]
+  ];
+  var DOTS = [
+    ["서울", 168, 96, 17], ["세종", 208, 232, 13], ["대전", 220, 264, 14],
+    ["대구", 304, 278, 15], ["울산", 358, 288, 13], ["광주", 168, 376, 14], ["부산", 344, 362, 15]
+  ];
+  var CITIES = ["수원","용인","성남","고양","화성","부천","안산","안양","남양주","평택","의왕","광명","시흥","파주","김포","군포","하남","오산","양주","이천","구리","안성","포천","의정부","광주","양평","여주","동두천","과천","가평","연천"];
+  var mapBox = document.getElementById("regionMap");
+  var cityBox = document.getElementById("regionCities");
   var box = document.getElementById("regionCards");
-  if (!tiles.length || !box) return;
+  if (!mapBox || !box) return;
+  var svg = '<svg viewBox="0 0 400 490" role="group" aria-label="지역 지도">';
+  SHAPES.forEach(function (r) {
+    svg += '<polygon class="rm-shape" data-region-tile="' + r[0] + '" points="' + r[1] + '"></polygon>' +
+      '<text class="rm-label" data-label="' + r[0] + '" x="' + r[2] + '" y="' + r[3] + '">' + r[0] + '</text>';
+  });
+  DOTS.forEach(function (r) {
+    svg += '<circle class="rm-shape" data-region-tile="' + r[0] + '" cx="' + r[1] + '" cy="' + r[2] + '" r="' + r[3] + '"></circle>' +
+      '<text class="rm-label" data-label="' + r[0] + '" x="' + r[1] + '" y="' + (r[2] + 4) + '" font-size="11">' + r[0] + '</text>';
+  });
+  svg += '<ellipse class="rm-shape" data-region-tile="제주" cx="150" cy="464" rx="42" ry="16"></ellipse>' +
+    '<text class="rm-label" data-label="제주" x="150" y="468">제주</text></svg>';
+  mapBox.innerHTML = svg;
   function card(x) {
     return '<article class="region-card"><h4>' + x.name + '</h4>' +
       '<p class="rc-benefit">' + x.benefit + '</p>' +
@@ -9513,33 +9557,44 @@ document.addEventListener("click", function (e) {
       '<p class="rc-when">' + x.when + '</p>' +
       '<a href="' + x.url + '" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
   }
+  function official(name) {
+    return '<article class="region-card"><h4>' + name + ' 청년·신혼 정책</h4>' +
+      '<p class="rc-benefit">지역 정책은 공식 페이지에서 최신 공고를 확인하세요</p>' +
+      '<p class="rc-who">온통청년에서 지역을 골라 청년 정책을 찾을 수 있어요</p>' +
+      '<p class="rc-when">상시 · 온통청년</p>' +
+      '<a href="https://www.youthcenter.go.kr" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
+  }
   function show(key) {
+    cityBox.hidden = true; cityBox.innerHTML = "";
     if (key === "서울") { box.innerHTML = DATA.seoul.map(card).join(""); }
     else if (key === "경기") {
-      box.innerHTML = DATA.gyeonggi.map(card).join("") +
-        '<button type="button" class="region-sub-btn" id="suwonBtn">수원시 정책 보기 ›</button><div id="suwonBox" hidden></div>';
-      document.getElementById("suwonBtn").addEventListener("click", function () {
-        var sb = document.getElementById("suwonBox");
-        sb.innerHTML = DATA.suwon.map(card).join("");
-        sb.hidden = !sb.hidden;
-        this.textContent = sb.hidden ? "수원시 정책 보기 ›" : "수원시 정책 접기";
+      box.innerHTML = DATA.gyeonggi.map(card).join("");
+      cityBox.innerHTML = CITIES.map(function (c) {
+        return '<button type="button" class="region-city" data-city="' + c + '">' + c + '</button>';
+      }).join("");
+      cityBox.hidden = false;
+      cityBox.querySelectorAll(".region-city").forEach(function (b) {
+        b.addEventListener("click", function () {
+          cityBox.querySelectorAll(".region-city").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+          var c = b.getAttribute("data-city");
+          box.innerHTML = DATA.gyeonggi.map(card).join("") +
+            (c === "수원" ? DATA.suwon.map(card).join("") : official(c + "시"));
+        });
       });
     }
-    else {
-      box.innerHTML = '<article class="region-card"><h4>' + key + ' 청년·신혼 정책</h4>' +
-        '<p class="rc-benefit">지역 정책은 공식 페이지에서 최신 공고를 확인하세요</p>' +
-        '<p class="rc-who">온통청년에서 지역을 골라 청년 정책을 찾을 수 있어요</p>' +
-        '<p class="rc-when">상시 · 온통청년</p>' +
-        '<a href="https://www.youthcenter.go.kr" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
-    }
+    else { box.innerHTML = official(key); }
     box.hidden = false;
   }
-  tiles.forEach(function (tile) {
-    tile.addEventListener("click", function () {
-      var on = tile.classList.contains("is-on");
-      tiles.forEach(function (t) { t.classList.toggle("is-on", t === tile && !on); });
-      if (on) { box.hidden = true; box.innerHTML = ""; return; }
-      show(tile.getAttribute("data-region-tile"));
+  mapBox.querySelectorAll(".rm-shape").forEach(function (shape) {
+    shape.addEventListener("click", function () {
+      var key = shape.getAttribute("data-region-tile");
+      var on = shape.classList.contains("is-on");
+      mapBox.querySelectorAll(".rm-shape").forEach(function (x) { x.classList.toggle("is-on", x === shape && !on); });
+      mapBox.querySelectorAll(".rm-label").forEach(function (x) {
+        x.classList.toggle("is-on", x.getAttribute("data-label") === key && !on);
+      });
+      if (on) { box.hidden = true; box.innerHTML = ""; cityBox.hidden = true; return; }
+      show(key);
     });
   });
 })();
