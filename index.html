@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>청년·신혼 청약 한눈에 — LH·SH·GH 공고 통합</title>
-<meta name="description" content="LH·SH·GH·청약홈 청약 공고와 청년·신혼 지원 정책을 한눈에. 내 조건으로 신청 가능성을 확인하세요." />
-<meta name="keywords" content="청약,행복주택,신혼희망타운,LH,SH,GH,청약홈,청년월세지원,버팀목,디딤돌,청년미래적금" />
-<meta name="robots" content="index, follow" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="청년·신혼 청약 한눈에" />
-<meta property="og:description" content="청약 공고와 지원 정책을 한눈에 모았어요." />
-<meta property="og:locale" content="ko_KR" />
+<meta name="description" content="LH·SH·GH·청약홈 청약 공고와 청년·신혼 지원 정책을 한눈에. 행복주택·신혼희망타운·공공임대 공고와 내 조건 신청 가능성을 확인하세요.">
+<meta name="keywords" content="청약,행복주택,신혼희망타운,LH,SH,GH,청약홈,청년정책,신혼부부">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="청년·신혼 청약 한눈에">
+<meta property="og:description" content="LH·SH·GH·청약홈 공고 통합">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fekne12.github.io/cheongyak/">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -2692,6 +2692,153 @@
     margin: -16px -10px -14px;
     border-radius: 26px;
   }
+  /* ---------- 지역 필터 · 관심 공고 · 마감 임박/NEW ---------- */
+  .notice-tools { margin: 0 0 34px; }
+  .cheongyak-panel > .notice-tools + .cheongyak-kind { margin-top: 0; }
+  .notice-tools-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .notice-tools-head strong {
+    display: block; font-size: 20px; font-weight: 850; letter-spacing: -0.02em; color: #1d1d1f;
+  }
+  .notice-tools-head .tools-sub {
+    display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: #6e6e73;
+    font-variant-numeric: tabular-nums;
+  }
+  .saved-entry {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    border: 0; border-radius: 999px; background: #f9e8ea; color: #86202f;
+    font-size: 14px; font-weight: 850; padding: 11px 16px; min-height: 44px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .saved-entry:hover { background: #f3d7db; }
+  .saved-entry[aria-expanded="true"] { background: #86202f; color: #fff; }
+  .saved-entry .saved-star { font-size: 16px; line-height: 1; }
+  .region-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .region-chip {
+    border: 0; border-radius: 999px; background: #f5f5f7; color: #424245;
+    font-size: 13.5px; font-weight: 750; padding: 9px 13px; min-height: 40px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .region-chip:hover { background: #efeff1; }
+  .region-chip[aria-pressed="true"] { background: #86202f; color: #fff; }
+  .region-chip .region-count { opacity: .62; font-weight: 700; margin-left: 3px; }
+  .saved-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: #86868b; }
+  .unified-region-note {
+    max-width: 720px; margin: 10px auto 0; display: flex; align-items: center;
+    justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    font-size: 13px; font-weight: 700; color: #6d1826;
+  }
+  .unified-region-note[hidden] { display: none; }
+  .unified-region-note button {
+    border: 0; border-radius: 999px; background: #f9e8ea; color: #86202f;
+    font-size: 13px; font-weight: 850; padding: 8px 13px; min-height: 38px; white-space: nowrap;
+  }
+  /* 공고 줄: 제목 버튼이 줄 전체를 눌러 상세 요약을 열고,
+     관심 별 버튼만 그 위에 따로 눌린다 */
+  .notice-row { position: relative; }
+  .notice-row:focus-within { box-shadow: inset 0 0 0 2px rgba(134, 32, 47, .45); }
+  .n-title-btn {
+    border: 0; background: none; padding: 0; margin: 0; text-align: left;
+    font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer;
+  }
+  .n-title-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .n-title-btn:focus-visible { outline: none; }
+  .notice-row .n-side { align-items: center; }
+  .fav-btn {
+    position: relative; z-index: 2; flex: none;
+    width: 40px; height: 40px; border-radius: 50%; border: 0;
+    background: rgba(255,255,255,.9); color: #86868b;
+    font-size: 19px; line-height: 1; display: grid; place-items: center;
+    box-shadow: 0 1px 3px rgba(29,29,31,.08);
+  }
+  .fav-btn:hover { color: #86202f; background: #fff; }
+  .fav-btn[aria-pressed="true"] { background: #f9e8ea; color: #86202f; }
+  .n-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .n-tag {
+    display: inline-flex; align-items: center; border-radius: 999px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: .01em;
+    padding: 4px 9px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .tag-new { background: #86202f; color: #fff; }
+  .tag-urgent { background: #fdeadd; color: #b03a22; }
+  .tag-soon { background: #fdf3e3; color: #9a5206; }
+  .tag-past { background: #e8ebef; color: #667085; }
+  .tag-saved { background: #f9e8ea; color: #86202f; }
+  /* 공고 상세 요약: 폰에서는 아래에서 올라오는 시트, 넓은 화면에서는 가운데 카드 */
+  .notice-detail-backdrop {
+    position: fixed; inset: 0; z-index: 60; display: grid;
+    place-items: end center; padding: 16px;
+    padding-bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: rgba(29,29,31,.42);
+  }
+  .notice-detail-backdrop[hidden] { display: none; }
+  .notice-detail {
+    position: relative; width: min(640px, 100%); max-height: 88dvh; overflow-y: auto;
+    background: #fff; border-radius: 28px; padding: 26px 26px 24px;
+    box-shadow: 0 24px 64px rgba(29,29,31,.28);
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (min-width: 720px) {
+    .notice-detail-backdrop { place-items: center; }
+  }
+  .notice-detail-close {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    border: 0; border-radius: 50%; background: #f5f5f7; color: #424245;
+    font-size: 17px; font-weight: 800; display: grid; place-items: center; z-index: 2;
+  }
+  .notice-detail-close:hover { background: #efeff1; }
+  .detail-eyebrow { font-size: 13px; font-weight: 850; color: #86202f; padding-right: 48px; line-height: 1.5; }
+  .notice-detail h3 {
+    margin: 6px 0 0; padding-right: 40px; font-size: 22px; line-height: 1.35;
+    font-weight: 850; letter-spacing: -0.02em; color: #1d1d1f; word-break: keep-all;
+  }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; align-items: center; }
+  .detail-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px;
+  }
+  .detail-cell { background: #f5f5f7; border-radius: 18px; padding: 14px 16px; min-width: 0; }
+  .detail-cell .d-label { display: block; font-size: 12px; font-weight: 900; color: #86868b; }
+  .detail-cell .d-value {
+    display: block; margin-top: 4px; font-size: 15.5px; font-weight: 800;
+    line-height: 1.45; color: #1d1d1f; font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .detail-cell .d-sub { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: #6e6e73; }
+  .detail-eligibility {
+    margin-top: 10px; border-radius: 18px; padding: 15px 16px;
+    background: #fdf4f5; font-size: 14px; line-height: 1.6; color: #424245;
+  }
+  .detail-eligibility strong { color: #6d1826; }
+  .detail-eligibility button {
+    border: 0; background: none; padding: 2px 0; color: #86202f;
+    font-size: 14px; font-weight: 850; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .detail-meta { margin: 14px 2px 0; font-size: 13px; line-height: 1.65; color: #6e6e73; }
+  .detail-actions { display: flex; gap: 9px; margin-top: 20px; flex-wrap: wrap; }
+  .detail-fav, .detail-official {
+    flex: 1 1 180px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border-radius: 16px; padding: 15px 16px; min-height: 54px;
+    font-size: 15.5px; font-weight: 850; text-decoration: none; white-space: nowrap;
+  }
+  .detail-fav { border: 0; background: #f5f5f7; color: #424245; }
+  .detail-fav[aria-pressed="true"] { background: #f9e8ea; color: #86202f; }
+  .detail-official { background: #86202f; color: #fff; }
+  .detail-official:hover { background: #6d1826; color: #fff; }
+  body.detail-open { overflow: hidden; }
+  @media (max-width: 640px) {
+    .notice-tools { margin-bottom: 28px; }
+    .notice-tools-head strong { font-size: 18px; }
+    .saved-entry { padding: 10px 13px; font-size: 13.5px; }
+    .region-chip { font-size: 13px; padding: 8px 11px; min-height: 38px; }
+    .fav-btn { width: 38px; height: 38px; font-size: 18px; }
+    .notice-detail { padding: 22px 18px 20px; border-radius: 24px; }
+    .notice-detail h3 { font-size: 19.5px; }
+    .detail-cell { padding: 12px 13px; border-radius: 16px; }
+    .detail-cell .d-value { font-size: 14.5px; }
+    .detail-fav, .detail-official { flex-basis: 140px; font-size: 14.5px; padding: 14px 10px; }
+  }
+
 </style>
 </head>
 <body data-view="home">
@@ -2755,6 +2902,17 @@
   </div>
   <div class="condition-divider" aria-hidden="true"></div>
   <section class="cheongyak-panel" aria-label="청약 공고 영역">
+  <div class="notice-tools" aria-label="공고 지역 필터와 관심 공고">
+    <div class="notice-tools-head">
+      <div>
+        <strong>지역으로 보기</strong>
+        <span class="tools-sub" id="regionFilterSummary">전국 공고를 모두 보여줘요.</span>
+      </div>
+      <button type="button" class="saved-entry" id="savedEntry" aria-expanded="false" aria-controls="explorer"><span class="saved-star" aria-hidden="true">★</span> 관심 공고 <span id="savedCount">0건</span></button>
+    </div>
+    <div class="region-chips" id="regionChips" role="group" aria-label="지역 선택"></div>
+    <p class="saved-note">공고 옆 ☆를 누르면 계정 없이 이 기기·브라우저에 저장돼, 다시 열어도 관심 공고에 남아요.</p>
+  </div>
   <section class="cheongyak-kind kind-rent" aria-labelledby="kindRentTitle">
     <div class="kind-head">
       <h3 id="kindRentTitle">임대</h3>
@@ -2816,7 +2974,7 @@
       </div>
       <div class="calendar-grid" id="calendarGrid"></div>
       <div class="calendar-list" id="calendarList"></div>
-      <p class="calendar-foot">LH 공고는 마감일 기준, SH·GH·청약홈 분양 공고는 접수 시작·마감일 기준이에요. 청약홈 분양은 접수 예정인 대표 공고만 추렸으니 전체 분양 일정은 청약홈 분양정보에서 확인하세요 (2026년 12월 26일 확인). 공고를 누르면 기관 공고문으로 이동해요.</p>
+      <p class="calendar-foot">LH 공고는 마감일 기준, SH·GH·청약홈 분양 공고는 접수 시작·마감일 기준이에요. 청약홈 분양은 접수 예정인 대표 공고만 추렸으니 전체 분양 일정은 청약홈 분양정보에서 확인하세요 (2026년 12월 26일 확인). 공고를 누르면 상세 요약을 먼저 보여줘요.</p>
     </section>
   </div>
   <button type="button" class="programs-entry" id="glossaryEntry" aria-expanded="false" aria-controls="glossarySection">
@@ -2908,7 +3066,7 @@
   <div class="main-grid" id="checkSection" hidden>
     <section aria-label="내 조건 입력">
       <h2 class="section-title">내 조건 입력</h2>
-      <p class="section-sub">입력하는 즉시 결과가 바뀌어요. 저장되지 않으니 편하게 바꿔보세요.</p>
+      <p class="section-sub">입력하는 즉시 결과가 바뀌어요. 입력한 조건은 이 기기·브라우저에 저장돼 다시 열어도 유지돼요.</p>
 
       <div class="form-card">
         <div class="presets">
@@ -3078,12 +3236,20 @@
     <div class="closed-exclude-row">
       <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
     </div>
+    <div class="unified-region-note" id="unifiedRegionNote" hidden></div>
     <div id="unifiedResults"></div>
   </div>
 
   <footer>
     <p>민간 도구이며 자격 판정은 참고용이에요. 공고는 2026년 12월 26일 기준 — 신청 전 공식 공고문을 꼭 확인하세요.</p>
   </footer>
+</div>
+
+<div class="notice-detail-backdrop" id="noticeDetailBackdrop" hidden>
+  <section class="notice-detail" role="dialog" aria-modal="true" aria-labelledby="noticeDetailTitle">
+    <button type="button" class="notice-detail-close" id="noticeDetailClose" aria-label="상세 요약 닫기">✕</button>
+    <div id="noticeDetailContent"></div>
+  </section>
 </div>
 
 <div class="sticky-summary">
@@ -3103,8 +3269,29 @@
   };
 
   /* 조건을 직접 입력(또는 '이 조건으로 공고 보기')하기 전에는
-     기본값 기준 가능성 배지를 보여주지 않는다 */
+     기본값 기준 가능성 배지를 보여주지 않는다.
+     한 번 입력한 조건은 계정 없이 이 브라우저(localStorage)에 저장해
+     다시 열어도 그대로 유지된다 */
   var conditionSet = false;
+  var CONDITION_STORAGE_KEY = "cheongyak-condition-v1";
+  try {
+    var savedCondition = JSON.parse(window.localStorage.getItem(CONDITION_STORAGE_KEY) || "null");
+    if (savedCondition && savedCondition.state) {
+      Object.keys(state).forEach(function (k) {
+        var v = savedCondition.state[k];
+        if (typeof state[k] === "number" && typeof v === "number" && isFinite(v)) state[k] = v;
+        else if (typeof state[k] === "string" && typeof v === "string" && v) state[k] = v;
+      });
+      conditionSet = savedCondition.conditionSet === true;
+    }
+  } catch (e) { /* 저장이 막힌 브라우저에서는 이번 화면에서만 유지한다 */ }
+  function persistCondition() {
+    if (!conditionSet) return;
+    try {
+      window.localStorage.setItem(CONDITION_STORAGE_KEY,
+        JSON.stringify({ conditionSet: true, state: state }));
+    } catch (e) { /* 저장 실패해도 화면 동작은 그대로 */ }
+  }
 
   var presets = {
     newlywed: { age: 31, marital: "married", marriageYears: 2, incomeSelf: 4200, incomeSpouse: 3200, assets: 18000, housing: "none", residence: "jeonse", children: 0, bankbookMonths: 60, nohouseYears: 3, history: "none", tax5: "yes" },
@@ -3865,7 +4052,7 @@
     return { agency: "LH", type: r[0], target: r[1], title: r[2], region: r[3],
       status: r[6].replace("공고중", "공고 중").replace("접수중", "접수 중"),
       meta: "공고 " + r[4] + " · 마감 " + r[5] + (r[10] ? " · " + r[10] : ""),
-      url: lhUrl(r[7], r[8], r[9]), closed: false, deadline: r[5],
+      url: lhUrl(r[7], r[8], r[9]), closed: false, deadline: r[5], posted: r[4],
       applyStart: r[10].indexOf("접수 12.28") !== -1 ? "2026.12.28" : null };
   }).concat([
     { agency: "SH", type: "장기전세·미리내집", target: "newlywed", title: "2026년 제2차 일반주택형 미리내집 입주자 모집공고 (신혼·신생아 매입임대주택Ⅱ)", region: "서울 강서·구로·도봉구",
@@ -4475,6 +4662,414 @@
     });
   }
 
+
+  /* ---------- 지역 필터 · 관심 공고 · 마감 임박/NEW · 상세 요약 ----------
+     관심 공고는 계정 없이 방문자 브라우저 localStorage에 저장한다.
+     같은 기기·브라우저에서 다시 열면 유지되고, 다른 기기와는 공유되지 않는다.
+     공고 데이터가 갱신돼 목록에서 사라져도 관심 목록에 남도록
+     저장할 때 공고 요약을 함께 보관하고, 지금 목록에 있으면 최신 정보로 보여준다 */
+  var regionFilter = "전체";
+  var REGION_DEFS = [
+    ["전체", "전체"], ["수원", "수원"], ["경기", "경기"], ["서울", "서울"],
+    ["인천", "인천"], ["부산", "부산"], ["대구", "대구"], ["대전", "대전"],
+    ["울산", "울산"], ["세종", "세종"], ["강원", "강원"], ["충북", "충북"],
+    ["충남", "충남"], ["전북", "전북"], ["전남광주", "광주·전남"],
+    ["경북", "경북"], ["경남", "경남"], ["제주", "제주"]
+  ];
+  function regionLabel(key) {
+    for (var i = 0; i < REGION_DEFS.length; i++) {
+      if (REGION_DEFS[i][0] === key) return REGION_DEFS[i][1];
+    }
+    return key;
+  }
+  /* 공고의 지역 문자열·제목에서 시·도 단위 지역을 뽑는다.
+     수원은 경기에도 함께 속한다(수원만 보기 / 경기 전체 보기 모두 가능) */
+  function noticeRegionKeys(n) {
+    var text = (n.region || "") + " " + (n.title || "");
+    var keys = [];
+    function add(k) { if (keys.indexOf(k) === -1) keys.push(k); }
+    if (text.indexOf("수원") !== -1) { add("수원"); add("경기"); }
+    if (/경기도|김포시|과천시|양주시|시흥시/.test(text)) add("경기");
+    if (text.indexOf("서울") !== -1) add("서울");
+    if (text.indexOf("인천") !== -1) add("인천");
+    if (text.indexOf("부산") !== -1) add("부산");
+    if (text.indexOf("대구") !== -1) add("대구");
+    if (text.indexOf("대전") !== -1) add("대전");
+    if (text.indexOf("울산") !== -1) add("울산");
+    if (text.indexOf("세종") !== -1) add("세종");
+    if (text.indexOf("강원") !== -1) add("강원");
+    if (/충청북도|충북/.test(text)) add("충북");
+    if (/충청남도|충남|천안시/.test(text)) add("충남");
+    if (text.indexOf("전북") !== -1) add("전북");
+    if (/전남광주|광주전남|전라남도|광주광역시/.test(text)) add("전남광주");
+    if (/경상북도|경북/.test(text)) add("경북");
+    if (/경상남도|경남/.test(text)) add("경남");
+    if (text.indexOf("제주") !== -1) add("제주");
+    return keys;
+  }
+  function inRegion(n) {
+    return regionFilter === "전체" || noticeRegionKeys(n).indexOf(regionFilter) !== -1;
+  }
+  function regionFiltered(list) { return list.filter(inRegion); }
+
+  /* 날짜: "2026.12.30" -> 그날 자정 기준 남은 일수 */
+  function parseNoticeDate(t) {
+    if (!t) return null;
+    var m = String(t).match(/(\d{4})\.(\d{2})\.(\d{2})/);
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function daysUntil(t) {
+    var d = parseNoticeDate(t);
+    if (!d) return null;
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((d - today) / 86400000);
+  }
+  function postedDate(n) {
+    if (n.posted) return n.posted;
+    var m = (n.meta || "").match(/공고\s*(\d{4}\.\d{2}\.\d{2})/);
+    return m ? m[1] : null;
+  }
+  /* 최근 3일 안에 올라온 공고만 NEW (공고일을 모르는 공고는 붙이지 않는다) */
+  function isNewNotice(n) {
+    if (n.closed) return false;
+    var posted = postedDate(n);
+    if (!posted) return false;
+    var ago = daysUntil(posted);
+    return ago !== null && ago <= 0 && ago >= -3;
+  }
+  function deadlineInfo(n) {
+    if (n.closed) return null;
+    var diff = daysUntil(n.deadline);
+    if (diff === null) return null;
+    if (diff < 0) return { diff: diff, label: "마감일 지남", cls: "tag-past", urgent: false };
+    if (diff === 0) return { diff: diff, label: "오늘 마감", cls: "tag-urgent", urgent: true };
+    if (diff <= 3) return { diff: diff, label: "마감 임박 D-" + diff, cls: "tag-urgent", urgent: true };
+    if (diff <= 7) return { diff: diff, label: "D-" + diff, cls: "tag-soon", urgent: false };
+    return { diff: diff, label: "D-" + diff, cls: "", urgent: false };
+  }
+  function noticeTags(n) {
+    var tags = [];
+    if (isNewNotice(n)) tags.push('<span class="n-tag tag-new">NEW</span>');
+    var info = deadlineInfo(n);
+    if (info && info.cls) {
+      tags.push('<span class="n-tag ' + info.cls + '">' + info.label + "</span>");
+    }
+    return tags.length ? '<span class="n-tags">' + tags.join("") + "</span>" : "";
+  }
+
+  /* ---------- 관심 공고 저장 (localStorage) ---------- */
+  var FAVORITES_STORAGE_KEY = "cheongyak-favorites-v1";
+  var savedNotices = [];
+  try {
+    var parsedSaved = JSON.parse(window.localStorage.getItem(FAVORITES_STORAGE_KEY) || "[]");
+    if (Array.isArray(parsedSaved)) {
+      savedNotices = parsedSaved.filter(function (n) {
+        return n && typeof n.url === "string" && typeof n.title === "string";
+      });
+    }
+  } catch (e) { savedNotices = []; }
+  function noticeId(n) { return n.url; }
+  function isSavedNotice(n) {
+    return savedNotices.some(function (x) { return x.url === n.url; });
+  }
+  function persistFavorites() {
+    try {
+      window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(savedNotices));
+    } catch (e) { /* 저장 실패해도 이번 화면에서는 유지된다 */ }
+  }
+  function findNoticeById(id) {
+    var pool = notices.concat(closedNotices, savedNotices);
+    for (var i = 0; i < pool.length; i++) {
+      if (pool[i].url === id) return pool[i];
+    }
+    return null;
+  }
+  /* 저장 목록 표시용: 지금 공고 목록에 있으면 최신 정보, 없으면 저장해둔 요약 */
+  function savedNoticeList() {
+    var list = savedNotices.map(function (saved) {
+      var current = notices.concat(closedNotices).filter(function (n) {
+        return n.url === saved.url;
+      })[0];
+      return current || saved;
+    });
+    return list.sort(function (a, b) {
+      if (!!a.closed !== !!b.closed) return a.closed ? 1 : -1;
+      var da = a.deadline || "9999", db = b.deadline || "9999";
+      return da < db ? -1 : da > db ? 1 : 0;
+    });
+  }
+  function favButtonHtml(n) {
+    var saved = isSavedNotice(n);
+    return '<button type="button" class="fav-btn" data-fav-id="' + escapeHtml(noticeId(n)) + '"' +
+      ' aria-pressed="' + saved + '" aria-label="' +
+      escapeHtml(n.title) + (saved ? " 관심 공고에서 빼기" : " 관심 공고에 저장") +
+      '" title="' + (saved ? "관심 공고에서 빼기" : "관심 공고에 저장") + '">' +
+      (saved ? "★" : "☆") + "</button>";
+  }
+  function syncFavButtons() {
+    document.querySelectorAll("[data-fav-id]").forEach(function (btn) {
+      var n = findNoticeById(btn.getAttribute("data-fav-id"));
+      if (!n) return;
+      var saved = isSavedNotice(n);
+      btn.setAttribute("aria-pressed", String(saved));
+      if (btn.classList.contains("fav-btn")) {
+        btn.textContent = saved ? "★" : "☆";
+        btn.setAttribute("aria-label",
+          n.title + (saved ? " 관심 공고에서 빼기" : " 관심 공고에 저장"));
+        btn.setAttribute("title", saved ? "관심 공고에서 빼기" : "관심 공고에 저장");
+      }
+      if (btn.classList.contains("detail-fav")) {
+        btn.innerHTML = (saved ? "★ 관심 저장됨" : "☆ 관심 공고 저장");
+      }
+    });
+    var countEl = document.getElementById("savedCount");
+    if (countEl) countEl.textContent = savedNotices.length + "건";
+    var entry = document.getElementById("savedEntry");
+    if (entry) {
+      entry.setAttribute("aria-expanded",
+        String(typeof explorer !== "undefined" && explorer.mode === "saved"));
+    }
+  }
+  function toggleFavorite(id) {
+    var n = findNoticeById(id);
+    if (!n) return;
+    if (isSavedNotice(n)) {
+      savedNotices = savedNotices.filter(function (x) { return x.url !== id; });
+    } else {
+      savedNotices.push({
+        agency: n.agency, type: n.type, target: n.target, title: n.title,
+        region: n.region, status: n.status, meta: n.meta, url: n.url,
+        closed: !!n.closed, deadline: n.deadline || null,
+        applyStart: n.applyStart || null, posted: postedDate(n)
+      });
+    }
+    persistFavorites();
+    syncFavButtons();
+    /* 관심 목록을 보고 있을 때 빼면 그 자리에서 목록을 다시 그린다.
+       그 밖의 목록은 별 표시만 바꿔 보던 화면이 밀리지 않게 한다 */
+    if (typeof explorer !== "undefined" && explorer.mode === "saved") renderExplorer();
+    syncFavButtons();
+  }
+
+  /* ---------- 지역 칩 · 건수 표시 ---------- */
+  function renderRegionTools() {
+    var chipsBox = document.getElementById("regionChips");
+    if (!chipsBox) return;
+    if (!chipsBox.children.length) {
+      chipsBox.innerHTML = REGION_DEFS.filter(function (def) {
+        return def[0] === "전체" ||
+          notices.some(function (n) { return noticeRegionKeys(n).indexOf(def[0]) !== -1; });
+      }).map(function (def) {
+        var count = def[0] === "전체" ? null
+          : notices.filter(function (n) {
+              return noticeRegionKeys(n).indexOf(def[0]) !== -1;
+            }).length;
+        return '<button type="button" class="region-chip" data-region="' + def[0] +
+          '" aria-pressed="false">' + def[1] +
+          (count === null ? "" : '<span class="region-count">' + count + "건</span>") +
+          "</button>";
+      }).join("");
+      chipsBox.querySelectorAll("[data-region]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          regionFilter = btn.getAttribute("data-region");
+          renderExplorer();
+          if (!document.getElementById("calendarSection").hidden) renderCalendar();
+          if (lastUnifiedQuery) renderUnifiedResults(lastUnifiedQuery);
+        });
+      });
+    }
+    chipsBox.querySelectorAll("[data-region]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed",
+        String(btn.getAttribute("data-region") === regionFilter));
+    });
+    var scoped = regionFiltered(notices);
+    var newCount = scoped.filter(isNewNotice).length;
+    var urgentCount = scoped.filter(function (n) {
+      var info = deadlineInfo(n);
+      return info && info.urgent;
+    }).length;
+    var summary = document.getElementById("regionFilterSummary");
+    if (summary) {
+      summary.textContent = (regionFilter === "전체"
+        ? "전국 공고를 모두 보여줘요."
+        : regionLabel(regionFilter) + " 공고 " + scoped.length + "건만 보여줘요.") +
+        (newCount ? " NEW " + newCount + "건" : "") +
+        (urgentCount ? " · 마감 임박 " + urgentCount + "건" : "");
+    }
+    syncFavButtons();
+  }
+  /* 지역을 고르면 기관·임대/분양 건수도 그 지역 기준으로 바꾼다.
+     전체로 돌아오면 원래 표시로 되돌린다 */
+  function updateNoticeCounts() {
+    document.querySelectorAll("[data-agency]").forEach(function (card) {
+      var countEl = card.querySelector(".open-count");
+      if (!countEl) return;
+      if (!countEl.getAttribute("data-original")) {
+        countEl.setAttribute("data-original", countEl.textContent);
+      }
+      if (regionFilter === "전체") {
+        countEl.textContent = countEl.getAttribute("data-original");
+        return;
+      }
+      var openType = card.getAttribute("data-open-type");
+      var count = notices.filter(function (n) {
+        return n.agency === card.getAttribute("data-agency") &&
+          (!openType || n.type === openType) && inRegion(n);
+      }).length;
+      countEl.textContent = count + "건";
+    });
+    [[".kind-rent .kind-total", function (n) { return n.agency !== "청약홈"; }],
+     [".kind-sale .kind-total", function (n) { return n.agency === "청약홈"; }]]
+    .forEach(function (pair) {
+      var el = document.querySelector(pair[0]);
+      if (!el) return;
+      if (!el.getAttribute("data-original")) {
+        el.setAttribute("data-original", el.textContent);
+      }
+      el.textContent = regionFilter === "전체"
+        ? el.getAttribute("data-original")
+        : notices.filter(function (n) { return pair[1](n) && inRegion(n); }).length + "건";
+    });
+  }
+
+  /* ---------- 공고 상세 요약 ---------- */
+  var detailReturnFocus = null;
+  function householdText(n) {
+    var m = (n.meta || "").match(/([\d,]+)\s*(세대|호)/);
+    return m ? m[1] + m[2] : null;
+  }
+  function scheduleText(n) {
+    if (n.applyStart && n.deadline) return n.applyStart + " ~ " + n.deadline;
+    if (n.deadline) return "마감 " + n.deadline;
+    return null;
+  }
+  function openNoticeDetail(id, trigger) {
+    var n = findNoticeById(id);
+    if (!n) return;
+    detailReturnFocus = trigger || document.activeElement;
+    var info = deadlineInfo(n);
+    var households = householdText(n);
+    var schedule = scheduleText(n);
+    var posted = postedDate(n);
+    var status = noticeStatus(n);
+    var eligibility = n.closed
+      ? "이미 접수 마감된 공고예요."
+      : !conditionSet
+        ? "아직 내 조건을 입력하지 않았어요. 조건을 입력하면 이 공고의 신청 가능성을 보여줘요. " +
+          '<button type="button" id="detailSetCondition">내 조건 설정하기</button>'
+        : status === "ok"
+          ? "내 조건 기준 <strong>신청 가능성 있음</strong>으로 보여요. 지역 거주 요건 등 세부 조건은 공고문에서 확인하세요."
+          : status === "check"
+            ? "내 조건 기준 <strong>확인 필요</strong>예요. 소득·자산·지역 거주 요건 등 세부 조건을 공고문에서 확인하세요."
+            : "내 조건 기준으로는 <strong>신청이 어려워</strong> 보여요. 자격완화 여부 등 예외는 공고문에서 확인하세요.";
+    document.getElementById("noticeDetailContent").innerHTML =
+      '<div class="detail-eyebrow">' + escapeHtml(n.agency) + " · " +
+        escapeHtml(n.type === "분양" ? "민간 분양" : n.type) + " · " +
+        escapeHtml(n.region || "") + "</div>" +
+      '<h3 id="noticeDetailTitle">' + escapeHtml(n.title) + "</h3>" +
+      '<div class="detail-tags">' + noticeBadge(n) +
+        (isNewNotice(n) ? '<span class="n-tag tag-new">NEW · 최근 3일 안에 올라온 공고</span>' : "") +
+        (info ? '<span class="n-tag ' + (info.cls || "tag-soon") + '">' +
+          (info.diff < 0 ? info.label : "마감까지 " + info.label.replace("마감 임박 ", "")) +
+          "</span>" : "") +
+      "</div>" +
+      '<div class="detail-grid">' +
+        '<div class="detail-cell"><span class="d-label">세대수</span>' +
+          '<span class="d-value">' + (households || "공고문 확인") + "</span>" +
+          (households ? "" : '<span class="d-sub">여기 모아둔 정보에는 세대수가 없어요</span>') +
+        "</div>" +
+        '<div class="detail-cell"><span class="d-label">지역</span>' +
+          '<span class="d-value">' + escapeHtml(n.region || "공고문 확인") + "</span></div>" +
+        '<div class="detail-cell"><span class="d-label">접수 일정</span>' +
+          '<span class="d-value">' + (schedule || "공고문 확인") + "</span>" +
+          (posted ? '<span class="d-sub">공고 ' + posted + "</span>" : "") +
+        "</div>" +
+        '<div class="detail-cell"><span class="d-label">상태</span>' +
+          '<span class="d-value">' + escapeHtml(n.status || (n.closed ? "접수 마감" : "공고 중")) + "</span>" +
+          (info && info.diff >= 0
+            ? '<span class="d-sub">마감까지 ' + info.diff + "일 남았어요</span>" : "") +
+        "</div>" +
+      "</div>" +
+      '<div class="detail-eligibility"><strong>자격 요약</strong> · ' +
+        escapeHtml(basisText[n.target] || "공고별 기준 확인 필요") + "<br />" +
+        eligibility + "</div>" +
+      (n.meta ? '<p class="detail-meta">' + escapeHtml(n.meta) + "</p>" : "") +
+      '<div class="detail-actions">' +
+        '<button type="button" class="detail-fav" data-fav-id="' + escapeHtml(noticeId(n)) +
+          '" aria-pressed="' + isSavedNotice(n) + '">' +
+          (isSavedNotice(n) ? "★ 관심 저장됨" : "☆ 관심 공고 저장") + "</button>" +
+        '<a class="detail-official" href="' + escapeHtml(n.url) +
+          '" target="_blank" rel="noopener">공식 공고문 보기 ↗</a>' +
+      "</div>";
+    var backdrop = document.getElementById("noticeDetailBackdrop");
+    backdrop.hidden = false;
+    document.body.classList.add("detail-open");
+    var setBtn = document.getElementById("detailSetCondition");
+    if (setBtn) setBtn.addEventListener("click", function () {
+      closeNoticeDetail();
+      openConditionForm();
+    });
+    document.getElementById("noticeDetailClose").focus();
+  }
+  function closeNoticeDetail() {
+    var backdrop = document.getElementById("noticeDetailBackdrop");
+    if (backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.classList.remove("detail-open");
+    if (detailReturnFocus && detailReturnFocus.focus) {
+      try { detailReturnFocus.focus({ preventScroll: true }); }
+      catch (e) { detailReturnFocus.focus(); }
+    }
+    detailReturnFocus = null;
+  }
+  document.getElementById("noticeDetailClose")
+    .addEventListener("click", closeNoticeDetail);
+  document.getElementById("noticeDetailBackdrop")
+    .addEventListener("click", function (e) {
+      if (e.target === e.currentTarget) closeNoticeDetail();
+    });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeNoticeDetail();
+  });
+  /* 공고 줄·달력 일정 클릭은 상세 요약으로, 별 버튼은 관심 저장으로.
+     목록이 다시 그려져도 동작하도록 문서 전체에서 한 번만 연결한다 */
+  document.addEventListener("click", function (e) {
+    var fav = e.target.closest ? e.target.closest("[data-fav-id]") : null;
+    if (fav) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavorite(fav.getAttribute("data-fav-id"));
+      return;
+    }
+    var clearRegion = e.target.closest ? e.target.closest("[data-clear-region]") : null;
+    if (clearRegion) {
+      regionFilter = "전체";
+      renderExplorer();
+      if (lastUnifiedQuery) renderUnifiedResults(lastUnifiedQuery);
+      return;
+    }
+    var detail = e.target.closest ? e.target.closest("[data-notice-detail]") : null;
+    if (detail) {
+      e.preventDefault();
+      openNoticeDetail(detail.getAttribute("data-notice-detail"), detail);
+    }
+  });
+  document.getElementById("savedEntry").addEventListener("click", function () {
+    if (explorer.mode === "saved") {
+      explorer.mode = null;
+      renderExplorer();
+      return;
+    }
+    explorer.mode = "saved";
+    explorer.agency = null;
+    explorer.type = null;
+    explorer.query = "";
+    document.getElementById("noticeSearchInput").value = "";
+    openExplorer();
+  });
+
   var agencyTypes = {
     LH: [
       { type: "행복주택", gloss: "청년·신혼 등이 시세 60~80%로 빌려 사는 집 · 신혼희망타운 행복주택 5건 포함" },
@@ -4632,14 +5227,19 @@
     if (!n.status) n.status = n.closed ? "접수 마감" : "공고 중";
   });
   function noticeRow(n) {
-    return '<a class="notice-row' + (n.closed ? " is-closed" : "") + '" href="' + n.url + '" target="_blank" rel="noopener" title="' + escapeHtml(n.title) + '">' +
-      '<span class="n-title">' + n.title + '</span>' +
-      '<span class="n-side">' + noticeBadge(n) + '<span class="n-arrow" aria-hidden="true">↗</span></span>' +
+    var tags = noticeTags(n);
+    return '<div class="notice-row' + (n.closed ? " is-closed" : "") + '">' +
+      '<span class="n-title"><button type="button" class="n-title-btn" data-notice-detail="' +
+        escapeHtml(noticeId(n)) + '" aria-label="' + escapeHtml(n.title) + ' 상세 요약 보기">' +
+        escapeHtml(n.title) + '</button></span>' +
+      '<span class="n-side">' + noticeBadge(n) + favButtonHtml(n) +
+        '<span class="n-arrow" aria-hidden="true">›</span></span>' +
       '<span class="n-meta">' +
+      (tags || "") +
       '<span><span class="n-type">' + n.agency + " " + (n.type === "분양" ? "민간 분양" : n.type) + '</span> · ' + n.region + '</span>' +
       '<span><span class="n-status' + (n.closed ? " closed" : "") + '">● ' + n.status + '</span> · ' + n.meta + '</span>' +
       '<span class="n-basis"><b>' + (conditionSet ? "내 조건" : "판정 기준") + '</b> · ' + basisText[n.target] + '</span>' +
-      '</span></a>';
+      '</span></div>';
   }
   function countBy(list, s) {
     return list.filter(function (n) { return noticeStatus(n) === s; }).length;
@@ -4657,11 +5257,13 @@
   }
   function explorerFoot() {
     if (!conditionSet) {
-      return '<p class="explorer-foot"><button type="button" id="explorerToCheck">내 조건을 입력</button>하면 공고마다 신청 가능성이 붙어요. 공고를 누르면 기관 공고문으로 이동합니다.</p>';
+      return '<p class="explorer-foot"><button type="button" id="explorerToCheck">내 조건을 입력</button>하면 공고마다 신청 가능성이 붙어요. 공고를 누르면 세대수·일정·자격 요약을 먼저 보여줘요.</p>';
     }
-    return '<p class="explorer-foot">자격 배지는 <button type="button" id="explorerToCheck">내 조건</button> 입력값 기준 참고 판정이에요. 공고를 누르면 기관 공고문으로 이동합니다. 지역 거주 요건처럼 여기서 묻지 않은 조건은 공고문에서 확인하세요.</p>';
+    return '<p class="explorer-foot">자격 배지는 <button type="button" id="explorerToCheck">내 조건</button> 입력값 기준 참고 판정이에요. 공고를 누르면 세대수·일정·자격 요약을 먼저 보여줘요. 지역 거주 요건처럼 여기서 묻지 않은 조건은 공고문에서 확인하세요.</p>';
   }
   function renderExplorer() {
+    renderRegionTools();
+    updateNoticeCounts();
     var box = document.getElementById("explorer");
     document.querySelectorAll("[data-agency]").forEach(function (b) {
       var openType = b.getAttribute("data-open-type");
@@ -4672,8 +5274,8 @@
     [["LH", "mineLH"], ["SH", "mineSH"], ["GH", "mineGH"],
      ["청약홈", "mineBunyangPrivate", "분양"], ["청약홈", "mineBunyangPublic", "공공분양"]].forEach(function (pair) {
       var a = pair[0], onlyType = pair[2];
-      var mine = notices.filter(function (n) { return n.agency === a && (!onlyType || n.type === onlyType) && noticeStatus(n) === "ok"; }).length;
-      var check = notices.filter(function (n) { return n.agency === a && (!onlyType || n.type === onlyType) && noticeStatus(n) === "check"; }).length;
+      var mine = notices.filter(function (n) { return n.agency === a && (!onlyType || n.type === onlyType) && inRegion(n) && noticeStatus(n) === "ok"; }).length;
+      var check = notices.filter(function (n) { return n.agency === a && (!onlyType || n.type === onlyType) && inRegion(n) && noticeStatus(n) === "check"; }).length;
       document.getElementById(pair[1]).innerHTML = !conditionSet
         ? "<span>조건 입력하면</span> <span>가능성 표시</span>"
         : mine
@@ -4688,54 +5290,76 @@
     /* 펼침 패널은 누른 카드가 속한 영역 바로 아래에 연다:
        임대 기관(LH·SH·GH)은 임대 영역 아래, 분양(민간·공공)은 분양 영역 아래.
        검색은 임대·분양 전체를 찾는 것이라 기존 위치(분양 아래)를 유지한다 */
-    var anchor = (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
-      ? document.querySelector(".kind-rent")
-      : document.querySelector(".kind-sale");
+    var anchor = explorer.mode === "saved"
+      ? document.querySelector(".notice-tools")
+      : (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
+        ? document.querySelector(".kind-rent")
+        : document.querySelector(".kind-sale");
     if (anchor && box.previousElementSibling !== anchor) {
       anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }
     /* 펼쳐진 패널 색은 누른 카드의 영역(임대/분양)을 따라간다.
        검색은 두 영역 전체를 찾는 것이라 어느 쪽 색도 입히지 않는다 */
     box.classList.toggle("is-rent",
-      explorer.mode !== "search" && !!explorer.agency && explorer.agency !== "청약홈");
+      explorer.mode !== "search" && explorer.mode !== "saved" &&
+      !!explorer.agency && explorer.agency !== "청약홈");
     box.classList.toggle("is-sale",
-      explorer.mode !== "search" && explorer.agency === "청약홈");
+      explorer.mode !== "search" && explorer.mode !== "saved" &&
+      explorer.agency === "청약홈");
     box.hidden = false;
     var html = "";
     if (explorer.mode === "agency") {
       var types = agencyTypes[explorer.agency];
       html = explorerHead(agencyName[explorer.agency] + (explorer.agency === "청약홈" ? "" : " · 임대") + " 공고, 종류별로",
+        (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 골랐어요. ") +
         "종류를 누르면 실제 공고 리스트가 나와요.", "기관 선택으로");
       html += '<div class="type-list">' + types.map(function (t) {
-        var list = notices.filter(function (n) { return n.agency === explorer.agency && n.type === t.type; });
+        var list = notices.filter(function (n) { return n.agency === explorer.agency && n.type === t.type && inRegion(n); });
         var ok = countBy(list, "ok"), chk = countBy(list, "check");
         return '<button type="button" class="type-row' + (list.length ? "" : " zero") + '" data-type="' + t.type + '">' +
           '<span class="t-main"><span class="t-name">' + (t.label || t.type) + '</span><span class="t-gloss">' + t.gloss + '</span></span>' +
           '<span class="t-count">' + list.length + '건' + (list.length
             ? (conditionSet ? "<small>" + (ok ? "가능성 " + ok + "건" : "확인 필요 " + chk + "건") + "</small>" : "<small>조건 입력 전</small>")
-            : "<small>지금 없음</small>") + '</span></button>';
+            : "<small>" + (regionFilter === "전체" ? "지금 없음" : "이 지역 없음") + "</small>") + '</span></button>';
       }).join("") + "</div>";
     } else if (explorer.mode === "type") {
       var tInfo = agencyTypes[explorer.agency].filter(function (t) { return t.type === explorer.type; })[0];
-      var all = notices.filter(function (n) { return n.agency === explorer.agency && n.type === explorer.type; });
+      var all = notices.filter(function (n) { return n.agency === explorer.agency && n.type === explorer.type && inRegion(n); });
       var list2 = visibleNotices(all);
       var typeLabel = tInfo && tInfo.label ? tInfo.label : explorer.type;
       html = explorerHead(agencyName[explorer.agency] + " " + typeLabel + " " + all.length + "건",
-        tInfo ? tInfo.gloss : "",
+        (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 · ") +
+        (tInfo ? tInfo.gloss : ""),
         explorer.agency === "청약홈" ? "분양 선택으로" : agencyName[explorer.agency] + " 종류 목록으로");
       if (!all.length) {
-        html += '<div class="explorer-empty">' + (tInfo && tInfo.zero ? tInfo.zero : "지금 공고 중인 " + typeLabel + " 공고가 없어요.") +
+        html += '<div class="explorer-empty">' + (regionFilter !== "전체"
+          ? regionLabel(regionFilter) + "에는 지금 " + typeLabel + " 공고가 없어요. 위 지역 칩에서 전체를 누르면 다른 지역 공고도 볼 수 있어요."
+          : (tInfo && tInfo.zero ? tInfo.zero : "지금 공고 중인 " + typeLabel + " 공고가 없어요.")) +
           '<br /><a href="' + agencyOfficial[explorer.agency] + '" target="_blank" rel="noopener">' + explorer.agency + ' 공고 목록에서 직접 확인하기 ↗</a></div>';
       } else if (!list2.length) {
         html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 공고가 없어요. 위 필터를 끄면 전체 ' + all.length + '건을 볼 수 있어요.</div>';
       } else {
         html += '<div class="notice-list">' + list2.map(noticeRow).join("") + "</div>";
       }
+    } else if (explorer.mode === "saved") {
+      /* 관심 공고: 지역 필터와 상관없이 저장한 공고를 마감 가까운 순으로 */
+      var savedList = savedNoticeList();
+      var savedShown = visibleNotices(savedList);
+      html = explorerHead("관심 공고 " + savedList.length + "건",
+        "이 기기·브라우저에 저장된 공고예요. 마감 가까운 순으로 보여줘요.",
+        "관심 공고 닫기");
+      if (!savedList.length) {
+        html += '<div class="explorer-empty">아직 저장한 공고가 없어요. 공고 옆 ☆를 누르면 계정 없이 이 기기·브라우저에 저장돼, 다시 열어도 여기에 남아요.</div>';
+      } else if (!savedShown.length) {
+        html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 관심 공고가 없어요. 위 필터를 끄면 전체 ' + savedList.length + '건을 볼 수 있어요.</div>';
+      } else {
+        html += '<div class="notice-list">' + savedShown.map(noticeRow).join("") + "</div>";
+      }
     } else { /* search: 현재 공고 먼저, 최근 3개월 마감 공고는 뒤에 마감 표시로.
                 '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
       var q = explorer.query.replace(/\s+/g, "").toLowerCase();
-      var matchedAll = matchNotices(notices, q);
-      var matchedClosedAll = matchNotices(closedNotices, q);
+      var matchedAll = regionFiltered(matchNotices(notices, q));
+      var matchedClosedAll = regionFiltered(matchNotices(closedNotices, q));
       var matched = excludeClosed
         ? matchedAll.filter(function (n) { return !n.closed; }) : matchedAll;
       var matchedClosed = excludeClosed ? [] : matchedClosedAll;
@@ -4743,11 +5367,12 @@
         ? matchedAll.filter(function (n) { return n.closed; }).length + matchedClosedAll.length : 0;
       html = explorerHead('"' + escapeHtml(explorer.query) + '" 검색 결과 ' +
           (matched.length + matchedClosed.length) + "건",
-        excludeClosed
+        (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 골랐어요. ") +
+        (excludeClosed
           ? "기관별로 나눠서 보여드려요. 마감 공고는 제외했어요" +
             (hiddenClosed ? " (마감 " + hiddenClosed + "건 숨김)" : "") +
-            ". 공고를 누르면 기관 공고문으로 이동해요."
-          : "기관별로 나눠서 보여드려요. 마감 공고는 현재 공고 뒤에 붙어요. 공고를 누르면 기관 공고문으로 이동해요.",
+            ". 공고를 누르면 상세 요약을 먼저 보여줘요."
+          : "기관별로 나눠서 보여드려요. 마감 공고는 현재 공고 뒤에 붙어요. 공고를 누르면 상세 요약을 먼저 보여줘요."),
         "검색 결과 닫기");
       ["LH", "SH", "GH", "청약홈"].forEach(function (a) {
         var gAll = matched.filter(function (n) { return n.agency === a; });
@@ -4831,6 +5456,7 @@
     "결혼·출산·육아": "tint-peach", "생활비·일": "tint-yellow"
   };
   function render() {
+    persistCondition(); /* 입력한 조건은 이 브라우저에 저장해 다시 열어도 유지 */
     var keepY = window.scrollY; /* 다시 그려도 보던 화면 그대로 */
     var d = derived();
     var results = programs.map(function (p, i) {
@@ -5115,6 +5741,7 @@
   function calendarEvents() {
     var map = {};
     notices.forEach(function (n) {
+      if (!inRegion(n)) return;
       if (conditionSet && calendarOnlyMine) {
         var st = noticeStatus(n);
         if (st !== "ok" && st !== "check") return;
@@ -5139,9 +5766,11 @@
     filterBar.innerHTML = conditionSet
       ? "<span>" + (calendarOnlyMine
           ? "<b>내 조건 가능성 있는 일정만</b> 보여줘요."
-          : "전체 일정을 가능성별로 나눠 보여줘요.") + "</span>" +
+          : "전체 일정을 가능성별로 나눠 보여줘요.") +
+        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 골랐어요.") + "</span>" +
         '<button type="button" id="calendarFilterBtn">' + (calendarOnlyMine ? "전체 일정 보기" : "내 조건만 보기") + "</button>"
-      : "<span>전체 일정을 <b>기관별로</b> 보여줘요. 조건을 입력하면 내 조건별로 분류돼요.</span>" +
+      : "<span>전체 일정을 <b>기관별로</b> 보여줘요. 조건을 입력하면 내 조건별로 분류돼요." +
+        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 골랐어요.") + "</span>" +
         '<button type="button" id="calendarSetCondition">내 조건 설정</button>';
     var filterBtn = document.getElementById("calendarFilterBtn");
     if (filterBtn) filterBtn.addEventListener("click", function () { calendarOnlyMine = !calendarOnlyMine; renderCalendar(); });
@@ -5198,11 +5827,15 @@
       return a.kind === b.kind ? 0 : a.kind === "start" ? -1 : 1;
     });
     function eventRow(e) {
-      return '<a class="calendar-event" href="' + e.n.url + '" target="_blank" rel="noopener" title="' + escapeHtml(e.n.title) + '">' +
+      return '<a class="calendar-event" href="' + e.n.url + '" data-notice-detail="' + escapeHtml(noticeId(e.n)) + '" title="' + escapeHtml(e.n.title) + ' 상세 요약 보기">' +
         '<span class="ev-kind ' + (e.kind === "start" ? "ev-start" : "ev-end") + '">' +
         (e.kind === "start" ? "접수 시작" : "접수 마감") + "</span>" +
         '<span class="ev-main"><span class="ev-title">' + e.n.title + "</span>" +
         '<span class="ev-meta">' + e.n.agency + " · " + (e.n.type === "분양" ? "민간 분양" : e.n.type) + " · " + e.n.region +
+        (isNewNotice(e.n) ? '<span class="n-tag tag-new">NEW</span>' : "") +
+        (function () { var info = deadlineInfo(e.n);
+          return info && info.cls ? '<span class="n-tag ' + info.cls + '">' + info.label + "</span>" : ""; })() +
+        (isSavedNotice(e.n) ? '<span class="n-tag tag-saved">★ 관심</span>' : "") +
         (conditionSet ? '<span class="ev-badge">' + noticeBadge(e.n) + "</span>" : "") + "</span></span>" +
         '<span class="n-arrow" aria-hidden="true">›</span></a>';
     }
@@ -5292,8 +5925,15 @@
   }
   function renderUnifiedResults(q) {
     var needle = q.replace(/\s+/g, "").toLowerCase();
-    var matchedNoticesAll = matchNotices(notices, needle);
-    var matchedClosedAll = matchNotices(closedNotices, needle);
+    var matchedNoticesAll = regionFiltered(matchNotices(notices, needle));
+    var matchedClosedAll = regionFiltered(matchNotices(closedNotices, needle));
+    var regionNote = document.getElementById("unifiedRegionNote");
+    if (regionNote) {
+      regionNote.hidden = regionFilter === "전체";
+      regionNote.innerHTML = regionFilter === "전체" ? ""
+        : "<span>청약 공고는 " + regionLabel(regionFilter) + "만 보여줘요</span>" +
+          '<button type="button" data-clear-region>전체 지역 보기</button>';
+    }
     /* '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
     var matchedNotices = excludeClosed
       ? matchedNoticesAll.filter(function (n) { return !n.closed; }) : matchedNoticesAll;
