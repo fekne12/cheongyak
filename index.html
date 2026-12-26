@@ -4168,19 +4168,22 @@
     background: var(--step-accent); color: #fff;
   }
   @media (max-width: 640px) {
-    /* 세 단계가 한 줄에 들어가도록 번호를 위에, 이름을 아래에 둔다.
-       이름은 두 줄 높이를 미리 확보해 칸 높이가 서로 어긋나지 않는다 */
-    .start-steps { gap: 3px; padding: 4px; border-radius: 22px; }
-    .start-steps li { padding: 0; font-size: 11px; }
-    .start-steps .step-btn, .start-steps .step-static {
-      flex-direction: column; gap: 4px; min-height: 58px;
-      padding: 7px 2px 6px; border-radius: 18px;
+    /* 폰에서도 번호와 이름을 가로 한 줄로 둔다. 이름이 두 줄로
+       접히지 않도록 글자 크기를 화면 폭에 맞춰 줄이고, 번호 원과
+       사이 간격도 함께 좁힌다 */
+    .start-steps { gap: 2px; padding: 4px; border-radius: 999px; }
+    .start-steps li {
+      padding: 0; white-space: nowrap;
+      font-size: clamp(9px, 2.85vw, 11.5px); letter-spacing: -0.04em;
     }
-    .start-steps .step-num { width: 20px; height: 20px; font-size: 11.5px; }
+    .start-steps .step-btn, .start-steps .step-static,
+    .home-view .start-steps .step-btn {
+      flex-direction: row; gap: 4px; min-height: 42px;
+      padding: 7px 1px; border-radius: 999px;
+    }
+    .start-steps .step-num { width: 18px; height: 18px; font-size: 10.5px; }
     .start-steps .step-label {
-      display: flex; align-items: center; justify-content: center;
-      min-height: 2.5em; white-space: normal; text-align: center;
-      line-height: 1.25; word-break: keep-all;
+      white-space: nowrap; line-height: 1.2; word-break: keep-all;
     }
   }
   /* ---------- 순서 바: 세 단계로 통일 + 내 조건 화면에서도 유지 ----------
