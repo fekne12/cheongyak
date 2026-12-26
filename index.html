@@ -3743,6 +3743,67 @@
   body[data-view="condition"] { --flash-rgb: 91, 42, 86; }
   body[data-view="condition"] .sticky-summary button { background: #1d1d1f; }
   .menu-item[data-menu-go="condition"] .menu-label { color: #5b2a56; }
+
+  /* 청약·정책 위쪽 '내 조건 적용 중' 줄은 하단 '조건 바꾸기'와 중복이라
+     없앴다. 조건 진입은 하단 고정 바 하나로만 남긴다.
+     데스크톱에서는 하단 바가 숨어 있었으므로, 청약·정책 화면에서는
+     우하단 떠 있는 카드로 보여줘 같은 버튼을 쓸 수 있게 한다 */
+  @media (min-width: 900px) {
+    body[data-view="cheongyak"] .sticky-summary,
+    body[data-view="policy"] .sticky-summary {
+      display: flex; left: auto; right: 24px; bottom: 24px;
+      width: min(460px, calc(100vw - 48px));
+      border: 1.5px solid #b9c9dc; border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(16, 24, 38, .20);
+      padding: 12px 14px;
+    }
+    body[data-view="cheongyak"] .sticky-summary { border-color: #dcb3ba; }
+    body[data-view="cheongyak"], body[data-view="policy"] { padding-bottom: 104px; }
+    body[data-view="cheongyak"] .scroll-top-btn,
+    body[data-view="policy"] .scroll-top-btn { bottom: 112px; }
+  }
+  /* 조건 줄이 빠진 만큼 본문 시작 간격을 줄인다 */
+  #viewCheongyak .cheongyak-panel { margin-top: 26px; }
+  #viewPolicy .policy-cat-toolbar { margin-top: 28px; }
+  @media (max-width: 640px) {
+    #viewCheongyak .cheongyak-panel { margin-top: 22px; }
+    #viewPolicy .policy-cat-toolbar { margin-top: 24px; }
+  }
+  /* 예시 불러오기: 지금 조건과 똑같은 예시는 선택된 색으로 표시 */
+  .form-card .preset-btn[aria-pressed="true"],
+  #viewCondition .form-card .preset-btn[aria-pressed="true"] {
+    background: var(--cond-accent, #5b2a56); color: #fff; font-weight: 850;
+    box-shadow: 0 6px 16px rgba(91, 42, 86, .24);
+  }
+
+  /* 청약 공고 박스: 붉은 기를 한 단계 연하게.
+     기관 카드와 펼친 공고 줄이 같은 색조를 쓰므로 함께 낮추고,
+     글자·선택 링 같은 강조색은 그대로 둬 구분은 유지한다 */
+  #viewCheongyak .kind-rent, #viewCheongyak .explorer.is-rent {
+    --kind-line: rgba(134, 32, 47, .11); --kind-panel: #fef8f9;
+    --kind-row-a: #fef9fa; --kind-row-b: #f9e9ec; --kind-row-hover: #f6e1e6;
+  }
+  #viewCheongyak .kind-sale, #viewCheongyak .explorer.is-sale {
+    --kind-line: rgba(205, 68, 38, .11); --kind-panel: rgba(238, 84, 52, .032);
+    --kind-row-a: rgba(238, 84, 52, .035); --kind-row-b: rgba(226, 62, 38, .075);
+    --kind-row-hover: rgba(226, 62, 38, .10);
+  }
+  #viewCheongyak .kind-rent .agency-card {
+    background: linear-gradient(155deg, #fef9fa 0%, #fdf3f4 55%, #f9e9ec 100%);
+  }
+  #viewCheongyak .kind-sale .agency-card {
+    background: linear-gradient(160deg,
+      rgba(238, 84, 52, .035) 0%, rgba(226, 62, 38, .075) 100%);
+    box-shadow: 0 18px 44px rgba(210, 70, 40, .035);
+  }
+  #viewCheongyak .agency-card {
+    box-shadow: 0 1px 2px rgba(134, 32, 47, .04),
+      0 8px 20px rgba(134, 32, 47, .05);
+  }
+  #viewCheongyak .agency-card:hover {
+    box-shadow: 0 2px 4px rgba(134, 32, 47, .04),
+      0 12px 26px rgba(134, 32, 47, .07);
+  }
 </style>
 </head>
 <body data-view="home">
@@ -3841,14 +3902,6 @@
   <div class="closed-exclude-row">
     <label class="closed-exclude"><input type="checkbox" class="closed-exclude-check" checked /><span>마감 공고 제외</span></label>
   </div>
-  <div class="condition-bar" id="conditionBar">
-    <div class="condition-bar-main">
-      <strong id="conditionBarTitle"><span class="num-badge">1</span>내 조건 먼저 정하기</strong>
-      <span id="conditionBarSub">입력하면 공고마다 가능성 표시</span>
-    </div>
-    <button type="button" id="conditionBarBtn">작성하기 ›</button>
-  </div>
-  <div class="condition-divider" aria-hidden="true"></div>
   <section class="cheongyak-panel" aria-label="청약 공고 영역">
   <div class="notice-tools" aria-label="공고 지역 필터와 관심 공고">
     <div class="notice-tools-head">
@@ -3974,14 +4027,6 @@
     </button>
   </form>
   <div id="policySearchResults" hidden aria-live="polite"></div>
-  <div class="condition-bar" id="policyConditionBar">
-    <div class="condition-bar-main">
-      <strong id="policyConditionBarTitle"><span class="num-badge">1</span>내 조건 먼저 정하기</strong>
-      <span id="policyConditionBarSub">입력하면 정책마다 가능성 표시</span>
-    </div>
-    <button type="button" id="policyConditionBarBtn">작성하기 ›</button>
-  </div>
-  <div class="condition-divider" aria-hidden="true"></div>
   <div id="policyCards" aria-label="청년·신혼 지원받기 종류별"></div>
 
   <button type="button" class="check-entry" id="checkEntry" aria-controls="viewCondition">
@@ -4001,9 +4046,9 @@
       <div class="form-card">
         <div class="presets">
           <span class="label">예시 불러오기</span>
-          <button class="preset-btn" type="button" data-preset="newlywed">신혼 맞벌이</button>
-          <button class="preset-btn" type="button" data-preset="single">자취 청년</button>
-          <button class="preset-btn" type="button" data-preset="bunyang">분양권 보유 신혼</button>
+          <button class="preset-btn" type="button" data-preset="newlywed" aria-pressed="false">신혼 맞벌이</button>
+          <button class="preset-btn" type="button" data-preset="single" aria-pressed="false">자취 청년</button>
+          <button class="preset-btn" type="button" data-preset="bunyang" aria-pressed="false">분양권 보유 신혼</button>
         </div>
 
         <div class="cond-group is-open" data-cond-group="basic">
@@ -6823,22 +6868,13 @@
     var maritalText = state.marital === "single" ? "미혼" : state.marital === "soon" ? "결혼 예정" : "기혼 " + state.marriageYears + "년차";
     var housingText = state.housing === "none" ? "무주택" : state.housing === "bunyang" ? "분양권·입주권 보유" : "주택 보유";
     document.body.classList.toggle("condition-set", conditionSet);
-    /* 청약·정책 조건 바는 같은 조건을 공유한다 */
-    [
-      ["conditionBar", "conditionBarTitle", "conditionBarSub", "conditionBarBtn", "입력하면 공고마다 가능성 표시"],
-      ["policyConditionBar", "policyConditionBarTitle", "policyConditionBarSub", "policyConditionBarBtn", "입력하면 정책마다 가능성 표시"]
-    ].forEach(function (bar) {
-      document.getElementById(bar[0]).classList.toggle("is-set", conditionSet);
-      var barTitle = document.getElementById(bar[1]);
-      if (conditionSet) {
-        barTitle.innerHTML = '<span class="condition-check" aria-hidden="true">✓</span>내 조건 적용 중';
-      } else {
-        barTitle.innerHTML = '<span class="num-badge">1</span>내 조건 먼저 정하기';
-      }
-      document.getElementById(bar[2]).innerHTML = conditionSet
-        ? '<span class="seg">' + maritalText + '</span> · <span class="seg">연소득 ' + fmtMan(d.incomeSum) + '</span> · <span class="seg">' + housingText + "</span>"
-        : bar[4];
-      document.getElementById(bar[3]).textContent = conditionSet ? "바꾸기 ›" : "작성하기 ›";
+    /* 예시 불러오기: 지금 조건과 똑같은 예시만 선택 색으로 표시한다.
+       예시를 누른 뒤 값을 바꾸면 표시가 꺼지고, 되돌리면 다시 켜진다 */
+    document.querySelectorAll("[data-preset]").forEach(function (btn) {
+      var p = presets[btn.getAttribute("data-preset")];
+      var isPreset = conditionSet &&
+        Object.keys(p).every(function (k) { return state[k] === p[k]; });
+      btn.setAttribute("aria-pressed", String(isPreset));
     });
     document.getElementById("homeConditionTitle").textContent =
       conditionSet ? "내 조건 적용 중" : "내 조건 작성";
@@ -6970,20 +7006,13 @@
     render();
     showView(conditionOrigin, false);
     var target = conditionOrigin === "policy"
-      ? document.getElementById("policyConditionBar")
+      ? document.getElementById("policyCards")
       : conditionOrigin === "home"
         ? document.getElementById("homeConditionEntry")
-        : (explorer.mode ? document.getElementById("explorer") : document.getElementById("conditionBar"));
+        : (explorer.mode ? document.getElementById("explorer")
+          : document.querySelector("#viewCheongyak .cheongyak-panel"));
     goToStart(target);
-    /* 입력 완료 체크가 살짝 튀어오르게 (두 조건 바 모두) */
-    document.querySelectorAll(".condition-check").forEach(function (badge) {
-      badge.classList.remove("is-just-done");
-      void badge.offsetWidth;
-      badge.classList.add("is-just-done");
-    });
   }
-  document.getElementById("conditionBarBtn").addEventListener("click", openConditionForm);
-  document.getElementById("policyConditionBarBtn").addEventListener("click", openConditionForm);
   document.getElementById("homeConditionEntry").addEventListener("click", openConditionForm);
   document.getElementById("conditionBackBtn").addEventListener("click", function () {
     showView(conditionOrigin);
