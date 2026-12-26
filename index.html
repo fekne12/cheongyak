@@ -3254,7 +3254,15 @@
     font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #1d1d1f;
   }
   .home-view .hero { padding-top: 28px; }
-  @media (max-width: 640px) { .home-view .hero { padding-top: 14px; } }
+  .hero-icon {
+    display: block; width: 68px; height: 68px;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 10px 18px rgba(29, 29, 31, .16));
+  }
+  @media (max-width: 640px) {
+    .home-view .hero { padding-top: 14px; }
+    .hero-icon { width: 58px; height: 58px; margin-bottom: 14px; }
+  }
   /* 메뉴가 열리면 상단바는 메뉴 면과 한 몸이 되고, 뒤로가기는 사라진다 */
   body.menu-open .view-top {
     background: transparent; border-bottom-color: transparent;
@@ -4818,6 +4826,7 @@
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="hero">
+      <img class="hero-icon" src="favicon.svg" alt="" width="68" height="68" aria-hidden="true" />
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
       <p>집이 필요하면 청약, 지원이 필요하면 정책을 고르세요.</p>
     </header>
