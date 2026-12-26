@@ -4816,6 +4816,20 @@
     .region-side { margin-inline: -12px; }
     .view-top .back-btn { min-height: 38px; padding: 7px 2px; font-size: 14px; }
   }
+
+  /* ---------- 통합 검색 색 비율 ----------
+     주황과 파랑을 반반 섞으면 색이 애매해져, 검색란은
+     주황을 주인공으로 두고 파랑은 버튼 끝에만 살짝 남긴다 */
+  .home-search, #viewSearch .searchbar { border-color: #e7a35f; }
+  .home-search .go, #viewSearch .searchbar .go {
+    background: linear-gradient(135deg, #ec7c16 0%, #dd650d 76%, #9dbfdd 100%);
+  }
+  .home-search:focus-within, #viewSearch .searchbar:focus-within {
+    border-color: #dd7c1d;
+    box-shadow: 0 1px 2px rgba(29, 29, 31, .05),
+      0 8px 20px rgba(29, 29, 31, .08),
+      0 0 0 4px rgba(221, 124, 29, .16);
+  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
