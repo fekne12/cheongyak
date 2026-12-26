@@ -5612,8 +5612,10 @@
   }
   @keyframes micro-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes micro-sheet-up {
-    from { opacity: .35; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
+    /* 반투명하게 시작하면 뒤 화면 글자가 비쳐 겹쳐 보이므로
+       불투명하게 유지하고 위치만 움직인다 */
+    from { transform: translateY(28px); }
+    to { transform: translateY(0); }
   }
   @media (max-width: 719px) {
     body .term-backdrop {
@@ -5939,24 +5941,9 @@
      열기/닫기 대칭, 뷰 전환 톤 통일, 스크롤 흐려짐 완화,
      눌림 효과 차등. 전부 0.15~0.25초, 같은 이징을 쓴다. */
 
-  /* 뷰 전환: 상단바만 빼고 본문이 짧게 페이드인한다.
-     다른 화면 전환(시트·토글)과 같은 속도와 이징이다. */
-  /* 뷰 진입 페이드는 showView가 붙인 is-entering일 때만 재생한다.
-     단계 전환(step-transitioning) 뒤 클래스가 풀릴 때 애니메이션이
-     처음부터 다시 재생돼 화면이 깜빡이는 것을 막는다. */
-  body .view.is-entering:not([hidden]) > *:not(.view-top) {
-    animation: micro-view-in var(--micro) var(--micro-ease);
-  }
-  @keyframes micro-view-in {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  /* 조건 시트는 자체 슬라이드업이 있으니 본문 페이드를 겹치지 않는다 */
-  @media (max-width: 899px) {
-    body[data-view="condition"] #viewCondition.is-entering > *:not(.view-top) {
-      animation: none;
-    }
-  }
+  /* 화면 교체에 페이드는 걸지 않는다. 반투명 구간에서는 이전
+     화면이 비쳐 글자가 겹쳐 보인다. 단계 이동은 화면 전체가
+     불투명한 채로 동시에 미끄러지는 방식으로만 한다. */
 
   /* 스크롤 중 순서 바·하단 바: 너무 흐려져 안 불러와진 것처럼
      보이지 않게 최소 0.65까지만 옅어진다. */
@@ -6010,7 +5997,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body .view.is-entering:not([hidden]) > *:not(.view-top),
     body :is(.term-backdrop, .notice-detail-backdrop).is-closing,
     body :is(.term-backdrop, .notice-detail-backdrop).is-closing
         :is(.term-popup, .notice-detail) {
@@ -6259,17 +6245,59 @@
     padding: var(--card-padding, 22px);
   }
 
-  /* ---------- 페이지 전환 모션 복원 ----------
-     단계 전환 중에는 본문 페이드 애니메이션이 방향 슬라이드를
-     덮지 않게 끄고, 순서 바는 그대로 둔 채 알약만 미끄러진다. */
-  body.step-transitioning .view:not([hidden]) > *:not(.view-top):not(.start-steps) {
-    animation: none;
+  /* ---------- 단계 전환: 두 화면 동시 슬라이드 ----------
+     나가는 화면은 absolute로 띄워 ±100%까지, 들어오는 화면은
+     반대쪽 ±100%에서 0으로, 같은 320ms·같은 이징으로 동시에
+     움직인다. 화면 전체가 한 덩어리로 움직이므로 순서 바와
+     본문이 어긋나지 않고, 배경을 불투명하게 깔아 뒤 화면
+     글자가 비쳐 겹치지 않는다. 순서 바 알약도 같은 속도로
+     미끄러진다. 정리는 transitionend에서 한다. */
+  body.step-transitioning .view.step-slide {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    background: #f4f5f7;
   }
+  /* 밀려나는 화면이 문서 폭을 넓히면 모바일에서 레이아웃
+     뷰포트가 늘어나 화면 전체가 축소돼 보인다. 전환 동안만
+     래퍼에서 가로 넘침을 잘라낸다. */
+  body.step-transitioning .wrap {
+    position: relative; overflow-x: clip;
+  }
+  body.step-transitioning .view.step-slide-in {
+    position: relative; z-index: 11;
+  }
+  body.step-transitioning .view.step-slide-out { z-index: 10; }
+  /* 화면마다 머리글 뒤 배경색이 달라, 전환 중에도 각 화면이
+     자기 배경을 들고 움직이게 한다 */
+  body.step-transitioning #viewHome.step-slide {
+    background:
+      radial-gradient(560px 340px at 12% -60px, rgba(47, 94, 168, .22), rgba(47, 94, 168, 0) 68%),
+      radial-gradient(560px 340px at 88% -60px, rgba(217, 95, 67, .20), rgba(217, 95, 67, 0) 68%),
+      linear-gradient(180deg, #e9eff7 0%, #f3ece8 340px, #f4f5f7 620px);
+    background-repeat: no-repeat;
+  }
+  body.step-transitioning #viewCheongyak.step-slide {
+    background:
+      radial-gradient(640px 320px at 85% -80px, rgba(47, 94, 168, .16), rgba(47, 94, 168, 0) 70%),
+      linear-gradient(180deg, #eaf0f8 0%, #f4f5f7 420px);
+    background-repeat: no-repeat;
+  }
+  body.step-transitioning #viewPolicy.step-slide {
+    background:
+      radial-gradient(640px 320px at 85% -80px, rgba(217, 95, 67, .15), rgba(217, 95, 67, 0) 70%),
+      linear-gradient(180deg, #f8ede8 0%, #f4f5f7 420px);
+    background-repeat: no-repeat;
+  }
+  /* 조건 시트의 올라오는 애니메이션은 가로 슬라이드와 겹치지
+     않게 전환 중에는 끈다. 뒤 배경 흐림도 두 화면 위를 덮지
+     않게 아래로 내린다. */
+  body.step-transitioning #viewCondition { animation: none; }
+  body.step-transitioning .condition-sheet-backdrop { z-index: 9; }
   body .start-steps .micro-tab-pill {
-    transition: transform .26s cubic-bezier(.2, .8, .2, 1),
-      width .26s cubic-bezier(.2, .8, .2, 1),
-      height .26s cubic-bezier(.2, .8, .2, 1),
-      opacity .2s cubic-bezier(.2, .8, .2, 1);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (prefers-reduced-motion: reduce) {
     #viewCheongyak .explorer.is-saved-motion,
@@ -6280,16 +6308,6 @@
   }
 
 
-  /* 스와이프 전환 중 고정 바 겹침 방지: 하단 바·공유·맨위로 버튼은
-     전환이 끝날 때까지 숨겨 이전/새 화면 위에 겹쳐 보이지 않게 한다. */
-  body.step-swiping :is(.sticky-summary, .share-btn, .scroll-top-btn),
-  body.step-transitioning :is(.sticky-summary, .share-btn, .scroll-top-btn) {
-    opacity: 0 !important; pointer-events: none !important;
-    transition: opacity .12s ease !important;
-  }
-  body.step-transitioning .view:not([hidden]) > *:not(.view-top) {
-    will-change: transform, opacity;
-  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -10981,27 +10999,13 @@
   /* 화면을 새로 열면 지금 보고 있는 3번(기관 둘러보기)부터,
      자리 유지로 열면 지금 위치대로. 떠나기 전 위치는 기억해 둔다 */
   var showViewBase = showView;
-  var viewEnteringTimer = null;
   showView = function (name, scrollTop) {
     if (name !== currentView) stepSavedScroll[currentView] = window.scrollY;
     if (name === "condition") syncConditionSteps();
-    /* 단계 전환 중에는 진입 페이드를 붙이지 않는다. 전환이 끝나
-       step-transitioning이 풀려도 다시 재생될 애니메이션이 없다. */
-    Object.keys(viewIds).forEach(function (k) {
-      document.getElementById(viewIds[k]).classList.remove("is-entering");
-    });
-    if (viewEnteringTimer) {
-      clearTimeout(viewEnteringTimer);
-      viewEnteringTimer = null;
-    }
     showViewBase(name, scrollTop);
-    if (!stepSuppressReset && !reduceMotion.matches && viewIds[name]) {
-      var enteringEl = document.getElementById(viewIds[name]);
-      enteringEl.classList.add("is-entering");
-      viewEnteringTimer = setTimeout(function () {
-        enteringEl.classList.remove("is-entering");
-        viewEnteringTimer = null;
-      }, 260);
+    if (name === "condition" && !stepTransitioning) {
+      /* 지난 단계 전환에서 꺼둔 시트 애니메이션을 되살린다 */
+      document.getElementById(viewIds.condition).style.animation = "";
     }
     if (stepViews[name] && !stepSuppressReset) {
       stepSpyLockY = null;
@@ -11012,80 +11016,126 @@
       }
     }
   };
-  /* 상단바·순서 바는 그대로 두고 본문만 밀어낸다 */
-  function stepChildren(viewEl) {
-    return Array.prototype.filter.call(viewEl.children, function (el) {
-      return !el.classList.contains("view-top") &&
-        !el.classList.contains("start-steps");
-    });
-  }
-  function setStepTransform(children, dx, opacity, transition) {
-    children.forEach(function (el) {
-      el.style.transition = transition || "none";
-      el.style.transform = dx ? "translateX(" + dx + "px)" : "";
-      el.style.opacity = opacity == null ? "" : String(opacity);
-    });
-  }
-  function clearStepTransform(children) {
-    children.forEach(function (el) {
-      el.style.transition = "";
-      el.style.transform = "";
-      el.style.opacity = "";
-    });
-  }
-  /* 단계 전환: 축소 없이, 넘어간 화면 본문이 민 방향 반대쪽에서
-     부드럽게 밀려 들어온다. 상단바와 순서 바는 그대로 있고,
-     보던 스크롤 위치는 navigate가 유지한다 */
-  function isMobileConditionSheet(name) {
-    return name === "condition" &&
-      window.matchMedia("(max-width: 899px)").matches;
-  }
+  /* 단계 전환: 나가는 화면과 들어오는 화면이 동시에 미끄러진다.
+     예전 방식은 본문 자식 요소를 하나하나 밀고 옅게 만들어서,
+     붙어 있는 순서 바와 글자가 겹치고 이전 화면이 비쳐 보였다.
+     지금은 화면 전체를 한 덩어리로, 불투명한 배경을 깔고,
+     나가는 화면은 absolute로 띄워 ±100%까지, 들어오는 화면은
+     반대쪽에서 0으로 같은 320ms 동안 움직인다. 순서 바 알약도
+     같은 속도로 미끄러진다. 정리는 setTimeout이 아니라
+     transitionend에서 한다. */
   function stepTransition(fromName, toName, dir, navigate) {
     var fromEl = document.getElementById(viewIds[fromName]);
-    if (fromEl) clearStepTransform(stepChildren(fromEl));
-    document.body.classList.remove("step-swiping");
+    if (reduceMotion.matches || !fromEl || fromName === toName) {
+      stepSuppressReset = true;
+      navigate();
+      stepSuppressReset = false;
+      updateStepSpy();
+      return;
+    }
+    var rect = fromEl.getBoundingClientRect();
+    var wrapRect = fromEl.parentElement.getBoundingClientRect();
+    var fromWasFixed =
+      window.getComputedStyle(fromEl).position === "fixed";
+    var scrollBefore = window.scrollY;
+    stepTransitioning = true;
     document.body.classList.add("step-transitioning");
     stepSuppressReset = true;
     navigate();
     stepSuppressReset = false;
     var toEl = document.getElementById(viewIds[toName]);
-    /* 모바일 조건 화면은 아래에서 올라오는 시트 자체가 전환이다.
-       본문에 좌우 슬라이드까지 겹치면 두 움직임이 충돌하므로,
-       조건 시트가 끼는 전환에서는 가로 이동을 적용하지 않는다. */
-    var sheetRoute = isMobileConditionSheet(fromName) ||
-      isMobileConditionSheet(toName);
-    var children = toEl && !sheetRoute ? stepChildren(toEl) : [];
-    function finishStep() {
+    if (!toEl || toEl === fromEl) {
       document.body.classList.remove("step-transitioning");
-      clearStepTransform(children);
+      stepTransitioning = false;
+      updateStepSpy();
+      return;
+    }
+    var scrollAfter = window.scrollY;
+    /* 나가는 화면: hidden을 바로 주지 않고 absolute inset 0
+       자리(보이던 위치 그대로)에 띄운다. 스크롤이 바뀌어도
+       보이던 조각이 그대로 보이게 세로로만 보정한다. */
+    fromEl.hidden = false;
+    fromEl.classList.add("step-slide", "step-slide-out");
+    fromEl.setAttribute("aria-hidden", "true");
+    if ("inert" in fromEl) fromEl.inert = true;
+    /* absolute 기준은 전환 동안 relative가 되는 래퍼다 */
+    var wrapDocTop = wrapRect.top + scrollBefore;
+    fromEl.style.position = "absolute";
+    fromEl.style.left = (rect.left - wrapRect.left) + "px";
+    fromEl.style.width = rect.width + "px";
+    fromEl.style.margin = "0";
+    fromEl.style.overflow = "hidden";
+    var shiftY = 0;
+    if (fromWasFixed) {
+      /* 조건 시트처럼 고정돼 있던 화면은 보이던 자리 그대로 */
+      fromEl.style.top = (scrollAfter + rect.top - wrapDocTop) + "px";
+      fromEl.style.height = rect.height + "px";
+    } else {
+      fromEl.style.top = (scrollAfter - wrapDocTop) + "px";
+      fromEl.style.height = (scrollBefore + window.innerHeight) + "px";
+      shiftY = -scrollBefore;
+    }
+    toEl.classList.add("step-slide", "step-slide-in");
+    var outX = dir < 0 ? "100%" : "-100%";
+    var inX = dir < 0 ? "-100%" : "100%";
+    fromEl.style.transition = "none";
+    toEl.style.transition = "none";
+    fromEl.style.transform =
+      "translate(0px, " + shiftY + "px)";
+    toEl.style.transform = "translateX(" + inX + ")";
+    void toEl.offsetWidth; /* 시작 위치를 먼저 확정한다 */
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      toEl.removeEventListener("transitionend", onEnd);
+      toEl.removeEventListener("transitioncancel", onEnd);
+      fromEl.classList.remove("step-slide", "step-slide-out");
+      toEl.classList.remove("step-slide", "step-slide-in");
+      ["position", "top", "left", "width", "height", "margin",
+        "overflow", "transform", "transition"].forEach(function (prop) {
+        fromEl.style[prop] = "";
+      });
+      toEl.style.transform = "";
+      toEl.style.transition = "";
+      if (toName === "condition") {
+        /* 전환 클래스가 풀릴 때 시트 애니메이션이 다시 재생돼
+           튀지 않게 꺼둔 채로 둔다. 다음에 전환 없이 들어올 때
+           showView가 되살린다. */
+        toEl.style.animation = "none";
+      }
+      if (document.body.classList.contains("condition-sheet-open") &&
+          fromEl.classList.contains("is-sheet-backdrop-view")) {
+        /* 조건 시트 뒤에 남는 화면은 숨기지 않는다 */
+      } else {
+        fromEl.hidden = true;
+        fromEl.removeAttribute("aria-hidden");
+        if ("inert" in fromEl) fromEl.inert = false;
+      }
+      document.body.classList.remove("step-transitioning");
       stepTransitioning = false;
       updateStepSpy();
       if (stepPending) {
         var pending = stepPending;
         stepPending = null;
         if (currentView === pending.view) {
-          goToStep(pending.view, pending.idx, pending.dir, pending.keepPosition);
+          goToStep(pending.view, pending.idx, pending.dir,
+            pending.keepPosition);
         }
       }
     }
-    if (reduceMotion.matches || !children.length) { finishStep(); return; }
-    stepTransitioning = true;
-    setStepTransform(children, (dir < 0 ? -28 : 28), 0.85, "none");
-    void (toEl && toEl.offsetWidth);
-    /* 다음 프레임에 전환을 시작해 초기 위치가 먼저 그려지게 하고,
-       타이머로 끊지 않고 transitionend 뒤 한 프레임 쉬어 정리한다. */
-    window.requestAnimationFrame(function () {
-      setStepTransform(children, 0, 1,
-        "transform .25s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.2, .8, .2, 1)");
-    });
-    var finished = false;
-    function finishOnce() {
-      if (finished) return;
-      finished = true;
-      window.requestAnimationFrame(finishStep);
+    function onEnd(e) {
+      if (e.target === toEl && e.propertyName === "transform") finish();
     }
-    if (children[0]) children[0].addEventListener("transitionend", finishOnce, { once: true });
-    setTimeout(finishOnce, 340);
+    toEl.addEventListener("transitionend", onEnd);
+    toEl.addEventListener("transitioncancel", onEnd);
+    window.requestAnimationFrame(function () {
+      fromEl.style.transition = "";
+      toEl.style.transition = "";
+      fromEl.style.transform =
+        "translate(" + outX + ", " + shiftY + "px)";
+      toEl.style.transform = "translateX(0)";
+    });
   }
   function goToStep(view, idx, dir, keepPosition) {
     if (!stepViews[view]) return;
@@ -11181,8 +11231,9 @@
     });
   });
 
-  /* 좌우 스와이프: 가로로 밀 때만 내용이 손가락을 따라오고,
-     충분히 밀면 단계가 바뀌고, 아니면 제자리로 돌아온다 */
+  /* 좌우 스와이프: 미는 동안 내용은 움직이지 않고 거리만
+     판정해, 충분히 밀면 두 화면이 동시에 미끄러져 단계가
+     바뀌고, 아니면 아무것도 바뀌지 않는다 */
   var stepDrag = null;
   var stepSuppressClickUntil = 0;
   document.addEventListener("click", function (e) {
@@ -11232,21 +11283,11 @@
       }
       if (Math.abs(dx) <= 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
       stepDrag.locked = true;
-      document.body.classList.add("step-swiping");
     }
+    /* 미는 동안 본문은 손가락을 따라 밀지 않는다. 자식마다
+       따로 밀면 순서 바와 겹친다. 가로 제스처인지와 거리만
+       판정하고, 놓으면 화면 전체가 한 덩어리로 미끄러진다. */
     stepDrag.dx = dx;
-    var range = stepDragRange();
-    var effective = dx;
-    if ((dx < 0 && !range.next) || (dx > 0 && !range.prev)) {
-      effective = dx * 0.32; /* 더 갈 단계가 없으면 저항만 준다 */
-    }
-    var viewEl = document.getElementById(viewIds[currentView]);
-    /* 모바일 조건 시트에서는 손가락을 따라 본문을 밀지 않는다.
-       제스처 판정만 하고, 넘어갈 때는 시트 움직임만 남긴다. */
-    if (viewEl && !isMobileConditionSheet(currentView)) {
-      setStepTransform(stepChildren(viewEl), effective,
-        1 - Math.min(Math.abs(effective) / window.innerWidth, 0.15), "none");
-    }
   }
   function onStepPointerEnd(e) {
     if (!stepDrag || e.pointerId !== stepDrag.id) return;
@@ -11278,18 +11319,7 @@
       }
       return;
     }
-    /* 제자리로 돌아온다 */
-    var viewEl = document.getElementById(viewIds[currentView]);
-    if (!viewEl) { document.body.classList.remove("step-swiping"); return; }
-    var children = stepChildren(viewEl);
-    stepTransitioning = true;
-    setStepTransform(children, 0, 1,
-      "transform .25s cubic-bezier(.2, .8, .2, 1), opacity .22s cubic-bezier(.2, .8, .2, 1)");
-    setTimeout(function () {
-      clearStepTransform(children);
-      document.body.classList.remove("step-swiping");
-      stepTransitioning = false;
-    }, 260);
+    /* 기준보다 적게 밀었으면 아무것도 바뀌지 않는다 */
   }
   ["viewCheongyak", "viewPolicy", "viewCondition"].forEach(function (id) {
     document.getElementById(id)
@@ -12824,7 +12854,12 @@
       document.body.classList.remove("condition-sheet-open");
       wasConditionSheetOpen = false;
       clearSheetBackdropView();
-      if (conditionView) conditionView.style.transform = "";
+      /* 단계 전환 중에는 나가는 조건 화면의 슬라이드를 지우지
+         않는다. 정리는 전환의 transitionend가 한다. */
+      if (conditionView &&
+          !document.body.classList.contains("step-transitioning")) {
+        conditionView.style.transform = "";
+      }
     }
     if (current !== "condition") lastView = current;
     queueEnhanceTabs(false);
