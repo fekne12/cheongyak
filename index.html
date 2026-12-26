@@ -12,7 +12,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="only light" />
-<meta name="theme-color" content="#f5f5f7" />
+<meta name="theme-color" content="#f2f4f6" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261226-roof-check" />
 <link rel="apple-touch-icon" href="/favicon.svg?v=20261226-roof-check" />
 <title>청년·신혼 청약 한눈에 — LH·SH·GH 공고 통합</title>
@@ -4586,7 +4586,7 @@
   .region-side .region-card .rc-who { grid-area: who; margin: 0; }
   .region-side .region-card .rc-when { grid-area: when; margin: 0; line-height: 1.5; }
   .region-side .region-card a { grid-area: link; padding: 8px 13px; white-space: nowrap; }
-  /* 세부 정책 자격 검증: 된다/불가능을 먼저, 이유는 상세 버튼 뒤에 */
+  /* 세부 정책 자격 검증: 가능/불가능을 먼저, 이유는 상세 버튼 뒤에 */
   .region-condition-note {
     display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     margin: 0; padding: 12px 18px; font-size: 13.5px; line-height: 1.55;
@@ -5543,6 +5543,292 @@
     .region-sub-chip-btn { padding: 9px 14px; font-size: 13.5px; min-height: 40px; }
   }
 
+
+  /* ---------- 레이아웃·색감 최종 정리 ----------
+     아이콘은 헤더 브랜드로 옮기고, 본문은 연회색 바탕 위에
+     흰 카드와 넉넉한 여백으로 나눈다. 핵심 버튼은 선명한
+     블루, 청약은 연블루, 정책은 연민트, 긴급 표시는 코랄로
+     색의 역할을 분명히 한다. */
+  :root {
+    --bg: #f2f4f6;
+    --surface: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --emerald: #059669;
+    --rent-bg: #eff6ff;
+    --rent-text: #2563eb;
+    --sale-bg: #fff1f2;
+    --sale-text: #e11d48;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, .04);
+    --card-radius: 16px;
+    --card-padding: 24px;
+    --card-gap: 16px;
+  }
+  html, body,
+  body[data-view="home"], body[data-view="search"],
+  body[data-view="cheongyak"], body[data-view="policy"],
+  body[data-view="condition"] { background: var(--bg); }
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline-color: var(--primary);
+  }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--primary) !important; }
+  ::selection { background: #dbeafe; color: var(--ink); }
+
+  /* 헤더 브랜드: 28px 아이콘 + 서비스명 */
+  body .topbar-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 2px; color: var(--ink);
+  }
+  body .topbar-icon {
+    display: block; flex: none; width: 28px; height: 28px;
+  }
+  /* 본문 제목에는 아이콘을 두지 않고 그라데이션을 한 줄로 잇는다 */
+  body .hero h1 .mixed {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--emerald) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+
+  /* 카드 공통: 흰 면, 16px 모서리, 연한 그림자, 넉넉한 안쪽 여백 */
+  body :is(.home-condition, .condition-bar, .check-entry, .programs-entry,
+    .agency-card, .explorer, .calendar-box, .glossary, .form-card,
+    .policy-cat-toggle, .policy-cat-body, .policy-search-panel,
+    .notice-tools, .region-policy, .type-row, .notice-row, .program-row,
+    .result-card, .policy-card, .term-card, .calendar-event,
+    .notice-detail, .term-popup),
+  body #viewCheongyak :is(.notice-tools, .agency-card, .explorer,
+    .calendar-box, .glossary, .type-row, .notice-row, .calendar-event,
+    .term-card, .form-card, .condition-bar),
+  body #viewPolicy :is(.condition-bar, .check-entry, .policy-cat-toggle,
+    .policy-cat-body, .policy-search-panel, .policy-card) {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: var(--card-padding);
+  }
+  body :is(.part-card, .home-condition, .agency-card, .type-row,
+    .notice-row, .program-row, .policy-card, .policy-cat-toggle,
+    .calendar-event):hover,
+  body #viewCheongyak :is(.agency-card, .type-row, .notice-row,
+    .calendar-event):hover,
+  body #viewPolicy :is(.policy-cat-toggle, .policy-card):hover {
+    border-color: #d8dde3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+  }
+  /* 구조용 패널은 카드로 만들지 않고 섹션 간격만 확보한다 */
+  body #viewCheongyak .cheongyak-panel {
+    background: transparent; border: 0; box-shadow: none; padding: 0;
+  }
+  body .result-card { padding: 0; overflow: hidden; }
+  body .result-row { padding: var(--card-padding); }
+  body .result-detail {
+    background: var(--bg); border-top: 1px solid var(--line);
+    padding: 4px var(--card-padding) var(--card-padding);
+  }
+  body .region-side .region-card {
+    background: var(--surface); border: 0; border-bottom: 1px solid var(--line);
+    border-radius: 0; box-shadow: none; padding: 20px var(--card-padding);
+  }
+  body .region-side .region-card:nth-of-type(even) { background: #f8fafc; }
+  body .region-side .region-card:hover { background: var(--rent-bg); }
+  body .region-side { margin-inline: calc(var(--card-padding) * -1); }
+  body .detail-cell, body .derived, body .card-note,
+  body .detail-pending, body .explorer-pending, body .calendar-filter,
+  body .rc-detail {
+    background: var(--bg); border: 1px solid var(--line);
+    border-radius: var(--card-radius); box-shadow: none;
+  }
+  body .detail-cell { padding: 16px; }
+  body .derived, body .card-note, body .detail-pending,
+  body .explorer-pending, body .calendar-filter { padding: 20px; }
+
+  /* 카드 사이 간격은 16px로 통일 */
+  body :is(.part-grid, .agency-summary, .policy-cards, .policy-cat-grid,
+    .policy-cat-list, .type-list, .notice-list, .term-grid, .detail-grid,
+    .main-grid) { gap: var(--card-gap); }
+  body .region-cards:not(.region-side .region-cards) { gap: var(--card-gap); }
+  body .calendar-list { display: grid; gap: var(--card-gap); }
+  body .calendar-event { margin-bottom: 0; }
+  body .result-card { margin-bottom: var(--card-gap); }
+  body .policy-cat-body { margin-top: 0; }
+  body .home-condition { margin-top: var(--card-gap); }
+  body #viewCheongyak .kind-sale { margin-top: 40px; }
+  body #viewCheongyak .kind-divider { margin: 0; }
+  body #viewCheongyak .explorer { margin-top: var(--card-gap); }
+  body #viewCheongyak #glossaryEntry { margin-top: 32px; }
+  body .region-policy { margin-top: 32px; }
+
+  /* 첫 화면 두 카드: 청약 연블루, 정책 연민트 */
+  body .part-card {
+    border: 1px solid var(--line); border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow); padding: var(--card-padding);
+  }
+  body .part-cheongyak { background: var(--rent-bg); }
+  body .part-policy { background: #ecfdf5; }
+  body .part-cheongyak .part-tag { background: var(--primary); color: #fff; }
+  body .part-policy .part-tag { background: var(--emerald); color: #fff; }
+  body .part-cheongyak .part-go { color: var(--primary); }
+  body .part-policy .part-go { color: var(--emerald); }
+  body .part-card .part-meta span {
+    background: rgba(255, 255, 255, .86); color: var(--tag-text);
+    border: 1px solid transparent; box-shadow: none;
+  }
+  body .part-cheongyak .part-meta span:nth-child(1) {
+    background: #dbeafe; color: var(--rent-text);
+  }
+  body .part-cheongyak .part-meta span:nth-child(2) {
+    background: var(--sale-bg); color: var(--sale-text);
+  }
+  body .home-condition-go {
+    background: var(--primary); color: #fff; border-radius: 999px;
+    padding: 10px 14px;
+  }
+  body #viewPolicy .check-entry { background: #ecfdf5; }
+  body #viewPolicy .check-entry .entry-chevron { color: var(--emerald); }
+  body .menu-item[data-menu-go="cheongyak"] .menu-label { color: var(--primary); }
+  body .menu-item[data-menu-go="policy"] .menu-label { color: var(--emerald); }
+
+  /* 임대·분양 배지는 두 색으로만 확실히 나눈다 */
+  body #viewCheongyak .kind-rent .kind-total,
+  body #viewCheongyak .explorer.is-rent .kind-total {
+    background: var(--rent-bg); border: 1px solid transparent;
+    color: var(--rent-text); box-shadow: none;
+    padding: 7px 12px; border-radius: 999px;
+  }
+  body #viewCheongyak .kind-sale .kind-total,
+  body #viewCheongyak .explorer.is-sale .kind-total {
+    background: var(--sale-bg); border: 1px solid transparent;
+    color: var(--sale-text); box-shadow: none;
+    padding: 7px 12px; border-radius: 999px;
+  }
+  body #viewCheongyak .kind-rent .kind-head h3 { color: var(--rent-text); }
+  body #viewCheongyak .kind-sale .kind-head h3 { color: var(--sale-text); }
+  body #viewCheongyak .kind-rent .agency-card .agency { color: var(--rent-text); }
+  body #viewCheongyak .kind-sale .agency-card .agency { color: var(--sale-text); }
+  body #viewCheongyak .explorer.is-rent .notice-row .n-meta .n-type { color: var(--rent-text); }
+  body #viewCheongyak .explorer.is-sale .notice-row .n-meta .n-type { color: var(--sale-text); }
+
+  /* 공고 건수 숫자는 진한 블루로 */
+  body .agency-card .open-count,
+  body .agency-card .mine .mine-count,
+  body .type-row .t-count,
+  body .region-chip .region-count {
+    color: var(--primary); font-variant-numeric: tabular-nums;
+  }
+  body .type-row.zero .t-count { color: #98a2b3; }
+
+  /* 핵심 버튼은 선명한 블루 배경에 흰 글씨 */
+  body :is(.searchbar .go, .condition-done, .detail-official,
+    .official-go, .condition-bar button, .explorer-pending button,
+    .region-condition-note button, .rc-condition-guide button, .cond-next),
+  body .home-search .go, body #viewSearch .searchbar .go,
+  body #viewCheongyak .searchbar .go, body #viewPolicy .searchbar .go,
+  body #viewCheongyak .condition-bar button,
+  body #viewPolicy .condition-bar button,
+  body .sticky-summary button,
+  body[data-view="cheongyak"] .sticky-summary button,
+  body[data-view="policy"] .sticky-summary button,
+  body[data-view="condition"] .sticky-summary button {
+    background: var(--primary); border-color: transparent; color: #fff;
+    box-shadow: none;
+  }
+  body :is(.searchbar .go, .condition-done, .detail-official,
+    .official-go, .condition-bar button, .explorer-pending button,
+    .region-condition-note button, .rc-condition-guide button,
+    .cond-next):hover,
+  body .sticky-summary button:is(:hover, :active, :focus-visible) {
+    background: var(--primary-hover); color: #fff;
+  }
+  body .official-go .go-where { color: rgba(255, 255, 255, .82); }
+  body .region-card a, body .rc-actions a {
+    background: var(--primary); border-color: transparent; color: #fff;
+    box-shadow: none;
+  }
+  body .region-card a:hover, body .rc-actions a:hover {
+    background: var(--primary-hover); color: #fff;
+  }
+  body .searchbar { background: var(--surface); border-color: var(--line); box-shadow: var(--card-shadow); }
+  body .searchbar:focus-within,
+  body .home-search:focus-within, body #viewSearch .searchbar:focus-within,
+  body #viewCheongyak .searchbar:focus-within,
+  body #viewPolicy .searchbar:focus-within {
+    border-color: rgba(37, 99, 235, .45);
+    box-shadow: var(--card-shadow), 0 0 0 4px rgba(37, 99, 235, .14);
+  }
+  /* 선택 상태도 블루로 맞춰 지금 고른 것이 분명히 보이게 */
+  body :is(.chip[aria-pressed="true"], .preset-btn[aria-pressed="true"],
+    .region-chip[aria-pressed="true"], .region-chip.is-on,
+    .region-tile.is-on, .region-sub-chip[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"], .saved-entry[aria-expanded="true"],
+    .region-tab.is-on, .region-sub-chip-btn.is-on),
+  body #viewCheongyak :is(.notice-tools .region-chip[aria-pressed="true"],
+    .notice-tools .region-sub-chip[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"], .saved-entry[aria-expanded="true"]),
+  body #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand,
+  body .result-card.open .detail-btn {
+    background: var(--primary); border-color: transparent; color: #fff;
+    box-shadow: none;
+  }
+  body :is(.start-steps li.is-current .step-num,
+    .start-steps li.is-done:not(.is-current) .step-num) {
+    background: var(--primary); color: #fff;
+  }
+  body :is(#viewCheongyak, #viewPolicy) .condition-check {
+    background: var(--primary); color: #fff;
+  }
+  body #viewPolicy .policy-cat-toggle[aria-expanded="true"],
+  body #viewCheongyak button.agency-card[aria-expanded="true"] {
+    border-color: rgba(37, 99, 235, .45);
+    box-shadow: inset 0 0 0 1.5px rgba(37, 99, 235, .45), var(--card-shadow);
+  }
+  body button.agency-card[aria-expanded="true"]::after {
+    background: var(--primary); color: #fff;
+  }
+
+  /* 오늘 마감·마감 임박만 코랄로 강하게 */
+  body .n-tag.tag-urgent, body .tag-urgent,
+  body .part-meta .today-deadline.is-due, body .ev-end {
+    background: var(--coral); border-color: transparent; color: #fff;
+    box-shadow: none;
+  }
+  body .tag-soon {
+    background: var(--sale-bg); border-color: transparent; color: var(--sale-text);
+  }
+  body .deadline-date.is-urgent,
+  body .calendar-day.has-urgent-end .d-num { color: var(--coral); }
+  body .dot-end { background: var(--coral); }
+  body .tag-new { background: var(--primary); color: #fff; }
+
+  /* 정책 안쪽 포인트는 에메랄드, 카드 면은 흰색으로 유지 */
+  body .policy-card .now-label.is-open,
+  body .region-card .rc-benefit { color: var(--emerald); }
+  body .policy-card .now-box { background: var(--bg); border-radius: 12px; }
+  body .calendar-day { background: var(--bg); border-color: transparent; }
+  body .calendar-day.has-event {
+    background: var(--surface); border-color: var(--line);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  @media (max-width: 640px) {
+    :root { --card-padding: 20px; }
+    body :is(.part-grid, .agency-summary, .policy-cards, .policy-cat-grid,
+      .policy-cat-list, .type-list, .notice-list, .term-grid, .detail-grid,
+      .main-grid) { gap: var(--card-gap); }
+    body #viewCheongyak .kind-sale { margin-top: 36px; }
+    body .region-side .region-card { padding: 20px; }
+    body .agency-card .agency { white-space: normal; }
+    body .agency-card .mine > span { white-space: normal; }
+    body .agency-card .open-count { font-size: 23px; }
+    body .policy-card .status-dot { top: 20px; right: 20px; }
+    body .policy-cat-grid .policy-card .status-dot { top: 20px; left: 20px; right: auto; }
+    body #viewPolicy .policy-cat-toggle .cat-names {
+      -webkit-line-clamp: 1; min-height: 1.6em; font-size: 12px;
+    }
+    body #viewPolicy .policy-cat-toggle .cat-expand { padding: 8px 12px; }
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -5552,11 +5838,11 @@
 
   <div class="view home-view" id="viewHome">
     <div class="view-top">
-      <button type="button" class="topbar-brand" data-view-go="home">청년·신혼 청약</button>
+      <button type="button" class="topbar-brand" data-view-go="home" aria-label="청약 한눈에 홈"><img class="topbar-icon" src="favicon.svg?v=20261226-roof-check" alt="" aria-hidden="true" /><span>청약 한눈에</span></button>
       <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="mainMenu"><span class="menu-bars" aria-hidden="true"><span></span><span></span></span></button>
     </div>
     <header class="hero">
-      <h1>청년·신혼 청약,<br /><span class="hero-line"><span class="mixed mixed-a">한눈에</span><img class="hero-icon" src="favicon.svg?v=20261226-roof-check" alt="" aria-hidden="true" /><span class="mixed mixed-b">모았어요</span></span></h1>
+      <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
       <p>집이 필요하면 청약, 지원이 필요하면 정책을 고르세요.</p>
     </header>
     <form class="searchbar home-search" id="homeSearchForm" role="search">
@@ -10643,7 +10929,7 @@
   var box = document.getElementById("regionCards");
   if (!mapBox || !box) return;
   /* ---------- 세부 정책 자격 검증 (2번 내 조건 기준) ----------
-     된다/불가능을 먼저 보여주고, 항목별 이유는 상세 버튼 뒤에 둔다.
+     가능/불가능을 먼저 보여주고, 항목별 이유는 상세 버튼 뒤에 둔다.
      거주 지역·보증금·대출처럼 내 조건에 없는 값은 판정을 뒤집지 않고
      상세에 확인 항목으로 남긴다. */
   var conditionSnapshot = null;
@@ -10830,11 +11116,11 @@
     var verdict, detailBody;
     if (!conditionSnapshot.conditionSet) {
       verdict = '<span class="rc-verdict pill-pending">조건 입력 전</span>';
-      detailBody = '<div class="rc-condition-guide"><span>내 조건을 입력하면 이 정책이 <b>된다 / 불가능</b>으로 표시돼요.</span>' +
+      detailBody = '<div class="rc-condition-guide"><span>내 조건을 입력하면 이 정책이 <b>가능 / 불가능</b>으로 표시돼요.</span>' +
         '<button type="button" data-region-condition>내 조건 입력하기</button></div>';
     } else {
       var result = evaluateRegionPolicy(x, context);
-      var verdictText = { ok: "된다", check: "확인 필요", no: "불가능" }[result.status];
+      var verdictText = { ok: "가능", check: "확인 필요", no: "불가능" }[result.status];
       var summary = result.status === "ok" ? "내 조건으로는 신청할 수 있어 보여요."
         : result.status === "check" ? "내 조건으로는 확인이 더 필요해요."
         : "내 조건으로는 신청이 어려워 보여요.";
@@ -10899,8 +11185,8 @@
     var html = lastCardsRender();
     if (html.indexOf("has-verdict") !== -1) {
       var note = conditionSnapshot.conditionSet
-        ? '<p class="region-condition-note"><span><b>내 조건</b>으로 판정했어요. 정책마다 <b>된다 / 불가능</b>을 먼저 보고, 이유는 상세에서 확인하세요.</span></p>'
-        : '<p class="region-condition-note"><span>아직 내 조건이 없어요. 입력하면 정책마다 <b>된다 / 불가능</b>이 표시돼요.</span>' +
+        ? '<p class="region-condition-note"><span><b>내 조건</b>으로 판정했어요. 정책마다 <b>가능 / 불가능</b>을 먼저 보고, 이유는 상세에서 확인하세요.</span></p>'
+        : '<p class="region-condition-note"><span>아직 내 조건이 없어요. 입력하면 정책마다 <b>가능 / 불가능</b>이 표시돼요.</span>' +
           '<button type="button" data-region-condition>내 조건 입력하기</button></p>';
       var titleEnd = html.indexOf("</p>");
       html = titleEnd === -1 ? note + html
