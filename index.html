@@ -6894,6 +6894,108 @@
     }
   }
 
+  /* ---------- 두 가지 컬러 포인트 ----------
+     흰색·검정만으로는 밋밋해서, 색은 딱 두 가지만 쓴다.
+     청약·임대 = 딥 코발트, 정책·분양 = 테라코타 코랄.
+     적용처는 건수 숫자와 건수 배지, 선택 상태, 첫 화면 핵심
+     버튼뿐이다. 제목·기관명·본문·카드는 검정·회색·흰색으로
+     두고, 카테고리·상태 배지의 파스텔도 이 두 색의 옅은
+     면으로 눌러 색이 번지지 않게 한다. */
+  :root {
+    --point-cheongyak: #2f5ea8;
+    --point-policy: #d95f43;
+    --point-cheongyak-soft: #ebf2fc;
+    --point-policy-soft: #fceee9;
+  }
+  /* 청약 화면: 기관 카드의 큰 건수 숫자만 섹션 색으로 */
+  body #viewCheongyak .kind-rent .agency-card .open-count {
+    color: var(--point-cheongyak) !important;
+  }
+  body #viewCheongyak .kind-sale .agency-card .open-count {
+    color: var(--point-policy) !important;
+  }
+  /* 섹션 우측 건수 배지도 같은 두 색으로 맞춘다 */
+  body #viewCheongyak .kind-rent .kind-total {
+    background: var(--point-cheongyak) !important; color: #ffffff !important;
+  }
+  body #viewCheongyak .kind-sale .kind-total {
+    background: var(--point-policy) !important; color: #ffffff !important;
+  }
+  /* 정책 화면: 카테고리 건수 배지만 코랄, 나머지는 웜피치 면 */
+  body #viewPolicy .policy-cat-toggle .cat-count,
+  body #viewPolicy .policy-cat-body-head .cat-count {
+    background: var(--point-policy) !important; color: #ffffff !important;
+    border-color: transparent !important;
+  }
+  body #viewPolicy .tint-blue, body #viewPolicy .tint-mint,
+  body #viewPolicy .tint-lav, body #viewPolicy .tint-peach,
+  body #viewPolicy .tint-yellow {
+    --cat-soft: var(--point-policy-soft);
+    --cat-panel: #ffffff;
+    --cat-ring: rgba(217, 95, 67, .35);
+    --cat-accent: var(--ink);
+  }
+  /* 상태 배지도 두 색 안에서만: 가능=연블루 면, 확인=회색 면,
+     불가능·마감 임박=코랄 */
+  body :is(.pill-ok, .st-ok, .nb-ok, .cat-ok, .open-pill, .mark-pass,
+    .now-label.is-open, .calendar-group-head.g-ok) {
+    background: var(--point-cheongyak-soft) !important;
+    border-color: transparent !important; color: var(--ink) !important;
+  }
+  body :is(.pill-check, .st-check, .nb-check, .mark-check,
+    .calendar-group-head.g-check) {
+    background: var(--tag-bg) !important;
+    border-color: transparent !important; color: var(--body-text) !important;
+  }
+  body :is(.pill-no, .st-no, .nb-no, .mark-fail, .tag-soon,
+    .calendar-group-head.g-no, .calendar-group-head.g-closed) {
+    background: var(--point-policy-soft) !important;
+    border-color: transparent !important; color: var(--ink) !important;
+  }
+  body :is(.n-tag.tag-urgent, .tag-urgent, .ev-end,
+    .part-meta .today-deadline.is-due) {
+    background: var(--point-policy) !important; color: #ffffff !important;
+  }
+
+  /* 또렷한 두 색: 파스텔이 아니라 선명한 블루·코랄로 포인트만 */
+  body .part-cheongyak .part-go { background: var(--point-cheongyak) !important; }
+  body .part-policy .part-go { background: var(--point-policy) !important; }
+  body #viewCheongyak :is(.region-chip[aria-pressed="true"],
+    .region-chip.is-on, .region-tile.is-on,
+    .region-sub-chip[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"], .saved-entry[aria-expanded="true"]) {
+    background: var(--point-cheongyak) !important; color: #ffffff !important;
+  }
+  body #viewPolicy :is(.region-tab.is-on, .region-sub-chip-btn.is-on) {
+    background: var(--point-policy) !important; color: #ffffff !important;
+  }
+  /* 정책 카테고리 제목의 여러 색 글자는 검정으로 눌러 두 색만 남긴다 */
+  body #viewPolicy :is(.policy-cat-toggle .cat-title,
+    .policy-cat-body-head h3, .policy-search-group h4,
+    .policy-cat-toggle .cat-expand) { color: var(--ink) !important; }
+  /* 상태 배지도 또렷하게: 가능=블루 면, 불가능·긴급=코랄 면 */
+  body :is(.pill-ok, .st-ok, .nb-ok, .cat-ok, .mark-pass) {
+    background: var(--point-cheongyak) !important; color: #ffffff !important;
+  }
+  body :is(.pill-no, .st-no, .nb-no, .mark-fail) {
+    background: var(--point-policy) !important; color: #ffffff !important;
+  }
+
+  /* 세련되게: 큰 면의 파스텔은 빼고, 또렷한 두 색은 작은
+     건수·배지·핵심 버튼에만 남긴다 */
+  body .part-cheongyak, body .part-policy {
+    background: #ffffff !important;
+  }
+  body .part-cheongyak { border: 1px solid #dce6f7 !important; }
+  body .part-policy { border: 1px solid #f8dfd8 !important; }
+  body #viewPolicy .policy-cat-toggle .cat-expand {
+    background: var(--tag-bg) !important; color: var(--ink) !important;
+  }
+
+  body .part-policy .part-meta span {
+    background: var(--tag-bg) !important; color: var(--ink) !important;
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
