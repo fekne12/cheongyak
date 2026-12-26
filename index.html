@@ -7097,6 +7097,49 @@
     }
   }
 
+  /* ---------- 폰 하단 공유 아이콘·안내 토스트 ----------
+     하단 바가 있는 화면에서는 공유 버튼이 바 왼쪽 끝에 들어가므로
+     유리 원형 박스를 또 얹지 않고 아이콘만 보인다(터치 영역 유지).
+     복사 결과·주소를 보여줄 때만 알약으로 넓어진다.
+     토스트는 내용 너비만큼 넓어져 좁은 폰에서도 한 줄로 앉고,
+     정말 좁을 때만 단어 단위로 접힌다. */
+  @media (max-width: 899px) {
+    body[data-view="cheongyak"] .share-btn#shareBtn:not(.is-feedback):not(.is-url),
+    body[data-view="policy"] .share-btn#shareBtn:not(.is-feedback):not(.is-url),
+    body[data-view="condition"] .share-btn#shareBtn:not(.is-feedback):not(.is-url),
+    body.is-scrolling-bottom[data-view="cheongyak"] .share-btn#shareBtn:not(.is-feedback):not(.is-url),
+    body.is-scrolling-bottom[data-view="policy"] .share-btn#shareBtn:not(.is-feedback):not(.is-url),
+    body.is-scrolling-bottom[data-view="condition"] .share-btn#shareBtn:not(.is-feedback):not(.is-url) {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+    body[data-view="cheongyak"] .share-btn#shareBtn:not(.is-feedback):not(.is-url):hover,
+    body[data-view="policy"] .share-btn#shareBtn:not(.is-feedback):not(.is-url):hover,
+    body[data-view="condition"] .share-btn#shareBtn:not(.is-feedback):not(.is-url):hover {
+      background: transparent !important;
+      transform: none;
+    }
+  }
+  body .share-toast {
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    border-radius: 20px;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 480px) {
+    body .share-toast {
+      max-width: calc(100vw - 24px);
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
