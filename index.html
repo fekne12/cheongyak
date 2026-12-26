@@ -4532,12 +4532,12 @@
   .region-tile { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 14px; padding: 12px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; }
   .region-tile.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
   .region-sub-btn { border: 1.5px solid rgba(0,78,162,.35); background: #fff; color: #004ea2; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
-  /* 지역 지도: 화면 크기와 관계없이 왼쪽 지도, 오른쪽 정책 리스트 */
-  .region-layout { display: grid; grid-template-columns: minmax(250px, 290px) minmax(0, 1fr); gap: 24px; align-items: start; }
-  .region-map { position: relative; justify-self: start; width: 100%; max-width: 290px; box-sizing: border-box; overflow: hidden; background: linear-gradient(180deg, #fbfcfe, #f1f4f9); border: 1px solid #e2e8f0; border-radius: 22px; padding: 14px 12px 8px; box-shadow: 0 12px 28px rgba(29,29,31,.07); }
+  /* 지역 지도: 지도를 크게 보여주고, 정책은 아래에 표처럼 길다란 행으로 정리 */
+  .region-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+  .region-map { position: relative; justify-self: center; width: min(480px, 100%); max-width: 480px; box-sizing: border-box; overflow: hidden; background: linear-gradient(180deg, #fbfcfe, #f1f4f9); border: 1px solid #e2e8f0; border-radius: 22px; padding: 14px 10px 8px; box-shadow: 0 12px 28px rgba(29,29,31,.07); }
   .region-map svg { width: 100%; height: auto; display: block; }
   /* 전국 지도는 실제 한반도처럼 길쭉하게. 도형만 가로로 눌러 비율을 바로잡고 글자는 되돌린다 */
-  .region-map .nation-map .rm-label { transform-box: fill-box; transform-origin: center; transform: scaleX(1.19); }
+  .region-map .nation-map .rm-label { transform-box: fill-box; transform-origin: center; transform: scaleX(1.19); font-size: 11.5px; }
   .region-map-stage { transform-origin: 39% 20%; will-change: transform, opacity; }
   .region-map-stage.map-zoom-out { animation: mapZoomOut .34s cubic-bezier(.45,0,.75,.4) forwards; pointer-events: none; }
   .region-map-stage.map-zoom-in { animation: mapZoomIn .48s cubic-bezier(.22,.9,.32,1); transform-origin: 50% 42%; }
@@ -4564,7 +4564,7 @@
   .region-map .rm-label { font-weight: 800; letter-spacing: .02em; fill: #1d1d1f; text-anchor: middle; dominant-baseline: central; pointer-events: none; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 3.5px; stroke-linejoin: round; transition: fill .25s ease; }
   .region-map .rm-region.is-on .rm-label { fill: #ffffff; stroke: none; }
   .region-map .nation-map .rm-region[data-region-tile="서울"] .rm-shape { fill: #e3eefb; stroke: #6f9fd8; stroke-width: 1.6; }
-  .region-map .nation-map .rm-region[data-region-tile="서울"] .rm-label { font-size: 13.5px; fill: #004ea2; }
+  .region-map .nation-map .rm-region[data-region-tile="서울"] .rm-label { font-size: 10px; fill: #004ea2; }
   .region-map.has-selection .nation-map .rm-region[data-region-tile="서울"]:not(.is-on) .rm-shape { fill: #e3eefb; stroke: #6f9fd8; }
   .region-map .nation-map .rm-region[data-region-tile="서울"].is-on .rm-shape { fill: #004ea2; stroke: #004ea2; }
   .region-map .nation-map .rm-region[data-region-tile="서울"].is-on .rm-label { fill: #ffffff; }
@@ -4573,31 +4573,49 @@
   .region-back:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
   .region-back:focus-visible { outline: 2px solid rgba(0,78,162,.45); outline-offset: 2px; }
   .region-map-title { font-size: 15px; font-weight: 850; color: #1d1d1f; }
-  .region-list-title { margin: 0; font-size: 15px; font-weight: 850; color: #004ea2; }
-  .region-side { min-width: 0; }
-  .region-side-empty { margin: 6px 0 0; font-size: 14px; color: #6e6e73; line-height: 1.6; }
-  .region-side .region-cards { margin-top: 0; }
+  .region-list-title { margin: 0; padding: 14px 18px 10px; font-size: 16px; font-weight: 850; color: #004ea2; background: rgba(255,255,255,.82); border-bottom: 1.5px solid #b9d2ee; }
+  .region-side { min-width: 0; width: 100%; }
+  .region-side-empty { margin: 0; padding: 14px 18px; font-size: 14px; color: #6e6e73; line-height: 1.6; text-align: center; background: rgba(255,255,255,.72); border: 1px solid #c9dcf2; border-radius: 16px; }
+  .region-side .region-cards { grid-template-columns: minmax(0, 1fr); margin-top: 0; gap: 0; overflow: hidden; background: rgba(255,255,255,.78); border: 1px solid #c9dcf2; border-radius: 16px; }
+  .region-side .region-card {
+    display: grid; grid-template-columns: minmax(145px, 1.05fr) minmax(190px, 1.45fr) minmax(155px, 1fr) auto;
+    grid-template-areas: "title benefit when link" "title who when link";
+    column-gap: 16px; row-gap: 3px; align-items: center;
+    padding: 15px 18px; background: transparent; border: 0; border-bottom: 1px solid #dbe7f5; border-radius: 0;
+  }
+  .region-side .region-card:last-child { border-bottom: 0; }
+  .region-side .region-card:nth-of-type(even) { background: rgba(234,243,253,.58); }
+  .region-side .region-card:hover { background: #eaf3fd; }
+  .region-side .region-card h4 { grid-area: title; margin: 0; line-height: 1.45; }
+  .region-side .region-card .rc-benefit { grid-area: benefit; margin: 0; }
+  .region-side .region-card .rc-who { grid-area: who; margin: 0; }
+  .region-side .region-card .rc-when { grid-area: when; margin: 0; line-height: 1.5; }
+  .region-side .region-card a { grid-area: link; padding: 8px 13px; white-space: nowrap; }
   .region-cards[hidden] { display: none; }
   @media (max-width: 720px) {
-    /* 폰에서도 지도 왼쪽, 리스트 오른쪽 */
-    .region-layout { grid-template-columns: minmax(132px, 46%) minmax(0, 1fr); gap: 12px; }
-    .region-map { max-width: none; margin: 0; padding: 10px 7px 5px; border-radius: 18px; }
-    .region-map .rm-label { font-size: 17px; stroke-width: 4px; }
-    .region-map .nation-map .rm-label { font-size: 24px; stroke-width: 4.5px; }
-    .region-map .nation-map .rm-region[data-region-tile="서울"] .rm-label { font-size: 21px; }
+    /* 폰에서는 지도를 크게, 정책 리스트는 아래에 길다란 행으로 */
+    .region-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-inline: 0; }
+    .region-map { width: min(430px, 100%); max-width: 430px; margin: 0 auto; padding: 10px 8px 6px; border-radius: 18px; }
+    .region-map .rm-label { font-size: 15px; stroke-width: 4px; }
+    .region-map .nation-map .rm-label { font-size: 15.5px; stroke-width: 4.5px; }
+    .region-map .nation-map .rm-region[data-region-tile="서울"] .rm-label { font-size: 14px; }
     .region-map .rm-boundary { stroke-width: 1.7; }
     .region-map-toolbar { flex-wrap: wrap; gap: 2px 6px; margin-bottom: 4px; }
     .region-back { padding: 5px 0; font-size: 12.5px; }
     .region-map-title { font-size: 12.5px; line-height: 1.3; }
-    .region-side-empty { font-size: 13px; }
-    .region-list-title { font-size: 14px; line-height: 1.4; }
-    .region-side .region-cards { gap: 8px; }
-    .region-card { padding: 12px; }
-    .region-card h4 { font-size: 14.5px; line-height: 1.4; }
-    .region-card .rc-benefit { font-size: 13px; }
+    .region-side-empty { padding: 12px 14px; font-size: 13px; }
+    .region-list-title { padding: 12px 14px 9px; font-size: 15px; line-height: 1.4; }
+    .region-side .region-cards { gap: 0; border-radius: 14px; }
+    .region-side .region-card {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "title link" "benefit benefit" "who who" "when when";
+      column-gap: 12px; row-gap: 4px; padding: 13px 14px;
+    }
+    .region-card h4 { font-size: 15px; line-height: 1.4; }
+    .region-card .rc-benefit { font-size: 13.5px; }
     .region-card .rc-who { font-size: 12.5px; }
     .region-card .rc-when { font-size: 12px; }
-    .region-card a { padding: 8px 13px; font-size: 13px; }
+    .region-card a { padding: 7px 10px; font-size: 12.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .region-map .rm-region, .region-map .rm-shape, .region-map .rm-boundary, .region-map .rm-label { transition: none; }
@@ -4699,7 +4717,7 @@
   #viewCheongyak .notice-tools-head { flex-wrap: nowrap; }
   @media (max-width: 640px) {
     #viewCheongyak .notice-tools { padding: 13px 14px 12px; border-radius: 18px; }
-    .region-policy { padding: 18px 16px; border-radius: 24px; margin-top: 36px; }
+    .region-policy { padding: 18px 12px; border-radius: 24px; margin-top: 36px; }
     .view-top .back-btn { min-height: 38px; padding: 7px 2px; font-size: 14px; }
   }
 </style>
@@ -9586,7 +9604,7 @@
   }
   function renderNation(selected, zoomClass) {
     var svg = '<div class="region-map-stage' + (zoomClass ? " " + zoomClass : "") + '">' +
-      '<svg class="nation-map" viewBox="0 0 400 520" role="group" aria-label="지역 지도">' +
+      '<svg class="nation-map" viewBox="34 0 330 520" role="group" aria-label="지역 지도">' +
       '<g transform="translate(24 0) scale(0.84 1)">';
     REGIONS.slice().sort(function (a, b) {
       return (a[0] === "서울" ? 1 : 0) - (b[0] === "서울" ? 1 : 0);
