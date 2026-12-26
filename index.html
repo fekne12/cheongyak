@@ -4784,7 +4784,7 @@
   .region-cards { display: grid; gap: 10px; margin-top: 14px; }
   .region-card {
     background: linear-gradient(160deg, #eaf3fd, #dcecfb); border: 1.5px solid #a9c8ec;
-    border-radius: 20px; padding: 18px;
+    border-radius: 16px; padding: 14px 16px;
   }
   .region-card h4 { margin: 0 0 4px; font-size: 15.5px; font-weight: 850; }
   .region-card .rc-benefit { margin: 0 0 5px; font-size: 14px; font-weight: 750; color: #004ea2; line-height: 1.45; }
@@ -4801,6 +4801,13 @@
   html.theme-dark .region-card .rc-benefit { color: #a8d2f7; }
   html.theme-dark .region-card .rc-who { color: #d6d6da; }
   html.theme-dark .region-card .rc-when { color: #a1a1a6; }
+  .region-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .region-tile { border: 1.5px solid rgba(0,78,162,.25); background: #fff; color: #004ea2; border-radius: 14px; padding: 12px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+  .region-tile.is-on { background: #004ea2; color: #fff; border-color: #004ea2; }
+  .region-sub-btn { border: 1.5px solid rgba(0,78,162,.35); background: #fff; color: #004ea2; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  html.theme-dark .region-tile, html.theme-dark .region-sub-btn { background: #2c2c34; color: #8fc4f5; border-color: rgba(143,196,245,.35); }
+  html.theme-dark .region-tile.is-on { background: #2f6fb8; color: #fff; }
+
 </style>
 <script>try{if(localStorage.getItem("cheongyak-theme")==="dark"){document.documentElement.classList.add("theme-dark");}}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -5030,20 +5037,15 @@
   </form>
   <div id="policySearchResults" hidden aria-live="polite"></div>
 
-  <section class="region-policy" aria-label="지역 대표 정책">
+  <div id="policyCards" aria-label="청년·신혼 지원받기 종류별"></div>
+  <section class="region-policy" aria-label="지역 세부 정책">
     <div class="region-policy-head">
-      <h3>지역으로 보기</h3>
-      <p>사는 지역을 고르면 대표 정책만 보여줘요. 아래 전국 공통 정책은 그대로예요.</p>
+      <h3>세부 정책을 찾으시나요?</h3>
+      <p>사는 지역을 고르면 그 지역 대표 정책을 보여줘요. 서울·경기·수원은 자세히, 다른 지역은 공식 페이지로 안내해요.</p>
     </div>
-    <div class="region-chips" role="group" aria-label="정책 지역 고르기">
-      <button type="button" class="region-chip is-on" data-region="all">전체</button>
-      <button type="button" class="region-chip" data-region="seoul">서울</button>
-      <button type="button" class="region-chip" data-region="gyeonggi">경기</button>
-      <button type="button" class="region-chip" data-region="suwon">수원</button>
-    </div>
+    <div class="region-tiles" role="group" aria-label="정책 지역 고르기"><button type="button" class="region-tile" data-region-tile="서울">서울</button><button type="button" class="region-tile" data-region-tile="경기">경기</button><button type="button" class="region-tile" data-region-tile="인천">인천</button><button type="button" class="region-tile" data-region-tile="부산">부산</button><button type="button" class="region-tile" data-region-tile="대구">대구</button><button type="button" class="region-tile" data-region-tile="광주">광주</button><button type="button" class="region-tile" data-region-tile="대전">대전</button><button type="button" class="region-tile" data-region-tile="울산">울산</button><button type="button" class="region-tile" data-region-tile="세종">세종</button><button type="button" class="region-tile" data-region-tile="강원">강원</button><button type="button" class="region-tile" data-region-tile="충북">충북</button><button type="button" class="region-tile" data-region-tile="충남">충남</button><button type="button" class="region-tile" data-region-tile="전북">전북</button><button type="button" class="region-tile" data-region-tile="전남">전남</button><button type="button" class="region-tile" data-region-tile="경북">경북</button><button type="button" class="region-tile" data-region-tile="경남">경남</button><button type="button" class="region-tile" data-region-tile="제주">제주</button></div>
     <div class="region-cards" id="regionCards" hidden></div>
   </section>
-  <div id="policyCards" aria-label="청년·신혼 지원받기 종류별"></div>
 
   <button type="button" class="check-entry" id="checkEntry" aria-controls="viewCondition">
     <span class="entry-main">
@@ -9501,22 +9503,43 @@ document.addEventListener("click", function (e) {
       { name: "수원 청년 주거 패키지", benefit: "청년 주거 관련 지원을 묶어 안내", who: "수원 거주 청년", when: "수원시 청년정책 페이지에서 확인", url: "https://www.suwon.go.kr" }
     ]
   };
-  var chips = document.querySelectorAll(".region-chip");
+  var tiles = document.querySelectorAll(".region-tile");
   var box = document.getElementById("regionCards");
-  if (!chips.length || !box) return;
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) { c.classList.toggle("is-on", c === chip); });
-      var r = chip.getAttribute("data-region");
-      if (r === "all" || !DATA[r]) { box.hidden = true; box.innerHTML = ""; return; }
-      box.innerHTML = DATA[r].map(function (x) {
-        return '<article class="region-card"><h4>' + x.name + '</h4>' +
-          '<p class="rc-benefit">' + x.benefit + '</p>' +
-          '<p class="rc-who">' + x.who + '</p>' +
-          '<p class="rc-when">' + x.when + '</p>' +
-          '<a href="' + x.url + '" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
-      }).join("");
-      box.hidden = false;
+  if (!tiles.length || !box) return;
+  function card(x) {
+    return '<article class="region-card"><h4>' + x.name + '</h4>' +
+      '<p class="rc-benefit">' + x.benefit + '</p>' +
+      '<p class="rc-who">' + x.who + '</p>' +
+      '<p class="rc-when">' + x.when + '</p>' +
+      '<a href="' + x.url + '" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
+  }
+  function show(key) {
+    if (key === "서울") { box.innerHTML = DATA.seoul.map(card).join(""); }
+    else if (key === "경기") {
+      box.innerHTML = DATA.gyeonggi.map(card).join("") +
+        '<button type="button" class="region-sub-btn" id="suwonBtn">수원시 정책 보기 ›</button><div id="suwonBox" hidden></div>';
+      document.getElementById("suwonBtn").addEventListener("click", function () {
+        var sb = document.getElementById("suwonBox");
+        sb.innerHTML = DATA.suwon.map(card).join("");
+        sb.hidden = !sb.hidden;
+        this.textContent = sb.hidden ? "수원시 정책 보기 ›" : "수원시 정책 접기";
+      });
+    }
+    else {
+      box.innerHTML = '<article class="region-card"><h4>' + key + ' 청년·신혼 정책</h4>' +
+        '<p class="rc-benefit">지역 정책은 공식 페이지에서 최신 공고를 확인하세요</p>' +
+        '<p class="rc-who">온통청년에서 지역을 골라 청년 정책을 찾을 수 있어요</p>' +
+        '<p class="rc-when">상시 · 온통청년</p>' +
+        '<a href="https://www.youthcenter.go.kr" target="_blank" rel="noopener">공식 페이지에서 확인</a></article>';
+    }
+    box.hidden = false;
+  }
+  tiles.forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      var on = tile.classList.contains("is-on");
+      tiles.forEach(function (t) { t.classList.toggle("is-on", t === tile && !on); });
+      if (on) { box.hidden = true; box.innerHTML = ""; return; }
+      show(tile.getAttribute("data-region-tile"));
     });
   });
 })();
