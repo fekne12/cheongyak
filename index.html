@@ -7046,10 +7046,55 @@
     border: 0 !important;
     border-radius: 0;
     transform: none;
-    color: #4e5968;
+    color: #b42318 !important;
+    -webkit-text-fill-color: #b42318 !important;
     font-size: 11px;
     font-weight: 900;
     line-height: 1;
+  }
+
+  /* ---------- 모달 뒤로가기·바텀시트 당겨 닫기 ----------
+     조건 미입력 ✕는 부모의 투명 글자색을 상속받지 않게
+     빨간색을 명시한다. 시트 드래그 중에는 등장 애니메이션을
+     끄고 손가락 위치를 그대로 따라간다. */
+  body:not(.condition-set) :is(#viewCheongyak, #viewPolicy)
+      .start-steps:has(> li:nth-child(3).is-current)
+      > li:nth-child(2) .step-num::after {
+    color: #b42318 !important;
+    -webkit-text-fill-color: #b42318 !important;
+  }
+  @media (max-width: 719px) {
+    body .term-popup { touch-action: pan-y; }
+    body :is(.notice-detail, .term-popup).is-sheet-dragging {
+      animation: none !important;
+      transition: none !important;
+      will-change: transform;
+    }
+    body :is(.notice-detail, .term-popup).is-sheet-returning {
+      animation: none !important;
+      transition: transform .25s cubic-bezier(.22, .61, .36, 1) !important;
+      will-change: transform;
+    }
+    body :is(.notice-detail-backdrop, .term-backdrop).is-sheet-returning {
+      transition: background-color .25s ease;
+    }
+    body :is(.notice-detail-backdrop, .term-backdrop).is-sheet-dismissed {
+      pointer-events: none;
+      transition: background-color .22s ease;
+    }
+    body :is(.notice-detail-backdrop, .term-backdrop).is-sheet-dismissed
+        :is(.notice-detail, .term-popup) {
+      animation: none !important;
+      transition: transform .22s cubic-bezier(.22, .61, .36, 1) !important;
+      will-change: transform;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body :is(.notice-detail, .term-popup).is-sheet-returning,
+    body :is(.notice-detail-backdrop, .term-backdrop).is-sheet-dismissed
+        :is(.notice-detail, .term-popup) {
+      transition: none !important;
+    }
   }
 
 </style>
@@ -9766,17 +9811,133 @@
   }
   /* 지역 정책 스크립트에서도 같은 패널 모션을 쓴다 */
   window.animatePanel = animatePanel;
+
+  /* ---------- 모달·메뉴 뒤로가기 ----------
+     열 때 히스토리를 한 칸 쌓아, 기기 뒤로가기가 뒤 화면을
+     이동시키지 않고 열린 창부터 닫게 한다. 직접 닫을 때는
+     쌓았던 항목을 history.back()으로 소비해, 다음 뒤로가기가
+     헛돌지 않고 원래 이전 화면으로 간다. 그 직후 화면 이동이
+     겹치면 popstate가 처리될 때까지 잠깐 미뤄 이동이 유실되지
+     않게 한다. */
+  var overlayStack = [];
+  var overlayTokenSeq = 0;
+  var overlayHistoryPopping = 0;
+  var overlayHistoryQueue = [];
+  function whenOverlayHistorySettled(fn) {
+    if (overlayHistoryPopping > 0) overlayHistoryQueue.push(fn);
+    else fn();
+  }
+  function overlayEntry(id) {
+    for (var i = 0; i < overlayStack.length; i++) {
+      if (overlayStack[i].id === id) return overlayStack[i];
+    }
+    return null;
+  }
+  function pushOverlayHistory(id, closeFn) {
+    var existing = overlayEntry(id);
+    if (existing) { existing.close = closeFn; return existing; }
+    var entry = {
+      id: id, token: ++overlayTokenSeq,
+      depth: overlayStack.length + 1, close: closeFn
+    };
+    overlayStack.push(entry);
+    try {
+      history.pushState({
+        cheongyakOverlay: id,
+        overlayToken: entry.token,
+        overlayDepth: entry.depth
+      }, "", window.location.href);
+    } catch (e) { /* 히스토리가 막힌 환경에서는 창만 연다 */ }
+    return entry;
+  }
+  function releaseOverlayHistory(id) {
+    var idx = -1;
+    for (var i = 0; i < overlayStack.length; i++) {
+      if (overlayStack[i].id === id) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var entry = overlayStack.splice(idx, 1)[0];
+    try {
+      var st = history.state;
+      if (st && st.overlayToken === entry.token) {
+        overlayHistoryPopping++;
+        history.back();
+      }
+    } catch (e) {
+      if (overlayHistoryPopping > 0) overlayHistoryPopping--;
+    }
+  }
+  function closeTopOverlay() {
+    var entry = overlayStack[overlayStack.length - 1];
+    if (!entry) return false;
+    entry.close(false);
+    return true;
+  }
+  function handleOverlayPopState(e) {
+    if (overlayHistoryPopping > 0) {
+      overlayHistoryPopping--;
+      var queued = overlayHistoryQueue.splice(0);
+      queued.forEach(function (fn) { fn(); });
+      return true;
+    }
+    var st = e.state || null;
+    var isOverlayState = !!(st && st.cheongyakOverlay);
+    var targetDepth = isOverlayState && typeof st.overlayDepth === "number"
+      ? st.overlayDepth : 0;
+    var toClose = overlayStack.filter(function (entry) {
+      return entry.depth > targetDepth;
+    });
+    if (toClose.length) {
+      overlayStack = overlayStack.filter(function (entry) {
+        return entry.depth <= targetDepth;
+      });
+      toClose.slice().reverse().forEach(function (entry) {
+        entry.close(true);
+      });
+      return true;
+    }
+    if (!isOverlayState) return false;
+    var matching = overlayStack.some(function (entry) {
+      return entry.token === st.overlayToken;
+    });
+    if (matching) return true;
+    /* 앞으로 가기로 닿은 이미 닫힌 오버레이 항목은 건너뛴다.
+       이때 생기는 popstate는 화면 이동으로 처리하지 않는다 */
+    try {
+      overlayHistoryPopping++;
+      history.back();
+    } catch (err) {
+      if (overlayHistoryPopping > 0) overlayHistoryPopping--;
+    }
+    return true;
+  }
+  function resetSheetDrag(backdrop) {
+    if (!backdrop) return;
+    backdrop.classList.remove("is-sheet-dismissed", "is-sheet-returning");
+    backdrop.style.backgroundColor = "";
+    var sheet = backdrop.querySelector(".notice-detail, .term-popup");
+    if (sheet) {
+      sheet.classList.remove("is-sheet-dragging", "is-sheet-returning",
+        "is-sheet-dismissing");
+      sheet.style.transform = "";
+    }
+  }
   function closeBackdropAnimated(backdrop, done) {
     if (!backdrop || backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    var token = (backdrop._backdropCloseToken || 0) + 1;
+    backdrop._backdropCloseToken = token;
     if (motionReduceQuery.matches) {
       backdrop.hidden = true;
+      resetSheetDrag(backdrop);
       if (done) done();
       return;
     }
     backdrop.classList.add("is-closing");
     window.setTimeout(function () {
+      if (backdrop._backdropCloseToken !== token) return;
       backdrop.classList.remove("is-closing");
       backdrop.hidden = true;
+      resetSheetDrag(backdrop);
       if (done) done();
     }, 200);
   }
@@ -9789,13 +9950,18 @@
     document.getElementById("termPopupTitle").textContent = def.name;
     document.getElementById("termPopupBody").textContent = def.body;
     var termBackdrop = document.getElementById("termBackdrop");
+    termBackdrop._backdropCloseToken =
+      (termBackdrop._backdropCloseToken || 0) + 1;
     termBackdrop.classList.remove("is-closing");
+    resetSheetDrag(termBackdrop);
     termBackdrop.hidden = false;
+    pushOverlayHistory("term", closeTermPopup);
     document.getElementById("termPopupClose").focus();
   }
-  function closeTermPopup() {
+  function closeTermPopup(fromHistory) {
     var backdrop = document.getElementById("termBackdrop");
     if (backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    if (!fromHistory) releaseOverlayHistory("term");
     var returnFocus = termReturnFocus;
     termReturnFocus = null;
     closeBackdropAnimated(backdrop, function () {
@@ -10321,19 +10487,24 @@
           '" target="_blank" rel="noopener">공식 공고문 보기 ↗</a>' +
       "</div>";
     var backdrop = document.getElementById("noticeDetailBackdrop");
+    backdrop._backdropCloseToken =
+      (backdrop._backdropCloseToken || 0) + 1;
     backdrop.classList.remove("is-closing");
+    resetSheetDrag(backdrop);
     backdrop.hidden = false;
+    pushOverlayHistory("notice", closeNoticeDetail);
     lockDetailScroll();
     var setBtn = document.getElementById("detailSetCondition");
     if (setBtn) setBtn.addEventListener("click", function () {
       closeNoticeDetail();
-      openConditionForm();
+      whenOverlayHistorySettled(function () { openConditionForm(); });
     });
     document.getElementById("noticeDetailClose").focus();
   }
-  function closeNoticeDetail() {
+  function closeNoticeDetail(fromHistory) {
     var backdrop = document.getElementById("noticeDetailBackdrop");
     if (backdrop.hidden || backdrop.classList.contains("is-closing")) return;
+    if (!fromHistory) releaseOverlayHistory("notice");
     var returnFocus = detailReturnFocus;
     detailReturnFocus = null;
     closeBackdropAnimated(backdrop, function () {
@@ -10359,14 +10530,127 @@
       if (e.target === e.currentTarget) closeNoticeDetail();
     });
   document.getElementById("termPopupClose")
-    .addEventListener("click", closeTermPopup);
+    .addEventListener("click", function () { closeTermPopup(); });
   document.getElementById("termBackdrop")
     .addEventListener("click", function (e) {
       if (e.target === e.currentTarget) closeTermPopup();
     });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeTermPopup(); closeNoticeDetail(); }
+    if (e.key !== "Escape") return;
+    if (closeTopOverlay()) return;
+    closeTermPopup(); closeNoticeDetail();
   });
+
+  /* ---------- 바텀시트 아래로 당겨 닫기 ----------
+     모바일에서 시트 상단을 잡거나, 스크롤이 맨 위일 때 아래로
+     80px 이상 당기면 손가락을 따라 내려오다 닫힌다. 덜 당기면
+     원래 자리로 부드럽게 돌아온다. 제목 안 용어 링크처럼
+     버튼 위에서 잡아도 드래그가 되면 뒤따르는 클릭은 막는다. */
+  function setupSheetDrag(backdropId, sheetSelector, closeFn) {
+    var backdrop = document.getElementById(backdropId);
+    var sheet = backdrop ? backdrop.querySelector(sheetSelector) : null;
+    if (!backdrop || !sheet) return;
+    var drag = null;
+    var suppressClickUntil = 0;
+    sheet.addEventListener("click", function (e) {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+    /* pointer 이벤트는 세로 스크롤이 시작되면 pointercancel로
+       끊기므로, 모바일 시트는 touch 이벤트로 직접 따라간다.
+       아래로 당기는 방향일 때만 기본 스크롤을 막는다. */
+    sheet.addEventListener("touchstart", function (e) {
+      if (window.innerWidth >= 720 || e.touches.length !== 1) return;
+      if (backdrop.hidden || backdrop.classList.contains("is-closing") ||
+          backdrop.classList.contains("is-sheet-dismissed")) return;
+      if (e.target.closest && e.target.closest(
+          ".notice-detail-close, .term-popup-close, input, select, " +
+          "textarea, [contenteditable]")) return;
+      var t = e.touches[0];
+      var rect = sheet.getBoundingClientRect();
+      var fromTop = t.clientY - rect.top <= 72;
+      if (!fromTop && sheet.scrollTop > 0) return;
+      drag = {
+        id: t.identifier, x: t.clientX, y: t.clientY,
+        dy: 0, locked: false, fromTop: fromTop
+      };
+    }, { passive: true });
+    sheet.addEventListener("touchmove", function (e) {
+      if (!drag) return;
+      var t = null;
+      for (var i = 0; i < e.touches.length; i++) {
+        if (e.touches[i].identifier === drag.id) t = e.touches[i];
+      }
+      if (!t) return;
+      var dx = t.clientX - drag.x;
+      var dy = t.clientY - drag.y;
+      if (!drag.locked) {
+        if (dy <= 4) {
+          if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy)) drag = null;
+          return;
+        }
+        if (Math.abs(dx) > dy * 1.2) { drag = null; return; }
+        if (!drag.fromTop && sheet.scrollTop > 0) { drag = null; return; }
+        /* 스크롤로 넘어가기 전에 먼저 막아야 손가락을 따라온다 */
+        if (e.cancelable) e.preventDefault();
+        if (dy <= 8) return;
+        drag.locked = true;
+        backdrop.classList.remove("is-sheet-returning");
+        sheet.classList.remove("is-sheet-returning");
+        sheet.classList.add("is-sheet-dragging");
+      }
+      drag.dy = Math.max(0, dy);
+      sheet.style.transform =
+        "translate3d(0, " + drag.dy + "px, 0)";
+      var ratio = Math.min(1, drag.dy / 240);
+      backdrop.style.backgroundColor = "rgba(15, 23, 42, " +
+        (0.34 * (1 - ratio * 0.75)).toFixed(3) + ")";
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    function endSheetDrag(e, cancelled) {
+      if (!drag) return;
+      var found = false;
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === drag.id) found = true;
+      }
+      if (!found) return;
+      var dy = drag.dy;
+      var locked = drag.locked;
+      drag = null;
+      if (!locked) return;
+      suppressClickUntil = Date.now() + 500;
+      sheet.classList.remove("is-sheet-dragging");
+      if (!cancelled && dy >= 80) {
+        backdrop.classList.add("is-sheet-dismissed");
+        sheet.classList.add("is-sheet-dismissing");
+        void sheet.offsetHeight;
+        sheet.style.transform = "translate3d(0, 110%, 0)";
+        backdrop.style.backgroundColor = "rgba(15, 23, 42, 0)";
+        window.setTimeout(function () { closeFn(); },
+          motionReduceQuery.matches ? 0 : 220);
+      } else {
+        backdrop.classList.add("is-sheet-returning");
+        sheet.classList.add("is-sheet-returning");
+        sheet.style.transform = "translate3d(0, 0, 0)";
+        backdrop.style.backgroundColor = "";
+        window.setTimeout(function () {
+          backdrop.classList.remove("is-sheet-returning");
+          sheet.classList.remove("is-sheet-returning");
+          sheet.style.transform = "";
+        }, motionReduceQuery.matches ? 0 : 260);
+      }
+    }
+    sheet.addEventListener("touchend", function (e) {
+      endSheetDrag(e, false);
+    });
+    sheet.addEventListener("touchcancel", function (e) {
+      endSheetDrag(e, true);
+    });
+  }
+  setupSheetDrag("noticeDetailBackdrop", ".notice-detail", closeNoticeDetail);
+  setupSheetDrag("termBackdrop", ".term-popup", closeTermPopup);
   /* 공고 줄·달력 일정 클릭은 상세 요약으로, 별 버튼은 관심 저장으로.
      목록이 다시 그려져도 동작하도록 문서 전체에서 한 번만 연결한다.
      터치에서는 탭이 끝나는 순간(pointerup) 바로 요약을 연다:
@@ -11748,6 +12032,10 @@
   var lastUnifiedQuery = "";
   var viewIds = { home: "viewHome", cheongyak: "viewCheongyak", policy: "viewPolicy", search: "viewSearch", condition: "viewCondition" };
   function showView(name, scrollTop) {
+    if (overlayHistoryPopping > 0) {
+      overlayHistoryQueue.push(function () { showView(name, scrollTop); });
+      return;
+    }
     if (!viewIds[name]) name = "home";
     if (name === "condition") { placeCheckSection(); setCheckOpen(true); }
     else if (!checkSection.hidden) setCheckOpen(false);
@@ -12668,7 +12956,8 @@
   window.addEventListener("pointermove", onStepPointerMove, { passive: true });
   window.addEventListener("pointerup", onStepPointerEnd);
   window.addEventListener("pointercancel", onStepPointerEnd);
-  window.addEventListener("popstate", function () {
+  window.addEventListener("popstate", function (e) {
+    if (handleOverlayPopState(e)) return;
     var h = window.location.hash || "";
     if (h.indexOf("#/search/") === 0) {
       lastUnifiedQuery = decodeURIComponent(h.slice(9));
@@ -13268,8 +13557,17 @@
   var menuScrim = document.getElementById("menuScrim");
   var menuBtns = document.querySelectorAll(".menu-btn");
   var lastMenuBtn = null;
-  function setMenuOpen(open, btn) {
+  function setMenuOpen(open, btn, fromHistory) {
+    var wasOpen = menuIsOpen();
     if (btn) lastMenuBtn = btn;
+    if (open && !wasOpen) {
+      pushOverlayHistory("menu", function (fromHist) {
+        setMenuOpen(false, null, fromHist);
+        if (lastMenuBtn) lastMenuBtn.focus();
+      });
+    } else if (!open && wasOpen && !fromHistory) {
+      releaseOverlayHistory("menu");
+    }
     mainMenu.classList.toggle("is-open", open);
     menuScrim.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
@@ -13310,7 +13608,11 @@
     setMenuOpen(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && menuIsOpen()) {
+    if (e.key !== "Escape" || !menuIsOpen()) return;
+    /* 위에 다른 창이 있으면 그 창부터 닫힌다(위쪽 Escape 처리) */
+    var top = overlayStack[overlayStack.length - 1];
+    if (top && top.id !== "menu") return;
+    if (!top) {
       setMenuOpen(false);
       if (lastMenuBtn) lastMenuBtn.focus();
     }
@@ -13322,6 +13624,7 @@
     item.addEventListener("click", function () {
       var go = item.getAttribute("data-menu-go");
       setMenuOpen(false);
+      whenOverlayHistorySettled(function () {
       if (go === "home" || go === "cheongyak" || go === "policy") {
         showView(go);
       } else if (go === "saved") {
@@ -13345,6 +13648,7 @@
       } else if (go === "condition") {
         openConditionForm();
       }
+      });
     });
   });
 
