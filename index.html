@@ -12,7 +12,7 @@
 <meta property="og:title" content="청년·신혼 청약 한눈에">
 <meta property="og:description" content="LH·SH·GH·청약홈 공고 통합">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://fekne12.github.io/cheongyak/">
+<meta property="og:url" content="https://cheongyakhannune.kr/">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -3079,6 +3079,32 @@
     .comment-section h2 { font-size: 20px; margin-bottom: 12px; }
   }
 
+  /* ---------- 오늘 마감 · 신청 기간 · 공고 정렬 ---------- */
+  .part-meta .today-deadline { font-variant-numeric: tabular-nums; }
+  .part-meta .today-deadline.is-due { background: #f9e8ea; color: #86202f; }
+  .policy-card .apply-period {
+    display: block; margin-top: 7px; padding-top: 7px;
+    border-top: 1px solid rgba(29, 29, 31, .08);
+    font-size: 12px; font-weight: 750; line-height: 1.45; color: #424245;
+    min-height: calc(1.45em + 8px); word-break: keep-all;
+  }
+  .policy-card .apply-period b { color: #86868b; font-weight: 850; margin-right: 5px; }
+  @media (max-width: 720px) {
+    .policy-card .apply-period { font-size: 11.5px; min-height: calc(1.45em * 2 + 8px); }
+  }
+  .sort-row { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .notice-group .sort-row { margin: 0 0 10px; }
+  .sort-toggle {
+    display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+    background: rgba(255, 255, 255, .78); border: 1px solid rgba(29, 29, 31, .08);
+  }
+  .sort-toggle button {
+    border: 0; background: transparent; color: #6e6e73;
+    font-size: 13px; font-weight: 800; padding: 7px 13px; min-height: 36px;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .sort-toggle button[aria-pressed="true"] { background: #86202f; color: #fff; }
+
 </style>
 </head>
 <body data-view="home">
@@ -3087,10 +3113,10 @@
   <div class="view home-view" id="viewHome">
     <header class="hero">
       <h1>청년·신혼 청약,<br /><span class="mixed">한눈에 모았어요</span></h1>
-      <p>청약과 정책으로 나눠 보고, 검색은 한 번에 해요.</p>
+      <p>공공 청약 공고와 청년·신혼 지원 정책을 모았습니다.</p>
     </header>
     <form class="searchbar home-search" id="homeSearchForm" role="search">
-      <input id="homeSearchInput" type="search" placeholder="행복주택, 디딤돌, 월세처럼 검색해보세요" aria-label="청약·정책 통합 검색" autocomplete="off" />
+      <input id="homeSearchInput" type="search" placeholder="행복주택, 디딤돌, 월세" aria-label="청약·정책 통합 검색" autocomplete="off" />
       <button class="go" type="submit" aria-label="통합 검색">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -3102,16 +3128,16 @@
       <button type="button" class="part-card part-cheongyak" data-view-go="cheongyak">
         <span class="part-tag">집 구하기</span>
         <h2>청약</h2>
-        <p>빌려 사는 임대(LH·SH·GH)와 사서 사는 분양(청약홈)으로 나눠 봐요.</p>
-        <span class="part-meta"><span>임대 49건</span><span>분양 9건</span></span>
-        <span class="part-go">청약 보러가기 <span class="part-arrow" aria-hidden="true">→</span></span>
+        <p>임대는 LH·SH·GH, 분양은 청약홈 공고입니다.</p>
+        <span class="part-meta"><span>임대 49건</span><span>분양 9건</span><span class="today-deadline" id="todayDeadlineCount">오늘 마감 –건</span></span>
+        <span class="part-go">청약 공고 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
       <button type="button" class="part-card part-policy" data-view-go="policy">
         <span class="part-tag">지원받기</span>
         <h2>정책</h2>
-        <p>집 대출부터 월세·적금·출산·생활비까지 종류별로 모았어요.</p>
+        <p>대출·월세·적금·출산·생활비 지원을 종류별로 정리했습니다.</p>
         <span class="part-meta"><span>주거 대출·월세</span><span>적금·목돈</span><span>출산·육아·생활비</span></span>
-        <span class="part-go">정책 보러가기 <span class="part-arrow" aria-hidden="true">→</span></span>
+        <span class="part-go">정책 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
     </div>
   </div>
@@ -3122,10 +3148,10 @@
   </div>
   <header class="part-head part-head-cheongyak">
     <h2>청약</h2>
-    <p><span class="nowrap">임대(LH·SH·GH)와</span> <span class="nowrap">분양(청약홈)으로 나눴어요.</span> <span class="nowrap">(2026년 12월 26일 기준)</span></p>
+    <p><span class="nowrap">임대(LH·SH·GH)·분양(청약홈) 공고</span> <span class="nowrap">2026년 12월 26일 기준</span></p>
   </header>
   <form class="searchbar notice-search" id="noticeSearchForm" role="search">
-    <input id="noticeSearchInput" type="search" placeholder="행복주택, 신혼, 매입임대처럼 검색해보세요" aria-label="공고 검색" autocomplete="off" />
+    <input id="noticeSearchInput" type="search" placeholder="행복주택, 신혼, 매입임대" aria-label="공고 검색" autocomplete="off" />
     <button class="go" type="submit" aria-label="공고 검색">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </button>
@@ -3136,7 +3162,7 @@
   <div class="condition-bar" id="conditionBar">
     <div class="condition-bar-main">
       <strong id="conditionBarTitle">① 내 조건 먼저 정하기</strong>
-      <span id="conditionBarSub">입력하면 공고마다 가능성을 보여줘요.</span>
+      <span id="conditionBarSub">입력하면 공고마다 신청 가능성이 표시됩니다.</span>
     </div>
     <button type="button" id="conditionBarBtn">내 조건 설정</button>
   </div>
@@ -3146,12 +3172,12 @@
     <div class="notice-tools-head">
       <div>
         <strong>지역으로 보기</strong>
-        <span class="tools-sub" id="regionFilterSummary">전국 공고를 모두 보여줘요.</span>
+        <span class="tools-sub" id="regionFilterSummary">전국 공고 전체</span>
       </div>
       <button type="button" class="saved-entry" id="savedEntry" aria-expanded="false" aria-controls="explorer"><span class="saved-star" aria-hidden="true">★</span> 관심 공고 <span id="savedCount">0건</span></button>
     </div>
     <div class="region-chips" id="regionChips" role="group" aria-label="지역 선택"></div>
-    <p class="saved-note">공고 옆 ☆를 누르면 계정 없이 이 기기·브라우저에 저장돼, 다시 열어도 관심 공고에 남아요.</p>
+    <p class="saved-note">☆를 누른 공고는 이 기기·브라우저에 저장돼 다시 열어도 남아 있습니다.</p>
   </div>
   <section class="cheongyak-kind kind-rent" aria-labelledby="kindRentTitle">
     <div class="kind-head">
@@ -3194,7 +3220,7 @@
   </section>
   <section class="explorer" id="explorer" hidden aria-label="공고 탐색"></section>
   <button type="button" class="programs-entry" id="calendarEntry" aria-expanded="false" aria-controls="calendarSection">
-    <span>접수 일정 달력으로 보기</span>
+    <span>접수 일정 달력</span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
   </button>
   <div id="calendarSection" hidden>
@@ -3215,17 +3241,17 @@
       </div>
       <div class="calendar-grid" id="calendarGrid"></div>
       <div class="calendar-list" id="calendarList"></div>
-      <p class="calendar-foot">LH 공고는 마감일 기준, SH·GH·청약홈 분양 공고는 접수 시작·마감일 기준이에요. 청약홈 분양은 접수 예정인 대표 공고만 추렸으니 전체 분양 일정은 청약홈 분양정보에서 확인하세요 (2026년 12월 26일 확인). 공고를 누르면 상세 요약을 먼저 보여줘요.</p>
+      <p class="calendar-foot">LH는 마감일, SH·GH·청약홈은 접수 시작·마감일 기준입니다. 청약홈 분양은 대표 공고만 실었으니 전체 일정은 청약홈 분양정보를 확인하세요. (2026년 12월 26일 확인)</p>
     </section>
   </div>
   <button type="button" class="programs-entry" id="glossaryEntry" aria-expanded="false" aria-controls="glossarySection">
-    <span>처음이라면 · 청약 용어 쉽게 보기</span>
+    <span>청약 용어 설명</span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
   </button>
   <div id="glossarySection" hidden>
     <section class="glossary" aria-label="청약 용어 설명">
-      <h2>청약 용어, 쉽게 풀면</h2>
-      <p class="g-sub">공공 청약은 크게 <b>빌려 사는 집(임대)</b>과 <b>사서 내 집이 되는 집(분양)</b>으로 나뉘어요. 지금 공고에 나오는 이름부터 짧게 설명할게요.</p>
+      <h2>청약 용어</h2>
+      <p class="g-sub">공공 청약은 <b>빌려 사는 임대</b>와 <b>사서 사는 분양</b>으로 나뉩니다. 공고에 자주 나오는 용어를 정리했습니다.</p>
 
       <h3>빌려 사는 집 — 임대</h3>
       <div class="term-grid">
@@ -3276,10 +3302,10 @@
   </div>
   <header class="part-head part-head-policy">
     <h2>정책</h2>
-    <p>검색으로 바로 찾거나, 내 조건을 정하고 대분류를 펼쳐보세요. 카드를 누르면 공식 신청 홈페이지로 넘어갈 수 있어요.</p>
+    <p>종류별로 정리한 지원 정책입니다. 카드를 누르면 상세 내용과 공식 신청 링크를 볼 수 있습니다.</p>
   </header>
   <form class="searchbar policy-search" id="policySearchForm" role="search">
-    <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금처럼 검색해보세요" aria-label="정책 검색" autocomplete="off" />
+    <input id="policySearchInput" type="search" placeholder="버팀목, 월세지원, 미래적금" aria-label="정책 검색" autocomplete="off" />
     <button class="go" type="submit" aria-label="정책 검색">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
     </button>
@@ -3288,7 +3314,7 @@
   <div class="condition-bar" id="policyConditionBar">
     <div class="condition-bar-main">
       <strong id="policyConditionBarTitle">① 내 조건 먼저 정하기</strong>
-      <span id="policyConditionBarSub">입력하면 정책마다 가능성을 보여줘요.</span>
+      <span id="policyConditionBarSub">입력하면 정책마다 신청 가능성이 표시됩니다.</span>
     </div>
     <button type="button" id="policyConditionBarBtn">내 조건 설정</button>
   </div>
@@ -3297,8 +3323,8 @@
 
   <button type="button" class="check-entry" id="checkEntry" aria-expanded="false" aria-controls="checkSection">
     <span class="entry-main">
-      <span class="entry-title" id="entryTitle">내 자격 한 번에 확인하기</span>
-      <span class="entry-sub">지원 17개와 청약 6개, 된다·안된다만 먼저 보여드려요</span>
+      <span class="entry-title" id="entryTitle">내 자격 확인</span>
+      <span class="entry-sub">지원 17개 · 청약 6개</span>
     </span>
     <span class="entry-counts" id="entryCounts"></span>
     <svg class="entry-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>
@@ -3307,7 +3333,7 @@
   <div class="main-grid" id="checkSection" hidden>
     <section aria-label="내 조건 입력">
       <h2 class="section-title">내 조건 입력</h2>
-      <p class="section-sub">입력하는 즉시 결과가 바뀌어요. 입력한 조건은 이 기기·브라우저에 저장돼 다시 열어도 유지돼요.</p>
+      <p class="section-sub">조건을 바꾸면 결과가 바로 바뀝니다. 입력값은 이 기기·브라우저에 저장됩니다.</p>
 
       <div class="form-card">
         <div class="presets">
@@ -3445,9 +3471,9 @@
 
     <section aria-label="자격 체크 결과" id="results">
       <h2 class="section-title">자격 체크 결과</h2>
-      <p class="section-sub">된다·안된다부터 한눈에 보여드려요. 이유는 각 제도의 <b>상세</b> 버튼을 누르면 펼쳐집니다.</p>
+      <p class="section-sub">신청 가능성부터 표시합니다. 자세한 이유는 <b>상세</b>에서 확인할 수 있습니다.</p>
     <form class="searchbar" id="searchForm" role="search">
-      <input id="searchInput" type="search" placeholder="제도명, 키워드를 검색해보세요" aria-label="제도 검색" autocomplete="off" />
+      <input id="searchInput" type="search" placeholder="제도명, 키워드" aria-label="제도 검색" autocomplete="off" />
       <button class="go" type="submit" aria-label="검색">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -3466,10 +3492,10 @@
     </div>
     <div class="search-view-head">
       <h2 id="unifiedSearchTitle">통합 검색 결과</h2>
-      <p>청약 공고와 지원 제도를 구분 없이 함께 찾았어요.</p>
+      <p>청약 공고와 지원 정책 검색 결과입니다.</p>
     </div>
     <form class="searchbar notice-search" id="unifiedSearchForm" role="search">
-      <input id="unifiedSearchInput" type="search" placeholder="행복주택, 디딤돌, 월세처럼 검색해보세요" aria-label="청약·정책 통합 검색" autocomplete="off" />
+      <input id="unifiedSearchInput" type="search" placeholder="행복주택, 디딤돌, 월세" aria-label="청약·정책 통합 검색" autocomplete="off" />
       <button class="go" type="submit" aria-label="통합 검색">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       </button>
@@ -3482,7 +3508,7 @@
   </div>
 
   <footer>
-    <p>민간 도구이며 자격 판정은 참고용이에요. 공고는 2026년 12월 26일 기준 — 신청 전 공식 공고문을 꼭 확인하세요.</p>
+    <p>공공기관 사이트가 아닙니다. 자격 판정은 참고용이며, 공고는 2026년 12월 26일 기준입니다. 신청 전 공식 공고문을 확인하세요.</p>
   </footer>
 
   <section class="comment-section" aria-label="댓글">
@@ -4121,59 +4147,59 @@
 
   var programs = [
     { id: "didimdol", category: "집 살 때 대출", name: "내집마련 디딤돌대출", benefit: "연 2.85~4.15% · 신혼 최대 3억 2,000만원", tint: "tint-blue",
-      nowLabel: "지금 신청 가능", nowText: "상시 신청 · 기금e든든·수탁은행",
+      nowLabel: "지금 신청 가능", nowText: "기금e든든·수탁은행", applyPeriod: "상시",
       keywords: "디딤돌 대출 주택구입 신혼 생애최초 집살때", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalDidimdol },
     { id: "newbornLoan", category: "집 살 때 대출", name: "신생아 특례대출", benefit: "구입 최대 4억원 · 전세 최대 2억 4,000만원", tint: "tint-peach",
-      nowLabel: "지금 신청 가능", nowText: "출산 후 2년 이내 · 기금e든든",
+      nowLabel: "지금 신청 가능", nowText: "기금e든든", applyPeriod: "출산 후 2년 이내",
       keywords: "신생아 특례 디딤돌 버팀목 출산 대출", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalNewbornLoan },
     { id: "bogeumjari", category: "집 살 때 대출", name: "보금자리론", benefit: "고정금리 · 최대 3억 6,000만원", tint: "tint-lav",
-      nowLabel: "지금 신청 가능", nowText: "상시 신청 · 주택금융공사",
+      nowLabel: "지금 신청 가능", nowText: "주택금융공사", applyPeriod: "상시",
       keywords: "보금자리론 주택담보대출 고정금리 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalBogeumjari },
     { id: "youthButeom", category: "전세·월세", name: "청년 버팀목 전세대출", benefit: "연 2.2~3.3% · 최대 1억 5,000만원", tint: "tint-mint",
-      nowLabel: "지금 신청 가능", nowText: "상시 신청 · 중소기업 우대 0.3%p",
+      nowLabel: "지금 신청 가능", nowText: "중소기업 우대 0.3%p", applyPeriod: "상시",
       keywords: "청년 버팀목 전세 대출 중기청 중소기업 보증금", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalYouthButeom },
     { id: "housingBenefit", category: "전세·월세", name: "주거급여", benefit: "기준임대료 상한 월세 지원", tint: "tint-peach",
-      nowLabel: "지금 신청 가능", nowText: "상시 신청 · 복지로·행정복지센터",
+      nowLabel: "지금 신청 가능", nowText: "복지로·행정복지센터", applyPeriod: "상시",
       keywords: "주거급여 월세 임차급여 청년 분리 생활비", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalHousingBenefit },
     { id: "dreamAccount", category: "목돈·적금", name: "청년주택드림 청약통장", benefit: "최고 연 4.5% · 월 최대 100만원", tint: "tint-blue",
-      nowLabel: "지금 신청 가능", nowText: "상시 가입 · 취급은행",
+      nowLabel: "지금 신청 가능", nowText: "취급은행", applyPeriod: "상시 가입",
       keywords: "청년주택드림 청약통장 적금 우대금리 목돈", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalDreamAccount },
     { id: "marriageTax", category: "결혼·출산·육아", name: "혼인세액공제", benefit: "부부 각각 50만원 세액공제", tint: "tint-lav",
-      nowLabel: "연말정산 때 신청", nowText: "2024~2026년 혼인신고분",
+      nowLabel: "연말정산 때 신청", nowText: "2024~2026년 혼인신고분", applyPeriod: "혼인신고한 해 연말정산 (다음 해 1~2월)",
       keywords: "혼인 결혼 세액공제 연말정산 신혼", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalMarriageTax },
     { id: "infertility", category: "결혼·출산·육아", name: "난임시술비 지원", benefit: "소득 기준 없음 · 출산당 최대 25회", tint: "tint-mint",
-      nowLabel: "시술 전 신청", nowText: "보건소 지원결정 먼저 받기",
+      nowLabel: "시술 전 신청", nowText: "보건소 지원결정 먼저 받기", applyPeriod: "시술 시작 전",
       keywords: "난임 시술비 체외수정 인공수정 보건소", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalInfertility },
     { id: "pregnancyCare", category: "결혼·출산·육아", name: "임신·출산 진료비", benefit: "태아 1명당 100만원 바우처", tint: "tint-peach",
-      nowLabel: "임신 확인 후 신청", nowText: "국민행복카드 바우처",
+      nowLabel: "임신 확인 후 신청", nowText: "국민행복카드 바우처", applyPeriod: "임신 확인 후",
       keywords: "임신 출산 진료비 국민행복카드 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalPregnancyCare },
     { id: "firstMeet", category: "결혼·출산·육아", name: "첫만남이용권", benefit: "첫째 200만원 · 둘째 이상 300만원", tint: "tint-blue",
-      nowLabel: "출생신고 때 신청", nowText: "행복출산 원스톱",
+      nowLabel: "출생신고 때 신청", nowText: "행복출산 원스톱", applyPeriod: "출생신고 때",
       keywords: "첫만남이용권 출산 축하금 바우처", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalFirstMeet },
     { id: "parentChild", category: "결혼·출산·육아", name: "부모급여·아동수당", benefit: "0세 월 100만원 + 아동수당 월 10만~13만원", tint: "tint-lav",
-      nowLabel: "출생신고 때 신청", nowText: "60일 안에 신청하면 소급",
+      nowLabel: "출생신고 때 신청", nowText: "60일 안에 신청하면 소급", applyPeriod: "출생신고 때",
       keywords: "부모급여 아동수당 육아 양육수당", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalParentChild },
     { id: "kpass", category: "생활비·일", name: "K-패스 모두의카드", benefit: "청년 교통비 30% 환급", tint: "tint-mint",
-      nowLabel: "지금 신청 가능", nowText: "카드 등록 후 월 15회 이상",
+      nowLabel: "지금 신청 가능", nowText: "카드 등록 후 월 15회 이상", applyPeriod: "상시 가입",
       keywords: "K패스 모두의카드 교통비 환급 생활비 대중교통", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalKpass },
     { id: "eitc", category: "생활비·일", name: "근로·자녀장려금", benefit: "가구 유형별 최대 330만원", tint: "tint-peach",
-      nowLabel: "신청 기간 확인", nowText: "정기 5월 · 반기 3월/9월",
+      nowLabel: "신청 기간 확인", nowText: "근로소득만 있으면 반기신청 가능", applyPeriod: "정기 5월 · 반기 3월·9월",
       keywords: "근로장려금 자녀장려금 생활비 국세청 홈택스", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalEitc },
     { id: "smeTax", category: "생활비·일", name: "중소기업 취업청년 소득세 감면", benefit: "소득세 90% 감면 · 연 200만원 한도", tint: "tint-blue",
       nowLabel: "회사에 신청", nowText: "감면신청서 제출",
       keywords: "중소기업 취업청년 소득세 감면 연말정산", icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>', evalFn: evalSmeTax },
     { id: "wolse", category: "전세·월세", name: "청년월세지원", benefit: "월 최대 20만원 × 최장 24개월", tint: "tint-peach",
-      nowLabel: "다음 모집 · 공고 0건", nowText: "2027년 3월 접수 예정 (잠정) · 복지로",
+      nowLabel: "다음 모집 · 공고 0건", nowText: "복지로", applyPeriod: "2027년 3월 접수 예정 (잠정)",
       keywords: "월세 청년 임대료 지원 자취",
       icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>',
       evalFn: evalWolse },
     { id: "buteommok", category: "전세·월세", name: "신혼부부 버팀목 전세대출", benefit: "연 1.9~3.3% · 수도권 최대 2억 5,000만원", tint: "tint-blue",
-      nowLabel: "지금 신청 가능", nowText: "상시 신청 · 기금e든든·취급은행",
+      nowLabel: "지금 신청 가능", nowText: "기금e든든·취급은행", applyPeriod: "상시",
       keywords: "전세 대출 버팀목 신혼 보증금",
       icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
       evalFn: evalButeommok },
     { id: "mirae", category: "목돈·적금", name: "청년미래적금", benefit: "월 최대 50만원 · 기여금 6%·우대 15%·지방중소 25%", tint: "tint-mint",
-      nowLabel: "다음 모집 · 공고 0건", nowText: "3차 2027년 1분기 예정 · 날짜 미공고",
+      nowLabel: "다음 모집 · 공고 0건", nowText: "날짜 미공고", applyPeriod: "3차 2027년 1분기 예정",
       keywords: "적금 저축 청년 기여금 목돈",
       icon: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></svg>',
       evalFn: evalMirae },
@@ -4897,9 +4923,9 @@
       closed: true, deadline: r[5], applyStart: r[4] };
   }));
   closedNotices.sort(function (a, b) { return a.deadline < b.deadline ? 1 : -1; });
-  var CLOSED_SCOPE_NOTE = "마감 공고는 최근 3개월(2026년 9월 26일~12월 26일 마감) 수집분이에요. " +
-    "LH는 임대 공고 전체, GH는 임대·매입임대 게시판, 청약홈은 APT 분양만 넣었고, " +
-    "SH는 공고 게시판에서 접수기간이 확인되는 주요 입주자 모집공고만 넣어서 기관마다 범위가 달라요.";
+  var CLOSED_SCOPE_NOTE = "마감 공고는 최근 3개월(2026년 9월 26일~12월 26일 마감) 수집분입니다. " +
+    "LH는 임대 공고 전체, GH는 임대·매입임대 게시판, 청약홈은 APT 분양만 실었고, " +
+    "SH는 접수기간이 확인되는 주요 입주자 모집공고만 실어 기관마다 범위가 다릅니다.";
   function matchNotices(list, needle) {
     return list.filter(function (n) {
       var hay = (n.title + n.type + n.agency + n.region +
@@ -5200,8 +5226,8 @@
     var summary = document.getElementById("regionFilterSummary");
     if (summary) {
       summary.textContent = (regionFilter === "전체"
-        ? "전국 공고를 모두 보여줘요."
-        : regionLabel(regionFilter) + " 공고 " + scoped.length + "건만 보여줘요.") +
+        ? "전국 공고 전체"
+        : regionLabel(regionFilter) + " 공고 " + scoped.length + "건") +
         (newCount ? " NEW " + newCount + "건" : "") +
         (urgentCount ? " · 마감 임박 " + urgentCount + "건" : "");
     }
@@ -5210,6 +5236,14 @@
   /* 지역을 고르면 기관·임대/분양 건수도 그 지역 기준으로 바꾼다.
      전체로 돌아오면 원래 표시로 되돌린다 */
   function updateNoticeCounts() {
+    var todayEl = document.getElementById("todayDeadlineCount");
+    if (todayEl) {
+      var todayCount = notices.filter(function (n) {
+        return !n.closed && daysUntil(n.deadline) === 0;
+      }).length;
+      todayEl.textContent = "오늘 마감 " + todayCount + "건";
+      todayEl.classList.toggle("is-due", todayCount > 0);
+    }
     document.querySelectorAll("[data-agency]").forEach(function (card) {
       var countEl = card.querySelector(".open-count");
       if (!countEl) return;
@@ -5273,15 +5307,15 @@
     var posted = postedDate(n);
     var status = noticeStatus(n);
     var eligibility = n.closed
-      ? "이미 접수 마감된 공고예요."
+      ? "접수가 마감된 공고입니다."
       : !conditionSet
-        ? "아직 내 조건을 입력하지 않았어요. 조건을 입력하면 이 공고의 신청 가능성을 보여줘요. " +
+        ? "조건을 입력하면 이 공고의 신청 가능성을 표시합니다. " +
           '<button type="button" id="detailSetCondition">내 조건 설정하기</button>'
         : status === "ok"
-          ? "내 조건 기준 <strong>신청 가능성 있음</strong>으로 보여요. 지역 거주 요건 등 세부 조건은 공고문에서 확인하세요."
+          ? "내 조건으로는 <strong>신청 가능성 있음</strong>입니다. 지역 거주 요건 등 세부 조건은 공고문에서 확인하세요."
           : status === "check"
-            ? "내 조건 기준 <strong>확인 필요</strong>예요. 소득·자산·지역 거주 요건 등 세부 조건을 공고문에서 확인하세요."
-            : "내 조건 기준으로는 <strong>신청이 어려워</strong> 보여요. 자격완화 여부 등 예외는 공고문에서 확인하세요.";
+            ? "내 조건으로는 <strong>확인 필요</strong>입니다. 소득·자산·지역 거주 요건 등 세부 조건을 공고문에서 확인하세요."
+            : "내 조건으로는 <strong>신청이 어려워</strong> 보입니다. 자격완화 여부 등 예외는 공고문에서 확인하세요.";
     /* 마감 임박이면 일정·남은 일수 글자가 살짝 붉어진다 */
     var deadlineCls = info && info.diff >= 0 && info.diff <= 7
       ? " deadline-date " + (info.urgent ? "is-urgent" : "is-soon") : "";
@@ -5299,7 +5333,7 @@
       '<div class="detail-grid">' +
         '<div class="detail-cell"><span class="d-label">세대수</span>' +
           '<span class="d-value">' + (households || "공고문 확인") + "</span>" +
-          (households ? "" : '<span class="d-sub">여기 모아둔 정보에는 세대수가 없어요</span>') +
+          (households ? "" : '<span class="d-sub">세대수 정보 없음</span>') +
         "</div>" +
         '<div class="detail-cell"><span class="d-label">지역</span>' +
           '<span class="d-value">' + escapeHtml(n.region || "공고문 확인") + "</span></div>" +
@@ -5310,7 +5344,7 @@
         '<div class="detail-cell"><span class="d-label">상태</span>' +
           '<span class="d-value">' + escapeHtml(n.status || (n.closed ? "접수 마감" : "공고 중")) + "</span>" +
           (info && info.diff >= 0
-            ? '<span class="d-sub' + deadlineCls + '">마감까지 ' + info.diff + "일 남았어요</span>" : "") +
+            ? '<span class="d-sub' + deadlineCls + '">마감까지 ' + info.diff + "일 남음</span>" : "") +
         "</div>" +
       "</div>" +
       '<div class="detail-eligibility"><strong>자격 요약</strong> · ' +
@@ -5554,6 +5588,48 @@
   }
 
   var explorer = { mode: null, agency: null, type: null, query: "", only: false };
+  var noticeSort = "deadline"; /* 마감순이 기본, 최신순으로 바꿀 수 있다 */
+  function sortNotices(list) {
+    return list.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) {
+      var x = a.n, y = b.n, r = 0;
+      if (noticeSort === "latest") {
+        var px = postedDate(x), py = postedDate(y);
+        if (px && py && px !== py) r = px < py ? 1 : -1;
+        else if (!!px !== !!py) r = px ? -1 : 1;
+        else if ((x.deadline || "9999") !== (y.deadline || "9999")) {
+          r = (x.deadline || "9999") < (y.deadline || "9999") ? -1 : 1;
+        }
+      } else if (!!x.closed !== !!y.closed) {
+        r = x.closed ? 1 : -1; /* 마감된 공고는 뒤로 */
+      } else if ((x.deadline || "9999") !== (y.deadline || "9999")) {
+        /* 진행 중은 마감 가까운 순, 이미 마감된 건 최근 마감순 */
+        r = x.closed
+          ? ((x.deadline || "") < (y.deadline || "") ? 1 : -1)
+          : ((x.deadline || "9999") < (y.deadline || "9999") ? -1 : 1);
+      } else {
+        var qx = postedDate(x) || "", qy = postedDate(y) || "";
+        if (qx !== qy) r = qx < qy ? 1 : -1;
+      }
+      return r !== 0 ? r : a.i - b.i;
+    }).map(function (o) { return o.n; });
+  }
+  function sortToggleHtml() {
+    return '<div class="sort-row"><div class="sort-toggle" role="group" aria-label="공고 정렬">' +
+      '<button type="button" data-notice-sort="deadline" aria-pressed="' + (noticeSort === "deadline") + '">마감순</button>' +
+      '<button type="button" data-notice-sort="latest" aria-pressed="' + (noticeSort === "latest") + '">최신순</button>' +
+      "</div></div>";
+  }
+  function bindSortToggle(box, rerender) {
+    box.querySelectorAll("[data-notice-sort]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (noticeSort === btn.getAttribute("data-notice-sort")) return;
+        noticeSort = btn.getAttribute("data-notice-sort");
+        rerender();
+        var next = box.querySelector('[data-notice-sort="' + noticeSort + '"]');
+        if (next) next.focus();
+      });
+    });
+  }
 
   /* 검색 결과에서 마감 공고 제외 여부: 기본은 제외(체크됨).
      첫 화면·청약·통합 검색 결과의 체크란이 모두 이 값을 공유한다 */
@@ -5639,7 +5715,7 @@
   function countBy(list, s) {
     return list.filter(function (n) { return noticeStatus(n) === s; }).length;
   }
-  function explorerHead(title, sub, backLabel) {
+  function explorerHead(title, sub, backLabel, showSort) {
     return '<div class="explorer-head">' +
       '<button type="button" class="back-btn" id="explorerBack"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기' +
       (backLabel ? '<span class="back-dest">' + backLabel + '</span>' : "") + '</button>' +
@@ -5647,14 +5723,15 @@
       '<button type="button" class="filter-btn" id="explorerFilter" aria-pressed="' + (explorer.only && conditionSet) + '">' +
       (conditionSet ? "신청 가능성 있는 것만" : "조건 먼저 입력하기") + '</button></div>' +
       (conditionSet ? "" :
-        '<div class="explorer-pending"><span>조건을 입력하면 공고마다 신청 가능성을 보여줘요.</span>' +
-        '<button type="button" id="explorerSetCondition">내 조건 설정</button></div>');
+        '<div class="explorer-pending"><span>조건을 입력하면 공고마다 신청 가능성이 표시됩니다.</span>' +
+        '<button type="button" id="explorerSetCondition">내 조건 설정</button></div>') +
+      (showSort ? sortToggleHtml() : "");
   }
   function explorerFoot() {
     if (!conditionSet) {
-      return '<p class="explorer-foot"><button type="button" id="explorerToCheck">내 조건을 입력</button>하면 공고마다 신청 가능성이 붙어요. 공고를 누르면 세대수·일정·자격 요약을 먼저 보여줘요.</p>';
+      return '<p class="explorer-foot"><button type="button" id="explorerToCheck">내 조건</button>을 입력하면 공고마다 신청 가능성이 표시됩니다.</p>';
     }
-    return '<p class="explorer-foot">자격 배지는 <button type="button" id="explorerToCheck">내 조건</button> 입력값 기준 참고 판정이에요. 공고를 누르면 세대수·일정·자격 요약을 먼저 보여줘요. 지역 거주 요건처럼 여기서 묻지 않은 조건은 공고문에서 확인하세요.</p>';
+    return '<p class="explorer-foot">자격 배지는 <button type="button" id="explorerToCheck">내 조건</button> 기준 참고 판정입니다. 지역 거주 요건 등 나머지 조건은 공고문에서 확인하세요.</p>';
   }
   function renderExplorer() {
     renderRegionTools();
@@ -5707,7 +5784,7 @@
       var types = agencyTypes[explorer.agency];
       html = explorerHead(agencyName[explorer.agency] + (explorer.agency === "청약홈" ? "" : " · 임대") + " 공고, 종류별로",
         (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 골랐어요. ") +
-        "종류를 누르면 실제 공고 리스트가 나와요.", "기관 선택으로");
+        "종류를 선택하면 공고 목록이 나옵니다.", "기관 선택으로");
       html += '<div class="type-list">' + types.map(function (t) {
         var list = notices.filter(function (n) { return n.agency === explorer.agency && n.type === t.type && inRegion(n); });
         var ok = countBy(list, "ok"), chk = countBy(list, "check");
@@ -5725,7 +5802,8 @@
       html = explorerHead(agencyName[explorer.agency] + " " + typeLabel + " " + all.length + "건",
         (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 · ") +
         (tInfo ? tInfo.gloss : ""),
-        explorer.agency === "청약홈" ? "분양 선택으로" : agencyName[explorer.agency] + " 종류 목록으로");
+        explorer.agency === "청약홈" ? "분양 선택으로" : agencyName[explorer.agency] + " 종류 목록으로",
+        list2.length > 1);
       if (!all.length) {
         html += '<div class="explorer-empty">' + (regionFilter !== "전체"
           ? regionLabel(regionFilter) + "에는 지금 " + typeLabel + " 공고가 없어요. 위 지역 칩에서 전체를 누르면 다른 지역 공고도 볼 수 있어요."
@@ -5734,25 +5812,25 @@
       } else if (!list2.length) {
         html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 공고가 없어요. 위 필터를 끄면 전체 ' + all.length + '건을 볼 수 있어요.</div>';
       } else {
-        html += '<div class="notice-list">' + list2.map(noticeRow).join("") + "</div>";
+        html += '<div class="notice-list">' + sortNotices(list2).map(noticeRow).join("") + "</div>";
       }
     } else if (explorer.mode === "saved") {
       /* 관심 공고: 지역 필터와 상관없이 저장한 공고를 마감 가까운 순으로 */
       var savedList = savedNoticeList();
       var savedShown = visibleNotices(savedList);
       html = explorerHead("관심 공고 " + savedList.length + "건",
-        "이 기기·브라우저에 저장된 공고예요. 마감 가까운 순으로 보여줘요.",
-        "관심 공고 닫기");
+        "이 기기·브라우저에 저장한 공고입니다.",
+        "관심 공고 닫기", savedShown.length > 1);
       if (!savedList.length) {
         html += emptySoftHtml({
           icon: "star",
-          title: "아직 저장한 공고가 없어요",
-          sub: "공고 옆 ☆를 누르면 계정 없이 이 기기·브라우저에 저장돼, 다시 열어도 여기에 남아요."
+          title: "저장한 공고가 없습니다",
+          sub: "공고 옆 ☆를 누르면 이 기기·브라우저에 저장됩니다."
         });
       } else if (!savedShown.length) {
         html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 관심 공고가 없어요. 위 필터를 끄면 전체 ' + savedList.length + '건을 볼 수 있어요.</div>';
       } else {
-        html += '<div class="notice-list">' + savedShown.map(noticeRow).join("") + "</div>";
+        html += '<div class="notice-list">' + sortNotices(savedShown).map(noticeRow).join("") + "</div>";
       }
     } else { /* search: 현재 공고 먼저, 최근 3개월 마감 공고는 뒤에 마감 표시로.
                 '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
@@ -5768,19 +5846,18 @@
           (matched.length + matchedClosed.length) + "건",
         (regionFilter === "전체" ? "" : regionLabel(regionFilter) + " 공고만 골랐어요. ") +
         (excludeClosed
-          ? "기관별로 나눠서 보여드려요. 마감 공고는 제외했어요" +
-            (hiddenClosed ? " (마감 " + hiddenClosed + "건 숨김)" : "") +
-            ". 공고를 누르면 상세 요약을 먼저 보여줘요."
-          : "기관별로 나눠서 보여드려요. 마감 공고는 현재 공고 뒤에 붙어요. 공고를 누르면 상세 요약을 먼저 보여줘요."),
-        "검색 결과 닫기");
+          ? "기관별 결과입니다. 마감 공고는 제외했습니다" +
+            (hiddenClosed ? " (마감 " + hiddenClosed + "건 숨김)" : "") + "."
+          : "기관별 결과입니다. 마감 공고는 진행 중인 공고 뒤에 붙습니다."),
+        "검색 결과 닫기", matched.length + matchedClosed.length > 1);
       if (!matched.length && !matchedClosed.length && !hiddenClosed) {
         /* 결과가 아예 없으면 기관별 빈 상자를 네 개 늘어놓지 않고
            안내 하나로 합쳐, 예시 검색어를 눌러 바로 찾을 수 있게 한다 */
         html += emptySoftHtml({
           title: '"' + escapeHtml(explorer.query) + '"에 맞는 공고가 없어요',
           sub: regionFilter === "전체"
-            ? "다른 말로 찾아보세요. 주택 종류나 지역 이름으로 검색하면 잘 나와요."
-            : regionLabel(regionFilter) + "에서는 찾지 못했어요. 위 지역 칩에서 전체를 누르거나, 다른 말로 찾아보세요.",
+            ? "주택 종류나 지역 이름으로 검색해 보세요."
+            : regionLabel(regionFilter) + " 지역에서는 찾지 못했습니다. 지역을 전체로 바꾸거나 다른 말로 검색해 보세요.",
           scope: "cheongyak",
           suggestions: ["행복주택", "신혼", "매입임대", "국민임대"]
         });
@@ -5792,16 +5869,16 @@
           ? matchedAll.filter(function (n) { return n.agency === a && n.closed; }).length +
             matchedClosedAll.filter(function (n) { return n.agency === a; }).length : 0;
         /* 신청 가능성 필터를 켜면 이미 마감된 공고는 빠진다 */
-        var cShown = (explorer.only && conditionSet) ? [] : cAll.slice(0, 30);
+        var cShown = (explorer.only && conditionSet) ? [] : sortNotices(cAll).slice(0, 30);
         html += '<div class="notice-group"><h3>' + agencyName[a] + (a === "청약홈" ? "" : " · 임대") +
           ' <span>' + (gAll.length + cAll.length) + "건" +
           (cAll.length ? " · 마감 " + cAll.length + "건" : "") +
           (explorer.only && g.length !== gAll.length ? " 중 신청 가능성 " + g.length + "건" : "") + "</span></h3>";
         if (g.length || cShown.length) {
-          html += '<div class="notice-list">' + g.map(noticeRow).join("") + cShown.map(noticeRow).join("") + "</div>";
+          html += '<div class="notice-list">' + sortNotices(g).map(noticeRow).join("") + cShown.map(noticeRow).join("") + "</div>";
           if (cAll.length > cShown.length && !(explorer.only && conditionSet)) {
-            html += '<p class="closed-more-note">마감 공고는 최근 마감순 ' + cShown.length +
-              "건만 보여줘요. 나머지 " + (cAll.length - cShown.length) + "건은 검색어를 좁히면 찾을 수 있어요.</p>";
+            html += '<p class="closed-more-note">마감 공고는 ' + cShown.length +
+              "건만 표시했습니다. 나머지 " + (cAll.length - cShown.length) + "건은 검색어를 좁혀 보세요.</p>";
           }
         } else {
           html += '<div class="explorer-empty">' +
@@ -5825,6 +5902,7 @@
       renderExplorer();
       flashOpened(box); /* 화면은 그대로, 바뀐 목록만 강조 */
     });
+    bindSortToggle(box, renderExplorer);
     document.getElementById("explorerFilter").addEventListener("click", function () {
       if (!conditionSet) { openConditionForm(); return; }
       explorer.only = !explorer.only;
@@ -5911,7 +5989,9 @@
               : '<span class="status-dot pill-pending">조건 입력 전</span>') +
             '<h3>' + x.p.name + '</h3><p class="benefit">' + x.p.benefit + '</p>' +
             '<span class="now-box"><span class="now-label' + (/공고 중|지금 신청/.test(x.p.nowLabel) ? " is-open" : "") + '">' + x.p.nowLabel + '</span>' +
-            '<span class="now-text">' + x.p.nowText + '</span></span></button>';
+            '<span class="now-text">' + x.p.nowText + '</span>' +
+            '<span class="apply-period"' + (x.p.applyPeriod ? "" : ' aria-hidden="true"') + '>' +
+            (x.p.applyPeriod ? "<b>신청 기간</b>" + x.p.applyPeriod : "") + '</span></span></button>';
         }).join("") + '</div></section>';
       return { card: card, body: body };
     });
@@ -5933,7 +6013,7 @@
       ? '<span class="summary-pill pill-ok">가능성 있음 ' + counts.ok + '개</span>' +
         '<span class="summary-pill pill-check">확인 필요 ' + counts.check + '개</span>' +
         '<span class="summary-pill pill-no">어려움 ' + counts.no + '개</span>'
-      : '<span class="summary-pill pill-pending">조건 입력하면 가능성을 보여줘요</span>';
+      : '<span class="summary-pill pill-pending">조건 입력 전</span>';
 
     stickyCounts.innerHTML = conditionSet
       ? '<span class="c-ok">가능성 ' + counts.ok + '</span> · ' +
@@ -5981,7 +6061,7 @@
         (conditionSet
           ? '<ul class="checks">' + checksHtml + '</ul>' +
             '<div class="card-note">' + x.r.note + '</div>'
-          : '<div class="detail-pending">아직 내 조건을 입력하지 않았어요. 위에서 조건을 입력하면 항목별 판정이 여기에 나와요.</div>') +
+          : '<div class="detail-pending">조건을 입력하면 항목별 판정이 표시됩니다.</div>') +
         '<p class="official"><b>공식 확인·신청:</b> ' + x.r.official + '</p>' + linkHtml +
         '</div></article>';
     }).join("");
@@ -5991,8 +6071,8 @@
     document.body.classList.toggle("condition-set", conditionSet);
     /* 청약·정책 조건 바는 같은 조건을 공유한다 */
     [
-      ["conditionBar", "conditionBarTitle", "conditionBarSub", "conditionBarBtn", "입력하면 공고마다 가능성을 보여줘요."],
-      ["policyConditionBar", "policyConditionBarTitle", "policyConditionBarSub", "policyConditionBarBtn", "입력하면 정책마다 가능성을 보여줘요."]
+      ["conditionBar", "conditionBarTitle", "conditionBarSub", "conditionBarBtn", "입력하면 공고마다 신청 가능성이 표시됩니다."],
+      ["policyConditionBar", "policyConditionBarTitle", "policyConditionBarSub", "policyConditionBarBtn", "입력하면 정책마다 신청 가능성이 표시됩니다."]
     ].forEach(function (bar) {
       document.getElementById(bar[0]).classList.toggle("is-set", conditionSet);
       document.getElementById(bar[1]).textContent = conditionSet ? "✓ 내 조건 적용 중" : "① 내 조건 먼저 정하기";
@@ -6004,7 +6084,7 @@
     derivedBox.innerHTML =
       (conditionSet ? "지금 조건: " : "예시 조건: ") + "<b>" + maritalText + "</b> · " + d.household + "인 가구" + (d.dual ? " · 맞벌이" : "") + "<br />" +
       (d.couple ? "부부합산 연소득 <b>" + fmtMan(d.incomeSum) + "</b> (" + fmtManMonth(d.incomeSum * 10000 / 12) + ")<br />" : "연소득 <b>" + fmtMan(d.incomeSum) + "</b><br />") +
-      "순자산 <b>" + fmtMan(state.assets) + "</b>으로 계산 중이에요. 자산 산정 방식은 제도마다 조금씩 다릅니다.";
+      "순자산 <b>" + fmtMan(state.assets) + "</b> 기준입니다. 자산 산정 방식은 제도마다 다릅니다.";
 
     /* 청약 가점 추정 (민영 일반공급 가점제, 84점 만점) */
     var nohouseScore = 0;
@@ -6018,10 +6098,10 @@
       : Math.min(17, Math.floor(state.bankbookMonths / 12) + 2);
     var totalScore = nohouseScore + dependentScore + bankbookScore;
     derivedBox.innerHTML += "<br />청약 가점 추정 <b>" + totalScore + "점 / 84점</b> (무주택기간 " + nohouseScore +
-      "점 · 부양가족 " + dependentScore + "점 · 청약통장 " + bankbookScore + "점). 민영 일반공급 가점제 기준 참고값이에요.";
+      "점 · 부양가족 " + dependentScore + "점 · 청약통장 " + bankbookScore + "점). 민영 일반공급 가점제 기준 참고값입니다.";
 
-    assetsHint.textContent = "지금 입력값은 " + fmtMan(state.assets) + "이에요. 예금·주식·차·보증금에서 빚을 뺀 대략적인 금액이면 충분해요.";
-    document.getElementById("bankbookHint").textContent = "지금 입력값은 가입 " + bankbookText() + "예요. 특별공급은 대부분 6개월부터 신청할 수 있어요.";
+    assetsHint.textContent = "예금·주식·차·보증금에서 빚을 뺀 대략적인 금액이면 됩니다.";
+    document.getElementById("bankbookHint").textContent = "가입 " + bankbookText() + " · 특별공급은 대부분 6개월부터 신청할 수 있습니다.";
 
     applySearch();
     bindGoto();
@@ -6047,8 +6127,8 @@
       if (match) shown++;
     });
     searchHint.innerHTML = shown > 0
-      ? '"' + escapeHtml(q) + '" 관련 제도 ' + shown + '개를 보여주고 있어요. <button type="button" id="searchClear">전체 보기</button>'
-      : '"' + escapeHtml(q) + '"에 맞는 제도가 없어요. <button type="button" id="searchClear">전체 보기</button>';
+      ? '"' + escapeHtml(q) + '" 관련 제도 ' + shown + '개 <button type="button" id="searchClear">전체 보기</button>'
+      : '"' + escapeHtml(q) + '"에 맞는 제도가 없습니다. <button type="button" id="searchClear">전체 보기</button>';
     resultCards.querySelectorAll(".result-group-head").forEach(function (h) {
       var cat = h.getAttribute("data-group");
       var any = false;
@@ -6092,7 +6172,7 @@
   function setCheckOpen(open) {
     checkSection.hidden = !open;
     checkEntry.setAttribute("aria-expanded", String(open));
-    document.getElementById("entryTitle").textContent = open ? "자격 확인 접기" : "내 자격 한 번에 확인하기";
+    document.getElementById("entryTitle").textContent = open ? "자격 확인 접기" : "내 자격 확인";
     document.body.classList.toggle("check-open", open);
     document.getElementById("stickyGo").textContent = open
       ? (conditionOrigin === "policy" ? "정책 보기 ↑" : "공고 보기 ↑")
@@ -6175,12 +6255,12 @@
     filterBar.className = "calendar-filter" + (conditionSet && calendarOnlyMine ? " is-mine" : "");
     filterBar.innerHTML = conditionSet
       ? "<span>" + (calendarOnlyMine
-          ? "<b>내 조건 가능성 있는 일정만</b> 보여줘요."
-          : "전체 일정을 가능성별로 나눠 보여줘요.") +
-        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 골랐어요.") + "</span>" +
+          ? "<b>신청 가능성 있는 일정만</b> 표시 중입니다."
+          : "전체 일정을 가능성별로 나눠 표시 중입니다.") +
+        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 선택했습니다.") + "</span>" +
         '<button type="button" id="calendarFilterBtn">' + (calendarOnlyMine ? "전체 일정 보기" : "내 조건만 보기") + "</button>"
-      : "<span>전체 일정을 <b>기관별로</b> 보여줘요. 조건을 입력하면 내 조건별로 분류돼요." +
-        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 골랐어요.") + "</span>" +
+      : "<span>전체 일정을 <b>기관별로</b> 표시 중입니다. 조건을 입력하면 가능성별로 분류됩니다." +
+        (regionFilter === "전체" ? "" : " 지역은 <b>" + regionLabel(regionFilter) + "</b>만 선택했습니다.") + "</span>" +
         '<button type="button" id="calendarSetCondition">내 조건 설정</button>';
     var filterBtn = document.getElementById("calendarFilterBtn");
     if (filterBtn) filterBtn.addEventListener("click", function () { calendarOnlyMine = !calendarOnlyMine; renderCalendar(); });
@@ -6231,12 +6311,12 @@
     });
     var list = document.getElementById("calendarList");
     if (!calendarSelected) {
-      list.innerHTML = '<div class="calendar-empty">날짜를 누르면 그날 접수 시작·마감인 공고가 여기에 나와요.</div>';
+      list.innerHTML = '<div class="calendar-empty">날짜를 선택하면 그날 접수 시작·마감인 공고가 표시됩니다.</div>';
       return;
     }
     if (!events[calendarSelected]) {
       list.innerHTML = '<div class="calendar-empty">이 날짜에는 ' +
-        (conditionSet && calendarOnlyMine ? "내 조건으로 신청 가능성 있는 일정이 없어요. 위에서 전체 일정을 켜면 모두 볼 수 있어요." : "일정이 없어요.") + "</div>";
+        (conditionSet && calendarOnlyMine ? "신청 가능성 있는 일정이 없습니다. 전체 일정을 켜면 모두 볼 수 있습니다." : "일정이 없습니다.") + "</div>";
       return;
     }
     var parts = calendarSelected.split("-");
@@ -6280,7 +6360,7 @@
     var willOpen = calendarSection.hidden;
     calendarSection.hidden = !willOpen;
     calendarEntry.setAttribute("aria-expanded", String(willOpen));
-    calendarEntry.querySelector("span").textContent = willOpen ? "접수 일정 달력 접기" : "접수 일정 달력으로 보기";
+    calendarEntry.querySelector("span").textContent = willOpen ? "접수 일정 달력 접기" : "접수 일정 달력";
     if (willOpen) { renderCalendar(); revealStart(calendarSection.querySelector(".calendar-box") || calendarSection); }
   });
   document.getElementById("calendarPrev").addEventListener("click", function () {
@@ -6296,7 +6376,7 @@
     var willOpen = glossarySection.hidden;
     glossarySection.hidden = !willOpen;
     glossaryEntry.setAttribute("aria-expanded", String(willOpen));
-    glossaryEntry.querySelector("span").textContent = willOpen ? "청약 용어 접기" : "처음이라면 · 청약 용어 쉽게 보기";
+    glossaryEntry.querySelector("span").textContent = willOpen ? "청약 용어 접기" : "청약 용어 설명";
     if (willOpen) revealStart(glossarySection.querySelector(".glossary") || glossarySection);
   });
 
@@ -6351,7 +6431,7 @@
     if (regionNote) {
       regionNote.hidden = regionFilter === "전체";
       regionNote.innerHTML = regionFilter === "전체" ? ""
-        : "<span>청약 공고는 " + regionLabel(regionFilter) + "만 보여줘요</span>" +
+        : "<span>청약 공고는 " + regionLabel(regionFilter) + " 지역만 표시 중입니다</span>" +
           '<button type="button" data-clear-region>전체 지역 보기</button>';
     }
     /* '마감 공고 제외'가 체크돼 있으면 마감 공고는 결과에서 뺀다 */
@@ -6360,9 +6440,9 @@
     var matchedClosed = excludeClosed ? [] : matchedClosedAll;
     var hiddenClosed = excludeClosed
       ? matchedNoticesAll.filter(function (n) { return n.closed; }).length + matchedClosedAll.length : 0;
-    var closedShown = matchedClosed.slice(0, 40);
+    var closedShown = sortNotices(matchedClosed).slice(0, 40);
     var matchedPrograms = programs.filter(function (pr) {
-      var hay = (pr.name + pr.keywords + pr.category + pr.benefit + pr.nowText).replace(/\s+/g, "").toLowerCase();
+      var hay = (pr.name + pr.keywords + pr.category + pr.benefit + pr.nowText + (pr.applyPeriod || "")).replace(/\s+/g, "").toLowerCase();
       return hay.indexOf(needle) !== -1;
     });
     document.getElementById("unifiedSearchTitle").textContent =
@@ -6372,12 +6452,13 @@
       (matchedNotices.length + matchedClosed.length) + "건" +
       (matchedClosed.length ? " · 마감 " + matchedClosed.length + "건" : "") + "</span></h3>";
     if (matchedNotices.length || closedShown.length) {
-      html += '<div class="notice-list">' + matchedNotices.map(noticeRow).join("") +
+      if (matchedNotices.length + matchedClosed.length > 1) html += sortToggleHtml();
+      html += '<div class="notice-list">' + sortNotices(matchedNotices).map(noticeRow).join("") +
         closedShown.map(noticeRow).join("") + "</div>";
       if (matchedClosed.length > closedShown.length) {
-        html += '<p class="closed-more-note">마감 공고는 최근 마감순 ' + closedShown.length +
-          "건만 보여줘요. 나머지 " + (matchedClosed.length - closedShown.length) +
-          "건은 청약 화면 검색에서 기관별로 찾을 수 있어요.</p>";
+        html += '<p class="closed-more-note">마감 공고는 ' + closedShown.length +
+          "건만 표시했습니다. 나머지 " + (matchedClosed.length - closedShown.length) +
+          "건은 청약 화면에서 기관별로 검색해 보세요.</p>";
       }
       if (matchedClosed.length) html += '<p class="closed-scope-note">' + CLOSED_SCOPE_NOTE + "</p>";
     } else if (hiddenClosed) {
@@ -6387,7 +6468,7 @@
       html += emptySoftHtml({
         compact: true,
         title: "맞는 청약 공고가 없어요",
-        sub: "다른 말로 찾아보세요. 주택 종류나 지역 이름으로 검색하면 잘 나와요.",
+        sub: "주택 종류나 지역 이름으로 검색해 보세요.",
         scope: "unified",
         suggestions: ["행복주택", "신혼", "매입임대"]
       });
@@ -6404,18 +6485,20 @@
               : '<span class="notice-badge nb-pending">조건 필요</span>') +
             '<span class="n-arrow" aria-hidden="true">›</span></span>' +
             '<span class="n-meta"><span><span class="n-type">' + pr.category + "</span> · " + pr.benefit + "</span>" +
-            "<span>" + pr.nowLabel + " · " + pr.nowText + "</span></span></button>";
+            "<span>" + pr.nowLabel + " · " + pr.nowText +
+            (pr.applyPeriod ? " · 신청 기간 " + pr.applyPeriod : "") + "</span></span></button>";
         }).join("") + "</div>"
       : emptySoftHtml({
           compact: true, blue: true,
           title: "맞는 지원 제도가 없어요",
-          sub: "다른 말로 찾아보세요.",
+          sub: "다른 말로 검색해 보세요.",
           scope: "unified",
           suggestions: ["월세", "디딤돌", "출산", "적금"]
         });
     html += "</div>";
     var box = document.getElementById("unifiedResults");
     box.innerHTML = html;
+    bindSortToggle(box, function () { renderUnifiedResults(q); });
     box.querySelectorAll("[data-program-go]").forEach(function (btn) {
       btn.addEventListener("click", function () { gotoCard(btn.getAttribute("data-program-go")); });
     });
@@ -6684,7 +6767,7 @@
       /* 카테고리명은 검색어에 넣지 않는다: "월세"를 찾는데 같은
          카테고리라는 이유만으로 전세대출까지 나오면 시선이 흩어진다.
          다만 카테고리 이름을 통째로 입력하면 그 카테고리 전체를 보여준다 */
-      var hay = (pr.name + pr.keywords + pr.benefit + pr.nowText)
+      var hay = (pr.name + pr.keywords + pr.benefit + pr.nowText + (pr.applyPeriod || ""))
         .replace(/\s+/g, "").toLowerCase();
       var cat = pr.category.replace(/\s+/g, "").toLowerCase();
       return hay.indexOf(needle) !== -1 || cat === needle ||
@@ -6698,7 +6781,7 @@
       html += emptySoftHtml({
         blue: true,
         title: "맞는 정책이 없어요",
-        sub: "다른 말로 찾아보세요.",
+        sub: "다른 말로 검색해 보세요.",
         scope: "policy",
         suggestions: ["디딤돌", "월세", "출산", "적금"]
       });
@@ -6717,7 +6800,9 @@
               '<h3>' + pr.name + '</h3><p class="benefit">' + pr.benefit + '</p>' +
               '<span class="now-box"><span class="now-label' +
               (/공고 중|지금 신청/.test(pr.nowLabel) ? " is-open" : "") + '">' + pr.nowLabel + '</span>' +
-              '<span class="now-text">' + pr.nowText + '</span></span></button>';
+              '<span class="now-text">' + pr.nowText + '</span>' +
+              '<span class="apply-period"' + (pr.applyPeriod ? "" : ' aria-hidden="true"') + '>' +
+              (pr.applyPeriod ? "<b>신청 기간</b>" + pr.applyPeriod : "") + '</span></span></button>';
           }).join("") + '</div></div>';
       });
     }
