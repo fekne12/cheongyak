@@ -3332,25 +3332,25 @@
     display: block; margin-top: 2px; font-size: 13px;
     font-weight: 600; color: #86868b; line-height: 1.4; white-space: nowrap;
   }
-  /* 보조 항목(관심 공고·접수 일정 달력·공유하기)은
-     홈·청약·정책·내 조건 작성보다 한 단계 작게 둬 위계를 만든다 */
+  /* 보조 항목(내 조건 작성·관심 공고·접수 일정 달력)은
+     홈·청약·정책보다 한 단계 작게 둬 위계를 만든다 */
+  .menu-item[data-menu-go="condition"],
   .menu-item[data-menu-go="saved"],
-  .menu-item[data-menu-go="calendar"],
-  .menu-item[data-menu-go="share"] { padding: 7px 0; }
+  .menu-item[data-menu-go="calendar"] { padding: 7px 0; }
+  .menu-item[data-menu-go="condition"] .menu-label,
   .menu-item[data-menu-go="saved"] .menu-label,
-  .menu-item[data-menu-go="calendar"] .menu-label,
-  .menu-item[data-menu-go="share"] .menu-label {
+  .menu-item[data-menu-go="calendar"] .menu-label {
     font-size: clamp(19px, 3.8vw, 22px); font-weight: 650;
     letter-spacing: -0.02em;
   }
+  .menu-item[data-menu-go="condition"] .menu-sub,
   .menu-item[data-menu-go="saved"] .menu-sub,
-  .menu-item[data-menu-go="calendar"] .menu-sub,
-  .menu-item[data-menu-go="share"] .menu-sub {
+  .menu-item[data-menu-go="calendar"] .menu-sub {
     margin-top: 1px; font-size: 12px;
   }
+  .menu-item[data-menu-go="condition"] .menu-chevron,
   .menu-item[data-menu-go="saved"] .menu-chevron,
-  .menu-item[data-menu-go="calendar"] .menu-chevron,
-  .menu-item[data-menu-go="share"] .menu-chevron { font-size: 16px; }
+  .menu-item[data-menu-go="calendar"] .menu-chevron { font-size: 16px; }
   @media (hover: hover) {
     .menu-item:hover .menu-label { opacity: .55; }
   }
@@ -4350,6 +4350,104 @@
       transition: none;
     }
   }
+
+  /* ---------- 공유하기: 상단 메뉴가 아니라 화면 좌측 하단 ----------
+     버튼은 하나만 둔다. 하단 '조건 바꾸기' 바가 있는 화면
+     (청약·정책·내 조건)의 폰에서는 그 바 왼쪽 끝에 아이콘으로
+     들어가 본문을 가리지 않고, 바가 없는 첫 화면·검색과
+     넓은 화면에서는 좌측 하단 모서리의 작은 알약으로 보인다.
+     면·그림자는 맨 위로 버튼과 같은 흰 유리 + 회색 그림자 */
+  .share-btn {
+    position: fixed; z-index: 30;
+    left: 18px;
+    bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 46px; padding: 0 17px; border-radius: 999px;
+    border: 1px solid rgba(29, 29, 31, .08);
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(14px) saturate(1.6);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    color: #1d1d1f; font-size: 14.5px; font-weight: 800;
+    letter-spacing: -0.01em; white-space: nowrap;
+    box-shadow: 0 10px 28px rgba(29, 29, 31, .14);
+    transition: opacity .28s ease, transform .28s cubic-bezier(.22, .61, .36, 1),
+      visibility 0s, background-color .2s ease;
+  }
+  .share-btn svg { flex: none; color: #5b2a56; }
+  body[data-view="cheongyak"] .share-btn svg { color: #ad540f; }
+  body[data-view="policy"] .share-btn svg { color: #004ea2; }
+  body[data-view="cheongyak"] .share-btn:focus-visible { outline-color: #ad540f; }
+  @media (min-width: 900px) {
+    .share-btn { left: 24px; bottom: 28px; }
+  }
+  @media (max-width: 899px) {
+    /* 폰에서 하단 바가 있는 화면: 바 왼쪽 끝 아이콘 자리.
+       건수 글자는 그만큼 오른쪽으로 비켜 앉는다 */
+    body[data-view="cheongyak"] .share-btn,
+    body[data-view="policy"] .share-btn,
+    body[data-view="condition"] .share-btn {
+      left: 16px;
+      bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      width: 46px; padding: 0; justify-content: center;
+    }
+    body[data-view="cheongyak"] .share-btn:not(.is-feedback):not(.is-url) .share-label,
+    body[data-view="policy"] .share-btn:not(.is-feedback):not(.is-url) .share-label,
+    body[data-view="condition"] .share-btn:not(.is-feedback):not(.is-url) .share-label {
+      display: none;
+    }
+    /* 복사 결과·주소를 보여줄 때만 알약으로 넓어진다 */
+    body[data-view="cheongyak"] .share-btn:is(.is-feedback, .is-url),
+    body[data-view="policy"] .share-btn:is(.is-feedback, .is-url),
+    body[data-view="condition"] .share-btn:is(.is-feedback, .is-url) {
+      width: auto; padding: 0 17px;
+    }
+    body[data-view="cheongyak"] .sticky-summary,
+    body[data-view="policy"] .sticky-summary,
+    body[data-view="condition"] .sticky-summary { padding-left: 74px; }
+  }
+  @media (hover: hover) {
+    .share-btn:hover { transform: translateY(-2px); background: #fff; }
+  }
+  .share-btn:active { transform: scale(.96); transition-duration: .09s; }
+  /* 복사 결과는 버튼 글자로 바로 알려준다 */
+  .share-btn.is-feedback .share-label { color: #0a7a43; }
+  .share-btn.is-url .share-label { font-size: 12.5px; font-weight: 750; }
+
+  /* ---------- 스크롤 중에는 하단 바를 리퀴드 글라스처럼 비운다 ----------
+     순서 바와 같은 방식으로, 스크롤이 이어지는 동안만 하단
+     '조건 바꾸기' 바와 좌측 하단 공유 버튼을 옅은 유리처럼
+     비워 아래 글이 비쳐 보이게 하고, 멈추면 다시 또렷해진다.
+     연해지는 쪽은 빠르게, 돌아오는 쪽은 조금 느리게.
+     키보드로 바를 조작 중일 때는 또렷하게 유지한다 */
+  .sticky-summary {
+    transition: opacity .28s ease, background-color .28s ease,
+      border-color .28s ease, box-shadow .28s ease;
+  }
+  body.is-scrolling-bottom .sticky-summary {
+    opacity: .36;
+    background: rgba(251, 251, 253, .45);
+    backdrop-filter: blur(18px) saturate(1.8);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+    border-color: rgba(29, 29, 31, .06);
+    box-shadow: 0 -8px 24px rgba(29, 29, 31, .06);
+    transition-duration: .14s;
+  }
+  body.is-scrolling-bottom .share-btn {
+    opacity: .36;
+    transition-duration: .14s;
+  }
+  body.is-scrolling-bottom .sticky-summary:has(:focus-visible),
+  body.is-scrolling-bottom .share-btn:focus-visible { opacity: 1; }
+  /* 메뉴·공고 요약 시트가 열려 있는 동안은 뒤로 숨긴다 */
+  body.menu-open .share-btn,
+  body.detail-open .share-btn {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .share-btn, .sticky-summary { transition: none; }
+  }
 </style>
 </head>
 <body data-view="home">
@@ -4828,6 +4926,11 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
 </button>
 
+<button type="button" class="share-btn" id="shareBtn" aria-label="공유하기">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 7 4.5-4 4.5 4"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5"/></svg>
+  <span class="share-label" id="shareLabel" aria-live="polite">공유하기</span>
+</button>
+
 <div class="menu-scrim" id="menuScrim" aria-hidden="true"></div>
 
 <nav class="main-menu" id="mainMenu" aria-label="주요 이동 메뉴" aria-hidden="true">
@@ -4843,21 +4946,17 @@
     <span class="menu-text"><span class="menu-label">정책</span><span class="menu-sub">대출·월세·적금·출산</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
+  <div class="menu-divider" aria-hidden="true"></div>
   <button type="button" class="menu-item" style="--i:3" data-menu-go="condition">
     <span class="menu-text"><span class="menu-label">내 조건 작성</span><span class="menu-sub" id="menuConditionSub">신청 가능성 표시 기준</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
-  <div class="menu-divider" aria-hidden="true"></div>
   <button type="button" class="menu-item" style="--i:4" data-menu-go="saved">
     <span class="menu-text"><span class="menu-label">관심 공고</span><span class="menu-sub" id="menuSavedSub">★ 저장한 공고</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
   <button type="button" class="menu-item" style="--i:5" id="menuCalendarItem" data-menu-go="calendar" aria-controls="calendarSection" aria-expanded="false" hidden>
     <span class="menu-text"><span class="menu-label">접수 일정 달력</span><span class="menu-sub" id="menuCalendarSub">접수 시작·마감 일정</span></span>
-    <span class="menu-chevron" aria-hidden="true">›</span>
-  </button>
-  <button type="button" class="menu-item" style="--i:6" id="menuShareItem" data-menu-go="share">
-    <span class="menu-text"><span class="menu-label">공유하기</span><span class="menu-sub" id="menuShareSub">cheongyakhannune.kr 주소 보내기</span></span>
     <span class="menu-chevron" aria-hidden="true">›</span>
   </button>
 </nav>
@@ -7982,6 +8081,19 @@
   var stepBarFadeTimer = null;
   var stepBarScrollStart = 0;
   var stepBarFadeTicking = false;
+  /* 하단 '조건 바꾸기' 바와 좌측 하단 공유 버튼은 순서 바가
+     아직 붙지 않은 맨 위 구간에서도 스크롤 중이면 비운다.
+     그래서 순서 바(is-scrolling)와 따로 표시한다 */
+  var bottomBarFadeTimer = null;
+  var bottomBarScrollStart = 0;
+  function clearBottomBarFade() {
+    document.body.classList.remove("is-scrolling-bottom");
+    bottomBarScrollStart = 0;
+    if (bottomBarFadeTimer) {
+      clearTimeout(bottomBarFadeTimer);
+      bottomBarFadeTimer = null;
+    }
+  }
   function stepBarIsStuck() {
     if (currentView !== "cheongyak" && currentView !== "policy" &&
         currentView !== "condition") return false;
@@ -8005,8 +8117,14 @@
     stepBarFadeTicking = true;
     window.requestAnimationFrame(function () {
       stepBarFadeTicking = false;
-      if (!stepBarIsStuck()) { clearStepBarFade(); return; }
       var now = Date.now();
+      if (!bottomBarScrollStart) bottomBarScrollStart = now;
+      if (now - bottomBarScrollStart >= 50) {
+        document.body.classList.add("is-scrolling-bottom");
+      }
+      if (bottomBarFadeTimer) clearTimeout(bottomBarFadeTimer);
+      bottomBarFadeTimer = setTimeout(clearBottomBarFade, 180);
+      if (!stepBarIsStuck()) { clearStepBarFade(); return; }
       if (!stepBarScrollStart) stepBarScrollStart = now;
       if (now - stepBarScrollStart >= 50) {
         document.body.classList.add("is-scrolling");
@@ -8872,7 +8990,6 @@
   mainMenu.querySelectorAll(".menu-item").forEach(function (item) {
     item.addEventListener("click", function () {
       var go = item.getAttribute("data-menu-go");
-      if (go === "share") return; /* 공유는 아래에서 따로 처리한다 */
       setMenuOpen(false);
       if (go === "home" || go === "cheongyak" || go === "policy") {
         showView(go);
@@ -8900,23 +9017,24 @@
     });
   });
 
-  /* 공유하기: 사이트 주소를 공유한다. 지금 실제로 열리는 주소가
-     http라 그 주소를 보낸다(인증서가 붙으면 https로 바꿀 것).
-     공유 창을 못 여는 환경에서는 주소를 복사해 주고,
-     복사도 안 되면 주소를 그대로 보여준다 */
+  /* 공유하기(좌측 하단 버튼): 사이트 주소를 공유한다. 지금 실제로
+     열리는 주소가 http라 그 주소를 보낸다(인증서가 붙으면 https로
+     바꿀 것). 공유 창을 못 여는 환경에서는 주소를 복사해 주고,
+     복사도 안 되면 버튼에 주소를 그대로 보여준다 */
   var SITE_URL = "http://cheongyakhannune.kr/";
-  var shareItem = document.getElementById("menuShareItem");
-  var shareSub = document.getElementById("menuShareSub");
-  var shareSubDefault = shareSub ? shareSub.textContent : "";
+  var shareBtn = document.getElementById("shareBtn");
+  var shareLabel = document.getElementById("shareLabel");
   var shareFeedbackTimer = null;
-  function showShareFeedback(text, closeAfter) {
-    if (!shareSub) return;
-    shareSub.textContent = text;
+  function showShareFeedback(text, isUrl) {
+    if (!shareBtn || !shareLabel) return;
+    shareLabel.textContent = text;
+    shareBtn.classList.toggle("is-feedback", !isUrl);
+    shareBtn.classList.toggle("is-url", !!isUrl);
     if (shareFeedbackTimer) clearTimeout(shareFeedbackTimer);
     shareFeedbackTimer = setTimeout(function () {
-      shareSub.textContent = shareSubDefault;
-      if (closeAfter) setMenuOpen(false);
-    }, closeAfter ? 1000 : 4000);
+      shareLabel.textContent = "공유하기";
+      shareBtn.classList.remove("is-feedback", "is-url");
+    }, isUrl ? 4000 : 1600);
   }
   function copySiteUrl() {
     function legacyCopy() {
@@ -8940,28 +9058,26 @@
     }
     return Promise.resolve(legacyCopy());
   }
-  if (shareItem) {
-    shareItem.addEventListener("click", function () {
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function () {
       var shareData = {
         title: "청년·신혼 청약 한눈에",
         text: "청년·신혼 청약·정책 공고를 한눈에 모았어요",
         url: SITE_URL
       };
+      function copyFallback() {
+        copySiteUrl().then(function (ok) {
+          if (ok) showShareFeedback("주소 복사됨", false);
+          else showShareFeedback(SITE_URL, true);
+        });
+      }
       if (navigator.share) {
-        setMenuOpen(false);
         navigator.share(shareData).catch(function (err) {
           if (err && err.name === "AbortError") return; /* 사용자가 취소 */
-          copySiteUrl().then(function (ok) {
-            setMenuOpen(true);
-            if (ok) showShareFeedback("주소가 복사됐어요", true);
-            else showShareFeedback(SITE_URL, false);
-          });
+          copyFallback();
         });
       } else {
-        copySiteUrl().then(function (ok) {
-          if (ok) showShareFeedback("주소가 복사됐어요", true);
-          else showShareFeedback(SITE_URL, false);
-        });
+        copyFallback();
       }
     });
   }
