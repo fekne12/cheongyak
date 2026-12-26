@@ -6635,6 +6635,39 @@
     }
   }
 
+  /* ---------- 공고 패널 안쪽 여백 보장 + 단계 바 간격 ----------
+     펼침 모션 래퍼(.panel-motion-inner)가 없는 공고 패널은
+     panel-motion의 padding: 0이 남아 있어도 제목·목록이
+     테두리에 붙지 않게 패딩을 여기서 확정한다. 래퍼가 있을
+     때는 래퍼 안쪽 콘텐츠가 복사해 둔 패딩을 그대로 쓴다. */
+  body #viewCheongyak .explorer:not(.is-saved-motion):not(:has(> .panel-motion-inner)):not(:has(> .explorer-motion-inner)) {
+    padding: 24px !important;
+  }
+  body #viewCheongyak .explorer .explorer-head,
+  body #viewCheongyak .explorer .explorer-foot {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  @media (max-width: 640px) {
+    body #viewCheongyak .explorer:not(.is-saved-motion):not(:has(> .panel-motion-inner)):not(:has(> .explorer-motion-inner)) {
+      padding: 18px 16px !important;
+    }
+  }
+  /* 단계 바는 헤더와 8px 띄워 붙고, 아래 내용과도 간격을 둔다.
+     스크롤 중 카드가 바 아래로 지나갈 때 글자가 비쳐 겹쳐
+     보이지 않게 면을 조금 더 불투명하게 한다(블러는 유지) */
+  body .home-steps-wrap,
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    top: calc(var(--topbar-h) + 8px);
+    margin-bottom: 14px;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 6px 18px rgba(25, 31, 40, .08);
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -9154,6 +9187,12 @@
   var motionReduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   function preparePanel(el) {
     var inner = el.querySelector(":scope > .panel-motion-inner");
+    if (!inner && el.classList.contains("panel-motion")) {
+      /* innerHTML을 새로 그려 래퍼만 사라진 상태다. panel-motion의
+         padding: 0이 남아 제목이 테두리에 붙으므로, 원래 패딩을
+         재기 전에 모션 클래스를 먼저 떼어낸다 */
+      el.classList.remove("panel-motion", "is-panel-open");
+    }
     if (!inner) {
       var cs = window.getComputedStyle(el);
       inner = document.createElement("div");
@@ -10519,6 +10558,11 @@
         html += '<p class="closed-scope-note">' + CLOSED_SCOPE_NOTE + "</p>";
       }
     }
+    /* 내용을 새로 그리기 전에 이전 펼침 모션 클래스를 떼어낸다.
+       래퍼는 innerHTML과 함께 사라지는데 panel-motion의
+       padding: 0만 남으면 제목이 박스 테두리에 딱 붙는다.
+       숨겨진 상태에서 여는 경우에만 animatePanel이 다시 붙인다 */
+    box.classList.remove("panel-motion", "is-panel-open");
     if (explorer.mode === "saved") {
       box.innerHTML = '<div class="explorer-motion-inner">' +
         '<div class="explorer-motion-content">' +
