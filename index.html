@@ -6537,6 +6537,240 @@
     border: 1px solid #f8dfd8;
     border-left: 4px solid #d95f43;
   }
+
+  /* ---------- 색은 글자가 아니라 배경(면)에 ----------
+     글자는 차콜 #1C1917과 회색 #57534E만 쓰고, 진한 배경 위
+     버튼 글자만 흰색으로 둔다. 청약은 스카이 블루 면에 딥 코발트
+     버튼, 정책은 웜피치 면에 테라코타 코랄 버튼으로 나눈다.
+     배지·탭도 톤다운 배경을 채우고 글자는 차콜로 맞춘다. */
+  :root {
+    --ink: #1c1917;
+    --body-text: #57534e;
+    --primary: #1c1917;
+    --tag-text: #1c1917;
+    --cheongyak: #2f5ea8;
+    --cheongyak-soft: #ebf2fc;
+    --policy: #d95f43;
+    --policy-soft: #fceee9;
+    --rent-bg: #ebf2fc;
+    --sale-bg: #fceee9;
+    --loan-bg: #ebf2fc;
+    --saving-bg: #edf6f3;
+    --birth-bg: #fceee9;
+    --living-bg: #fbf2e3;
+    --emerald: #d95f43;
+    --coral: #d95f43;
+    --ok-bg: #edf6f3;
+    --danger-bg: #fceee9;
+    --flash-rgb: 28, 25, 23;
+  }
+  html, body { color: var(--ink); }
+  /* 컬러 글자 전면 삭제: 기본은 차콜로 통일한다 */
+  body, body * { color: var(--ink) !important; }
+  body .hero h1 .mixed, body .hero h1 .blue,
+  body .hero h1 .mixed-a, body .hero h1 .mixed-b {
+    background-image: none !important;
+    -webkit-background-clip: initial !important; background-clip: initial !important;
+    color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important;
+  }
+  /* 보조 설명만 회색 */
+  body :is(.hero p, .part-head p, .area-head p, .section-sub, .part-card p,
+    .agency-card small, .agency-card .mine, .type-row .t-gloss,
+    .policy-card .benefit, .result-head .benefit, .check-detail, .official,
+    .detail-meta, .detail-cell .d-sub, .calendar-foot, .region-card .rc-who,
+    .region-card .rc-when, .term-popup p, .menu-item .menu-sub,
+    .kind-head p, .tools-sub, .saved-note, footer, footer p,
+    .home-condition-sub, #homeConditionSub, .region-count,
+    .calendar-legend, .d-count, .deadline-date.is-soon,
+    .pill-check, .st-check, .nb-check, .mark-check,
+    .pill-pending, .st-pending, .nb-pending, .mark-info, .nb-closed) {
+    color: var(--body-text) !important;
+  }
+  body ::placeholder { color: var(--body-text) !important; opacity: .72; }
+  ::selection { background: var(--cheongyak-soft); color: var(--ink); }
+  button:focus-visible, a:focus-visible, [role="button"]:focus-visible,
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline-color: rgba(28, 25, 23, .45);
+  }
+  body .searchbar:focus-within, body .home-search:focus-within,
+  body #viewSearch .searchbar:focus-within,
+  body #viewCheongyak .searchbar:focus-within,
+  body #viewPolicy .searchbar:focus-within {
+    border-color: rgba(28, 25, 23, .35) !important;
+    box-shadow: 0 0 0 4px rgba(28, 25, 23, .08) !important;
+  }
+
+  /* 첫 화면 카드: 면을 채우고, 내부 버튼은 진한 배경 + 흰 글씨 */
+  body .part-cheongyak {
+    background: #ebf2fc !important; border: 1px solid #dce6f7 !important;
+  }
+  body .part-policy {
+    background: #fceee9 !important; border: 1px solid #f8dfd8 !important;
+  }
+  body .part-cheongyak .part-tag {
+    background: #dce6f7 !important; color: var(--ink) !important;
+  }
+  body .part-policy .part-tag {
+    background: #f8dfd8 !important; color: var(--ink) !important;
+  }
+  body .part-card .part-meta span {
+    background: rgba(255, 255, 255, .78) !important; color: var(--ink) !important;
+  }
+  body .part-card .part-go {
+    border-top: 0 !important; border-radius: 999px;
+    padding: 14px 20px !important; color: #ffffff !important;
+  }
+  body .part-cheongyak .part-go { background: #2f5ea8 !important; }
+  body .part-policy .part-go { background: #d95f43 !important; }
+  body .part-card .part-go .part-arrow { color: #ffffff !important; }
+
+  /* 청약 내부 섹션 면도 같은 블루/웜피치로 잇는다 */
+  body #viewCheongyak .kind-rent {
+    background: #ebf2fc !important; border-color: #dce6f7;
+    border-left: 4px solid #2f5ea8;
+  }
+  body #viewCheongyak .kind-sale {
+    background: #fceee9 !important; border-color: #f8dfd8;
+    border-left: 4px solid #d95f43;
+  }
+
+  /* 배지·태그·탭: 톤다운 배경을 채우고 글자는 차콜 */
+  body :is(.part-tag, .area-tag, .kind-total, .term-kind, .term-chip,
+    .timing-tag, .badge-private, .num-badge, .detail-tags span,
+    .cat-tag, .tag-new, .n-tag.tag-new, .ev-start,
+    .pill-ok, .st-ok, .nb-ok, .cat-ok, .open-pill, .mark-pass,
+    .now-label.is-open, .pill-check, .st-check, .nb-check, .mark-check,
+    .pill-pending, .st-pending, .nb-pending, .mark-info, .nb-closed,
+    .pill-no, .st-no, .nb-no, .mark-fail, .tag-soon,
+    .calendar-group-head, .calendar-group-head.g-ok,
+    .calendar-group-head.g-check, .calendar-group-head.g-no,
+    .calendar-group-head.g-closed) { color: var(--ink) !important; }
+  body #viewCheongyak .area-head .area-tag,
+  body .notice-group h3, body .tag-new, body .n-tag.tag-new,
+  body #viewCheongyak .kind-rent .kind-total,
+  body #viewCheongyak .explorer.is-rent .kind-total,
+  body #viewCheongyak .explorer.is-rent .term-chip,
+  body .ev-start { background: #ebf2fc !important; }
+  body #viewPolicy .area-head .area-tag,
+  body #viewPolicy .check-entry .entry-counts,
+  body #viewCheongyak .kind-sale .kind-total,
+  body #viewCheongyak .explorer.is-sale .kind-total,
+  body #viewCheongyak .explorer.is-sale .term-chip,
+  body .cat-tag { background: #fceee9 !important; }
+  body :is(.pill-ok, .st-ok, .nb-ok, .cat-ok, .open-pill, .mark-pass,
+    .now-label.is-open, .calendar-group-head.g-ok) {
+    background: #edf6f3 !important; border-color: transparent !important;
+  }
+  body :is(.pill-check, .st-check, .nb-check, .mark-check,
+    .calendar-group-head.g-check) {
+    background: #fbf2e3 !important; border-color: transparent !important;
+  }
+  body :is(.pill-no, .st-no, .nb-no, .mark-fail, .tag-soon,
+    .calendar-group-head.g-no, .calendar-group-head.g-closed) {
+    background: #fceee9 !important; border-color: transparent !important;
+  }
+  body :is(.timing-tag, .badge-private, .num-badge, .detail-tags span,
+    .pill-pending, .st-pending, .nb-pending, .mark-info, .nb-closed,
+    .calendar-group-head) {
+    background: var(--tag-bg) !important; border-color: transparent !important;
+  }
+  /* 정책 카테고리 배지도 배경만 톤다운, 글자는 차콜 */
+  body #viewPolicy .policy-cat-toggle .cat-count,
+  body #viewPolicy .policy-cat-body-head .cat-count,
+  body #viewPolicy .policy-cat-toggle .cat-expand {
+    background: var(--cat-soft) !important; color: var(--ink) !important;
+  }
+  body #viewPolicy .region-side .region-card:hover {
+    background: #fceee9 !important;
+  }
+  /* 점·선 같은 작은 면에만 대표색을 남긴다 */
+  body #viewCheongyak .kind-rent .open-dot, body .dot-start {
+    background: #2f5ea8 !important;
+  }
+  body #viewCheongyak .kind-sale .open-dot, body .dot-end,
+  body .open-dot { background: #d95f43 !important; }
+  body .dot-today { background: var(--ink) !important; }
+  body .calendar-day.today { box-shadow: inset 0 0 0 2px var(--ink) !important; }
+  body button.agency-card[aria-expanded="true"],
+  body #viewCheongyak button.agency-card[aria-expanded="true"] {
+    border-color: #2f5ea8 !important;
+    box-shadow: inset 0 0 0 1px #2f5ea8 !important;
+  }
+  body #viewCheongyak .kind-sale button.agency-card[aria-expanded="true"] {
+    border-color: #d95f43 !important;
+    box-shadow: inset 0 0 0 1px #d95f43 !important;
+  }
+
+  /* 선택 탭·칩은 진한 배경 + 흰 글씨 */
+  body #viewCheongyak :is(.region-chip[aria-pressed="true"],
+    .region-chip.is-on, .region-tile.is-on,
+    .region-sub-chip[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"], .saved-entry[aria-expanded="true"]) {
+    background: #2f5ea8 !important; border-color: transparent !important;
+    color: #ffffff !important;
+  }
+  body #viewPolicy :is(.region-tab.is-on, .region-sub-chip-btn.is-on) {
+    background: #d95f43 !important; border-color: transparent !important;
+    color: #ffffff !important;
+  }
+  body #viewPolicy .region-sub-chip-btn:hover {
+    background: #fceee9 !important; color: var(--ink) !important;
+  }
+
+  /* 진한 배경 위 글자만 흰색 */
+  body :is(.searchbar .go, .condition-done, .detail-official, .official-go,
+    .condition-bar button, .explorer-pending button,
+    .region-condition-note button, .rc-condition-guide button, .cond-next,
+    .home-condition-go, .sticky-summary button,
+    .chip[aria-pressed="true"], .preset-btn[aria-pressed="true"],
+    .calendar-day.selected, .home-step-alert, .condition-check,
+    .n-tag.tag-urgent, .tag-urgent, .ev-end,
+    .part-meta .today-deadline.is-due),
+  body[data-view="cheongyak"] .sticky-summary button,
+  body[data-view="policy"] .sticky-summary button,
+  body[data-view="condition"] .sticky-summary button,
+  body .region-card a, body .rc-actions a,
+  body .result-card.open .detail-btn,
+  body #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand,
+  body .share-toast,
+  body :is(.start-steps li.is-current .step-num,
+    .start-steps li.is-done:not(.is-current) .step-num,
+    .start-steps li.is-done .step-num),
+  body #viewCheongyak :is(.region-chip[aria-pressed="true"] .region-count,
+    .region-chip.is-on .region-count),
+  body .official-go .go-where,
+  body .calendar-day.selected :is(.d-num, .d-count) {
+    color: #ffffff !important;
+  }
+  body :is(.n-tag.tag-urgent, .tag-urgent, .ev-end,
+    .part-meta .today-deadline.is-due) {
+    background: #d95f43 !important; border-color: transparent !important;
+  }
+  body button.agency-card[aria-expanded="true"]::after {
+    background: #2f5ea8 !important; color: #ffffff !important;
+  }
+  body #viewCheongyak .kind-sale button.agency-card[aria-expanded="true"]::after {
+    background: #d95f43 !important; color: #ffffff !important;
+  }
+  /* 진한 배경 버튼 안 아이콘·숫자도 흰색으로 */
+  body :is(.searchbar .go, .condition-done, .detail-official, .official-go,
+    .condition-bar button, .explorer-pending button,
+    .region-condition-note button, .rc-condition-guide button, .cond-next,
+    .home-condition-go, .sticky-summary button,
+    .chip[aria-pressed="true"], .preset-btn[aria-pressed="true"],
+    .calendar-day.selected, .home-step-alert, .condition-check,
+    .tag-urgent, .ev-end, .today-deadline.is-due, .part-go, .share-toast,
+    .region-chip[aria-pressed="true"], .region-chip.is-on,
+    .region-sub-chip[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"], .saved-entry[aria-expanded="true"],
+    .region-tab.is-on, .region-sub-chip-btn.is-on) *,
+  body .region-card a *, body .rc-actions a *,
+  body .result-card.open .detail-btn *,
+  body #viewPolicy .policy-cat-toggle[aria-expanded="true"] .cat-expand *,
+  body :is(.start-steps li.is-current .step-num,
+    .start-steps li.is-done .step-num) * {
+    color: #ffffff !important;
+  }
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
