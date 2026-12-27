@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:51:28+09:00",
+  "updatedAt": "2026-12-28T08:56:55+09:00",
   "sources": {
     "bunyang": "ok:14",
-    "lh": "error-kept-old:HTTPError"
+    "lh": "error-kept-old:RemoteDisconnected"
   },
   "lh": [],
   "bunyang": [
