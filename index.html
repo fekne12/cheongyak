@@ -14597,6 +14597,63 @@
     }, 3000);
   }
 
+
+  /* ---------- 자동 수집 공고 JSON ----------
+     GitHub Actions가 data/notices.json만 갱신한다. 파일이 비었거나
+     불러오기에 실패하면 위에 박힌 기존 공고를 그대로 쓴다.
+     SH·GH는 API가 없어 기존 수동 데이터를 유지한다. */
+  function applyAutoNotices(data) {
+    if (!data || typeof data !== "object") return false;
+    function valid(list, agency) {
+      return Array.isArray(list) && list.length > 0 && list.every(function (n) {
+        return n && n.agency === agency && n.title && n.region && n.url;
+      });
+    }
+    var changed = false;
+    var manual = notices.filter(function (n) {
+      return n.agency === "SH" || n.agency === "GH";
+    });
+    var next = manual.slice();
+    if (valid(data.lh, "LH")) { next = data.lh.concat(next); changed = true; }
+    else next = notices.filter(function (n) { return n.agency === "LH"; }).concat(next);
+    if (valid(data.bunyang, "청약홈")) { next = next.concat(data.bunyang); changed = true; }
+    else next = next.concat(notices.filter(function (n) { return n.agency === "청약홈"; }));
+    if (changed) {
+      notices = next;
+      notices.forEach(function (n) {
+        var moneyInfo = noticeMoneyByTitle[n.title];
+        if (moneyInfo) Object.assign(n, moneyInfo);
+      });
+    }
+    if (Array.isArray(data.closed) && data.closed.length > 0) {
+      var manualClosed = closedNotices.filter(function (n) {
+        return n.agency === "SH" || n.agency === "GH";
+      });
+      var autoClosed = data.closed.filter(function (n) {
+        return n && (n.agency === "LH" || n.agency === "청약홈") && n.title && n.url;
+      });
+      if (autoClosed.length > 0) {
+        closedNotices = autoClosed.concat(manualClosed);
+        closedNotices.sort(function (a, b) {
+          return String(a.deadline || "") < String(b.deadline || "") ? 1 : -1;
+        });
+        changed = true;
+      }
+    }
+    return changed;
+  }
+  if (window.fetch) {
+    window.fetch("data/notices.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!applyAutoNotices(data)) return;
+        render();
+        renderExplorer();
+        renderCalendar();
+      })
+      .catch(function () { /* 기존 공고로 계속 표시 */ });
+  }
+
   syncSharePlacement();
   queueEnhanceTabs(true);
 })();
