@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -21,17 +22,34 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / "data" / "notices.json"
 KST = timezone(timedelta(hours=9))
-KEY = os.environ.get("DATA_GO_KR_KEY", "").strip()
+KEY = urllib.parse.unquote(os.environ.get("DATA_GO_KR_KEY", "").strip())
 
 
 def get_json(url, params):
+    # apis.data.go.kr는 간헐적으로 연결을 끊는다(RemoteDisconnected).
+    # https 실패 시 http로도 재시도하고, 브라우저형 헤더를 쓴다.
     qs = urllib.parse.urlencode(params, safe="[]:")
-    req = urllib.request.Request(
-        url + "?" + qs,
-        headers={"User-Agent": "cheongyakhannune-notice-updater/1.0"},
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+    urls = [url]
+    if url.startswith("https://apis.data.go.kr"):
+        urls.append("http://" + url[len("https://"):])
+    last = None
+    for attempt in range(4):
+        for u in urls:
+            try:
+                req = urllib.request.Request(
+                    u + "?" + qs,
+                    headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+                        "Accept": "application/json, text/plain, */*",
+                        "Connection": "close",
+                    },
+                )
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except Exception as e:
+                last = e
+        time.sleep(2 * (attempt + 1))
+    raise last
 
 
 def dot(v):
@@ -166,6 +184,7 @@ def fetch_lh(today):
         for status in ("공고중", "접수중", "정정공고중", "접수마감"):
             page = 1
             while page <= 10:
+              try:
                 data = get_json(
                     "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
                     {
@@ -180,9 +199,13 @@ def fetch_lh(today):
                 )
                 batch = lh_items_from_payload(data)
                 rows.extend(batch)
+                time.sleep(0.5)
                 if len(batch) < 100:
                     break
                 page += 1
+              except Exception as e:
+                print(f"LH {upp}/{status} 실패, 건너뜀: {type(e).__name__}", file=sys.stderr)
+                break
 
     open_rows, closed_rows, seen = [], [], set()
     cutoff = today - timedelta(days=92)
