@@ -6664,6 +6664,17 @@
     display: inline-block;
     animation: today-deadline-pulse 2s ease-out infinite;
   }
+  /* 오늘 마감 배지는 마감 건이 있을 때만 눌러서 그 공고만 모아 본다 */
+  .part-meta .today-deadline .today-deadline-go { display: none; }
+  .part-meta .today-deadline.is-due { cursor: pointer; }
+  .part-meta .today-deadline.is-due .today-deadline-go {
+    display: inline-block; margin-left: -2px;
+    color: #B42318 !important; font-size: 16px;
+    font-weight: 800; line-height: 1;
+  }
+  .part-meta .today-deadline.is-due:focus-visible {
+    outline: 2px solid #B42318; outline-offset: 2px;
+  }
   @keyframes today-deadline-pulse {
     0% { box-shadow: 0 0 0 0 rgba(217, 95, 67, .45); opacity: 1; }
     70% { box-shadow: 0 0 0 7px rgba(217, 95, 67, 0); opacity: .75; }
@@ -7181,7 +7192,7 @@
         <span class="part-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/></svg>집 구하기</span>
         <h2>청약</h2>
         <p>임대는 LH·SH·GH, 분양은 청약홈 공고입니다.</p>
-        <span class="part-meta"><span id="homeRentCount">임대 47건</span><span id="homeSaleCount">분양 10건</span><span class="today-deadline" id="todayDeadlineCount"><span class="today-pulse-dot" aria-hidden="true"></span><span id="todayDeadlineText">오늘 마감 –건</span></span></span>
+        <span class="part-meta"><span id="homeRentCount">임대 47건</span><span id="homeSaleCount">분양 10건</span><span class="today-deadline" id="todayDeadlineCount"><span class="today-pulse-dot" aria-hidden="true"></span><span id="todayDeadlineText">오늘 마감 –건</span><span class="today-deadline-go" aria-hidden="true">›</span></span></span>
         <span class="part-go">청약 공고 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
       <button type="button" class="part-card part-policy" data-view-go="policy">
@@ -10377,6 +10388,12 @@
   }
   /* 지역을 고르면 기관·임대/분양 건수도 그 지역 기준으로 바꾼다.
      전체로 돌아오면 원래 표시로 되돌린다 */
+  /* 홈 '오늘 마감' 배지와 같은 기준: 마감 표시가 없고 마감일이 오늘인 공고 */
+  function todayDeadlineNotices() {
+    return notices.filter(function (n) {
+      return !isClosedNotice(n) && daysUntil(n.deadline) === 0;
+    });
+  }
   function updateNoticeCounts() {
     /* 건수는 적어둔 숫자가 아니라 실제 데이터에서 센다.
        마감 표시가 있거나 마감일이 지난 공고는 '공고 중'에서 뺀다. */
@@ -10391,6 +10408,17 @@
       var todayTextEl = document.getElementById("todayDeadlineText");
       if (todayTextEl) todayTextEl.textContent = "오늘 마감 " + todayCount + "건";
       todayEl.classList.toggle("is-due", todayCount > 0);
+      /* 마감 건이 있을 때만 버튼처럼 동작한다(카드 버튼 안이라 span+role) */
+      if (todayCount > 0) {
+        todayEl.setAttribute("role", "button");
+        todayEl.setAttribute("tabindex", "0");
+        todayEl.setAttribute("aria-label",
+          "오늘 마감 공고 " + todayCount + "건만 모아 보기");
+      } else {
+        todayEl.removeAttribute("role");
+        todayEl.removeAttribute("tabindex");
+        todayEl.removeAttribute("aria-label");
+      }
     }
     var homeRentEl = document.getElementById("homeRentCount");
     if (homeRentEl) {
@@ -11252,7 +11280,7 @@
     if (explorer.mode !== "saved") {
       box.classList.remove("is-saved-motion", "is-open");
     }
-    var anchor = explorer.mode === "saved"
+    var anchor = (explorer.mode === "saved" || explorer.mode === "today")
       ? document.querySelector(".notice-tools")
       : (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
         ? document.querySelector(".kind-rent")
@@ -11264,9 +11292,11 @@
        검색은 두 영역 전체를 찾는 것이라 어느 쪽 색도 입히지 않는다 */
     box.classList.toggle("is-rent",
       explorer.mode !== "search" && explorer.mode !== "saved" &&
+      explorer.mode !== "today" &&
       !!explorer.agency && explorer.agency !== "청약홈");
     box.classList.toggle("is-sale",
       explorer.mode !== "search" && explorer.mode !== "saved" &&
+      explorer.mode !== "today" &&
       explorer.agency === "청약홈");
     var explorerWasHidden = box.hidden;
     var explorerWasClosing = !box.hidden &&
@@ -11318,6 +11348,21 @@
         html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 공고가 없어요. 위 필터를 끄면 전체 ' + all.length + '건을 볼 수 있어요.</div>';
       } else {
         html += '<div class="notice-list">' + sortNotices(list2).map(noticeRow).join("") + "</div>";
+      }
+    } else if (explorer.mode === "today") {
+      /* 홈 배지에서 온 목록: 지역 필터와 상관없이 오늘 마감 건만,
+         배지에 적힌 건수와 그대로 맞춘다 */
+      var todayList = todayDeadlineNotices();
+      var todayShown = visibleNotices(todayList);
+      html = explorerHead("오늘 마감 " + todayList.length + "건",
+        "오늘 접수가 마감되는 공고만 모았어요.",
+        "홈으로", todayShown.length > 1);
+      if (!todayList.length) {
+        html += '<div class="explorer-empty">오늘 마감되는 공고가 없어요.</div>';
+      } else if (!todayShown.length) {
+        html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 오늘 마감 공고가 없어요. 위 필터를 끄면 전체 ' + todayList.length + '건을 볼 수 있어요.</div>';
+      } else {
+        html += '<div class="notice-list">' + sortNotices(todayShown).map(noticeRow).join("") + "</div>";
       }
     } else if (explorer.mode === "saved") {
       /* 관심 공고: 지역 필터와 상관없이 저장한 공고를 마감 가까운 순으로 */
@@ -11421,6 +11466,13 @@
     }
     var back = document.getElementById("explorerBack");
     if (back) back.addEventListener("click", function () {
+      if (explorer.mode === "today") {
+        explorer.mode = null; explorer.agency = null; explorer.query = "";
+        document.getElementById("noticeSearchInput").value = "";
+        renderExplorer();
+        showView("home");
+        return;
+      }
       if (explorer.mode === "type" && explorer.agency !== "청약홈") { explorer.mode = "agency"; explorer.type = null; }
       else { explorer.mode = null; explorer.agency = null; explorer.query = ""; document.getElementById("noticeSearchInput").value = ""; }
       renderExplorer();
@@ -13181,6 +13233,52 @@
     document.getElementById("noticeSearchInput").blur();
     runNoticeSearch(document.getElementById("noticeSearchInput").value);
   });
+
+  /* 홈 '오늘 마감 N건' 배지: 카드 전체 클릭(청약 화면으로)과 분리해
+     오늘 마감 공고만 모아 보여준다. 1건이면 바로 그 공고 상세를 연다 */
+  var todayDeadlineEl = document.getElementById("todayDeadlineCount");
+  function openTodayDeadlines() {
+    var list = todayDeadlineNotices();
+    if (!list.length) return;
+    explorer.mode = "today";
+    explorer.agency = null;
+    explorer.type = null;
+    explorer.query = "";
+    explorer.only = false; /* 배지 건수와 목록 건수를 맞춘다 */
+    document.getElementById("noticeSearchInput").value = "";
+    function navigate() {
+      showView("cheongyak");
+      renderExplorer();
+      if (list.length === 1) {
+        openNoticeDetail(noticeId(list[0]), todayDeadlineEl);
+      } else {
+        /* 화면 슬라이드가 끝난 뒤 목록 시작이 보이게 이동한다 */
+        window.setTimeout(function () {
+          goToStart(document.getElementById("explorer"));
+        }, 450);
+      }
+    }
+    if (typeof slideToView === "function" && currentView === "home") {
+      slideToView("cheongyak", 1, navigate);
+    } else {
+      navigate();
+    }
+  }
+  if (todayDeadlineEl) {
+    todayDeadlineEl.addEventListener("click", function (e) {
+      if (!todayDeadlineEl.classList.contains("is-due")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openTodayDeadlines();
+    });
+    todayDeadlineEl.addEventListener("keydown", function (e) {
+      if (!todayDeadlineEl.classList.contains("is-due")) return;
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      e.stopPropagation();
+      openTodayDeadlines();
+    });
+  }
 
   /* '마감 공고 제외' 체크란: 첫 화면·청약·통합 검색 결과 세 곳이
      같은 값을 공유하고, 바꾸면 보고 있는 검색 결과를 그 자리에서
