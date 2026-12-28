@@ -25,30 +25,44 @@ KST = timezone(timedelta(hours=9))
 KEY = urllib.parse.unquote(os.environ.get("DATA_GO_KR_KEY", "").strip())
 
 
-def get_json(url, params):
-    # apis.data.go.kr는 간헐적으로 연결을 끊는다(RemoteDisconnected).
-    # https 실패 시 http로도 재시도하고, 브라우저형 헤더를 쓴다.
+def describe_error(e):
+    """URLError 등의 상세 이유. 인증키가 든 URL은 절대 찍지 않는다."""
+    import urllib.error
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTPError {e.code} {e.reason}"
+    if isinstance(e, urllib.error.URLError):
+        r = e.reason
+        return f"URLError reason={r!r} errno={getattr(r, 'errno', None)}"
+    return f"{type(e).__name__}: {e}"
+
+
+def get_json(url, params, timeout=10, attempts=3):
+    # apis.data.go.kr는 간헐적으로 연결을 끊거나(해외 IP 차단 시) 응답이 없다.
+    # 오래 매달리지 않게 타임아웃·재시도를 짧게 잡는다.
+    # 최악: attempts x timeout = 30초/호출.
     qs = urllib.parse.urlencode(params, safe="[]:")
     urls = [url]
     if url.startswith("https://apis.data.go.kr"):
         urls.append("http://" + url[len("https://"):])
     last = None
-    for attempt in range(4):
-        for u in urls:
-            try:
-                req = urllib.request.Request(
-                    u + "?" + qs,
-                    headers={
-                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-                        "Accept": "application/json, text/plain, */*",
-                        "Connection": "close",
-                    },
-                )
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    return json.loads(r.read().decode("utf-8"))
-            except Exception as e:
-                last = e
-        time.sleep(2 * (attempt + 1))
+    for attempt in range(attempts):
+        u = urls[attempt % len(urls)]
+        try:
+            req = urllib.request.Request(
+                u + "?" + qs,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+                    "Accept": "application/json, text/plain, */*",
+                    "Connection": "close",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:
+            last = e
+            print(f"  호출 실패 {attempt + 1}/{attempts} {u.split('?')[0]}: {describe_error(e)}", file=sys.stderr)
+            if attempt + 1 < attempts:
+                time.sleep(1)
     raise last
 
 
@@ -180,11 +194,17 @@ def fetch_lh(today):
     """
     rows = []
     # 06 임대주택, 13 주거복지, 39 신혼희망타운
+    # PAN_SS(상태) 필터 없이 유형당 1번만 호출한다(12조합 -> 3호출).
+    # 상태는 응답의 PAN_SS로 판정한다. 호출이 적어야 해외 IP 차단/지연에도
+    # 전체 실행이 5분을 넘지 않는다.
+    failures = 0
     for upp in ("06", "13", "39"):
-        for status in ("공고중", "접수중", "정정공고중", "접수마감"):
-            page = 1
-            while page <= 10:
-              try:
+        if failures >= 2:
+            print("LH 연속 실패로 나머지 유형 호출을 중단합니다(서버 차단 가능성).", file=sys.stderr)
+            break
+        page = 1
+        while page <= 10:
+            try:
                 data = get_json(
                     "https://apis.data.go.kr/B552555/lhLeaseNoticeInfo1/lhLeaseNoticeInfo1",
                     {
@@ -192,19 +212,20 @@ def fetch_lh(today):
                         "PG_SZ": 100,
                         "PAGE": page,
                         "UPP_AIS_TP_CD": upp,
-                        "PAN_SS": status,
                         "PAN_NT_ST_DT": (today - timedelta(days=120)).strftime("%Y.%m.%d"),
                         "CLSG_DT": (today + timedelta(days=120)).strftime("%Y.%m.%d"),
                     },
                 )
                 batch = lh_items_from_payload(data)
                 rows.extend(batch)
-                time.sleep(0.5)
+                failures = 0
                 if len(batch) < 100:
                     break
                 page += 1
-              except Exception as e:
-                print(f"LH {upp}/{status} 실패, 건너뜀: {type(e).__name__}", file=sys.stderr)
+                time.sleep(0.3)
+            except Exception as e:
+                failures += 1
+                print(f"LH {upp} 실패, 건너뜀: {describe_error(e)}", file=sys.stderr)
                 break
 
     open_rows, closed_rows, seen = [], [], set()
