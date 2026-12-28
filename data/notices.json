@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T09:37:07+09:00",
+  "updatedAt": "2026-12-28T15:37:32+09:00",
   "sources": {
     "bunyang": "ok:14",
-    "lh": "ok:41"
+    "lh": "too-few-kept-old:0"
   },
   "lh": [
     {
