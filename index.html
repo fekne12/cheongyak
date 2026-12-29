@@ -7269,6 +7269,22 @@
     background: rgba(255, 255, 255, 0.92) !important;
   }
 
+  /* ---------- 전환 직후 세로 낙하 제거 ----------
+     순서 바 위 10px 간격을 바의 margin이 아니라 뷰의
+     padding으로 둔다. margin은 고정 헤더를 뷰 밖으로 뺄 때
+     상쇄돼 레이아웃 높이가 변하지만, padding은 전환 전·중·후
+     그대로라 바 위치가 픽셀 단위로 같다. */
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition),
+  body[data-view="condition"] #viewCondition {
+    padding-top: 10px;
+  }
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      > .home-steps-wrap,
+  body :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      > .start-steps {
+    margin-top: 0;
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -12446,6 +12462,22 @@
     }
     document.body.classList.remove(
       "step-transitioning", "step-dragging", "step-rubberbanding");
+    var wrapEl = document.querySelector(".wrap");
+    if (wrapEl) {
+      wrapEl.style.height = "";
+      var footerEl = wrapEl.querySelector(":scope > footer");
+      if (footerEl) footerEl.style.marginTop = "";
+    }
+    document.querySelectorAll(
+      "#viewHome > .home-steps-wrap, #viewCheongyak > .start-steps," +
+      "#viewPolicy > .start-steps, #viewCondition > .start-steps")
+      .forEach(function (bar) {
+        bar.style.transition = "none";
+        bar.style.transform = "";
+        void bar.offsetWidth;
+        bar.style.transition = "";
+        bar.style.willChange = "";
+      });
     document.querySelectorAll(".view.step-slide, .view.step-rubberband")
       .forEach(function (el) {
         el.classList.remove(
@@ -12631,6 +12663,72 @@
     }
     if (!stepTransitioning) resetStepSwipeState();
   };
+  /* 도착 스크롤(destScroll)은 드래그 미리보기·탭 확정·홈 칩이
+     모두 같은 계산을 쓴다. 손을 떼거나 전환이 끝날 때 세로
+     위치가 달라지지 않게, 슬라이드 시작 전에 확정한다. */
+  function stepDestScroll(fromName, toName, keepPosition) {
+    if (toName === "condition") {
+      if (fromName === "home" || keepPosition === false) return 0;
+      return stepSavedScroll.condition != null
+        ? Math.max(0, stepSavedScroll.condition) : 0;
+    }
+    if (toName === "home") {
+      if (keepPosition === false) return 0;
+      return stepSavedScroll.home != null
+        ? Math.max(0, stepSavedScroll.home) : 0;
+    }
+    if (stepViews[toName]) return window.scrollY; /* 조건→공고·정책: 보던 위치 유지 */
+    return 0;
+  }
+  function clampStepDestScroll(y) {
+    var max = Math.max(0,
+      document.documentElement.scrollHeight - window.innerHeight);
+    return Math.max(0, Math.min(y || 0, max));
+  }
+  function resolveStepDestScroll(opts, fallback) {
+    if (opts && typeof opts.destScroll === "function") {
+      return Math.max(0, opts.destScroll());
+    }
+    if (opts && typeof opts.destScroll === "number") {
+      return clampStepDestScroll(opts.destScroll);
+    }
+    return fallback;
+  }
+  /* 슬라이드 중 순서 바 고정: transform이 걸린 absolute 뷰 안에서는
+     sticky가 제자리(헤더+8px)에 붙지 못하고 뷰와 함께 위로
+     말려 올라간다. 도착 스크롤만큼 translateY로 보정해 헤더
+     바로 아래 높이를 유지하고, finish에서 인라인을 지운다.
+     transform 걸린 뷰 안에서는 sticky 오프셋(헤더+8px)이
+     한 번 더 얹혀 바가 60px 아래에 그려지므로, 보정은
+     붙은 상태(scrollY>2)에서 scrollY-62, 맨 위에서는 -60이다.
+     보정 transform이 바의 기본 전환(.2s)을 타면 슬라이드보다
+     늦게 따라오므로 전환도 함께 끈다. */
+  function stepBarEl(viewEl) {
+    return viewEl.querySelector(
+      ":scope > .home-steps-wrap, :scope > .start-steps");
+  }
+  function applyStepBarComp(viewEl, scrollY) {
+    var bar = stepBarEl(viewEl);
+    if (!bar) return;
+    var comp = scrollY > 2 ? scrollY - 62 : -60;
+    var maxComp = viewEl.scrollHeight - bar.offsetTop -
+      bar.offsetHeight - 14;
+    if (maxComp >= 0) comp = Math.min(comp, maxComp);
+    bar.style.transition = "none";
+    bar.style.transform = "translate3d(0px, " + comp + "px, 0px)";
+    bar.style.willChange = "transform";
+  }
+  function clearStepBarComp(viewEl) {
+    var bar = viewEl && stepBarEl(viewEl);
+    if (!bar) return;
+    /* 전환을 끈 채 지우지 않으면 보정이 .2s 동안 풀리며
+       바가 아래로 흘러내린다. 확정 뒤 기본 전환을 되돌린다 */
+    bar.style.transition = "none";
+    bar.style.transform = "";
+    void bar.offsetWidth;
+    bar.style.transition = "";
+    bar.style.willChange = "";
+  }
   /* 단계 전환: 나가는 화면과 들어오는 화면이 동시에 미끄러진다.
      예전 방식은 본문 자식 요소를 하나하나 밀고 옅게 만들어서,
      붙어 있는 순서 바와 글자가 겹치고 이전 화면이 비쳐 보였다.
@@ -12645,6 +12743,11 @@
       stepSuppressReset = true;
       navigate();
       stepSuppressReset = false;
+      /* 슬라이드가 없어도 도착 위치는 같은 destScroll로 확정한다 */
+      var destOnly = resolveStepDestScroll(opts, window.scrollY);
+      window.scrollTo(0, destOnly);
+      if (opts && opts.spyLock) stepSpyLockY = destOnly;
+      if (opts && opts.onArrive) opts.onArrive();
       updateStepSpy();
       return;
     }
@@ -12665,6 +12768,27 @@
       return;
     }
     var scrollAfter = window.scrollY;
+    /* 도착 위치는 슬라이드 시작 전에 확정한다. 홈 칩처럼 목표
+       카드가 정해진 이동은 navigate가 내용을 펼친 뒤 그 카드의
+       최종 scrollY를 destScroll 함수로 돌려주고, 그 외 이동은
+       navigate가 정한 스크롤(scrollAfter)이 곧 도착 위치다.
+       들어오는 화면은 처음부터 그 위치(translateY(-destScroll))로
+       옆에서 들어오고, 종료 시 scrollTo로 좌표만 확정하므로
+       사후 스크롤 점프가 없다. */
+    var destScroll = resolveStepDestScroll(opts, scrollAfter);
+    var wrapEl = fromEl.parentElement;
+    var wrapNaturalHeight = wrapEl.offsetHeight;
+    var toNaturalHeight = toEl.offsetHeight;
+    /* 두 화면 모두 absolute로 띄우는 동안 래퍼 높이가 무너지면
+       문서가 짧아져 현재 스크롤이 잘린다. 전환 동안만 원래
+       높이를 고정한다. */
+    wrapEl.style.height = Math.max(wrapNaturalHeight,
+      scrollAfter + window.innerHeight) + "px";
+    /* 두 뷰가 모두 absolute면 footer가 래퍼의 첫 흐름 자식이 돼
+       그 margin-top이 래퍼 밖으로 상쇄되며 전체가 아래로 밀린다.
+       전환 동안만 margin을 0으로 둔다(footer는 뷰 뒤에 가려짐). */
+    var footerEl = wrapEl.querySelector(":scope > footer");
+    if (footerEl) footerEl.style.marginTop = "0";
     /* 고정 헤더는 슬라이드에서 제외한다. transform이 걸린 뷰
        안의 fixed 헤더는 뷰를 기준으로 잡혀 상단바 높이만큼
        내려와 옆으로 밀리므로, 전환 동안 두 헤더를 body로 빼서
@@ -12703,17 +12827,31 @@
     fromEl.classList.add("step-slide", "step-slide-out");
     fromEl.setAttribute("aria-hidden", "true");
     if ("inert" in fromEl) fromEl.inert = true;
-    /* absolute 기준은 전환 동안 relative가 되는 래퍼다 */
-    var wrapDocTop = wrapRect.top + scrollBefore;
+    /* absolute 기준은 전환 동안 relative가 되는 래퍼다.
+       래퍼 문서 상단은 고정 헤더 높이만큼 아래(wrapDocTop)라,
+       top에 scrollAfter를 그대로 넣어야 뷰 상단이 헤더 바로
+       아래에 픽셀 오차 없이 놓인다. wrapDocTop을 빼면 그만큼
+       위에서 슬라이드되다 끝나는 순간 아래로 툭 떨어진다. */
     fromEl.style.position = "absolute";
     fromEl.style.left = (rect.left - wrapRect.left) + "px";
     fromEl.style.width = rect.width + "px";
     fromEl.style.margin = "0";
     fromEl.style.overflow = "hidden";
-    fromEl.style.top = (scrollAfter - wrapDocTop) + "px";
+    fromEl.style.top = scrollAfter + "px";
     fromEl.style.height = (scrollBefore + window.innerHeight) + "px";
+    applyStepBarComp(fromEl, scrollBefore);
     var shiftY = -scrollBefore;
     toEl.classList.add("step-slide", "step-slide-in");
+    toEl.setAttribute("aria-hidden", "true");
+    if ("inert" in toEl) toEl.inert = true;
+    toEl.style.position = "absolute";
+    toEl.style.left = (rect.left - wrapRect.left) + "px";
+    toEl.style.width = rect.width + "px";
+    toEl.style.margin = "0";
+    toEl.style.overflow = "hidden";
+    toEl.style.top = scrollAfter + "px";
+    toEl.style.height = (destScroll + window.innerHeight) + "px";
+    applyStepBarComp(toEl, destScroll);
     var outX = dir < 0 ? "100%" : "-100%";
     var startDx = opts && opts.startDx ? opts.startDx : 0;
     var durationMs = opts && opts.durationMs ? opts.durationMs : 320;
@@ -12722,7 +12860,7 @@
     fromEl.style.transform =
       "translate3d(" + startDx + "px, " + shiftY + "px, 0px)";
     toEl.style.transform = "translate3d(" +
-      (dir * rect.width + startDx) + "px, 0px, 0px)";
+      (dir * rect.width + startDx) + "px, " + (-destScroll) + "px, 0px)";
     void toEl.offsetWidth; /* 시작 위치를 먼저 확정한다 */
     var finished = false;
     /* transitionend가 어떤 이유로든 오지 않으면 헤더가 body에
@@ -12735,19 +12873,29 @@
       toEl.removeEventListener("transitionend", onEnd);
       toEl.removeEventListener("transitioncancel", onEnd);
       restoreTops();
+      clearStepBarComp(fromEl);
+      clearStepBarComp(toEl);
       fromEl.classList.remove("step-slide", "step-slide-out");
       toEl.classList.remove("step-slide", "step-slide-in");
       ["position", "top", "left", "width", "height", "margin",
         "overflow", "transform", "transition"].forEach(function (prop) {
         fromEl.style[prop] = "";
+        toEl.style[prop] = "";
       });
-      toEl.style.transform = "";
-      toEl.style.transition = "";
+      wrapEl.style.height = "";
+      if (footerEl) footerEl.style.marginTop = "";
       fromEl.hidden = true;
       fromEl.removeAttribute("aria-hidden");
       if ("inert" in fromEl) fromEl.inert = false;
+      toEl.removeAttribute("aria-hidden");
+      if ("inert" in toEl) toEl.inert = false;
+      /* 추가 애니메이션 없이 좌표만 확정한다. 인라인 제거와 같은
+         동기 실행 안이라 중간 상태가 그려지지 않는다. */
+      window.scrollTo(0, destScroll);
+      if (opts && opts.spyLock) stepSpyLockY = destScroll;
       document.body.classList.remove("step-transitioning");
       stepTransitioning = false;
+      if (opts && opts.onArrive) opts.onArrive();
       updateStepSpy();
       if (stepPending) {
         var pending = stepPending;
@@ -12770,7 +12918,8 @@
       toEl.style.transition = ease;
       fromEl.style.transform =
         "translate3d(" + outX + ", " + shiftY + "px, 0px)";
-      toEl.style.transform = "translate3d(0px, 0px, 0px)";
+      toEl.style.transform =
+        "translate3d(0px, " + (-destScroll) + "px, 0px)";
       /* 헤더는 제자리에서 본문과 같은 속도로 교차 페이드만 한다 */
       if (fromTop) {
         fromTop.style.transition = "opacity " + durationMs + "ms ease-out";
@@ -12789,6 +12938,10 @@
     if (stepTransitioning || currentView === toName ||
         !viewIds[currentView] || !viewIds[toName]) {
       navigate();
+      if (opts && opts.destScroll != null) {
+        window.scrollTo(0, resolveStepDestScroll(opts, window.scrollY));
+        if (opts.onArrive) opts.onArrive();
+      }
       if (!stepTransitioning) resetStepSwipeState();
       return;
     }
@@ -12813,24 +12966,23 @@
       /* 1번 단계는 청약·정책을 고르는 첫 화면이다 */
       stepTransition(view, "home", dir, function () {
         showView("home", false);
-        window.scrollTo(0, keepPosition && stepSavedScroll.home != null
-          ? stepSavedScroll.home : 0);
-      }, opts);
+      }, Object.assign({}, opts, {
+        destScroll: stepDestScroll(view, "home", keepPosition)
+      }));
     } else if (idx === 1) {
       /* 2번 단계는 내 조건 정하기 화면이다 */
       stepTransition(view, "condition", dir, function () {
-        var restoreY = keepPosition && stepSavedScroll.condition != null
-          ? stepSavedScroll.condition : null;
-        openConditionForm(restoreY != null);
-        if (restoreY != null) window.scrollTo(0, restoreY);
-      }, opts);
+        openConditionForm(true);
+      }, Object.assign({}, opts, {
+        destScroll: stepDestScroll(view, "condition", keepPosition)
+      }));
     } else {
       /* 3번으로 갈 때는 탭이든 스와이프든 보던 스크롤 위치 그대로 */
       var keepY = window.scrollY;
       stepSpyLockY = keepY;
       stepTransition(view, view, dir, function () {
         window.scrollTo(0, keepY);
-      }, opts);
+      }, Object.assign({}, opts, { destScroll: keepY }));
     }
   }
   /* 조건 화면(2번)에서 3번으로 돌아간다. 탭을 눌렀든 스와이프든
@@ -12839,22 +12991,22 @@
   function returnFromCondition(keepPosition, opts) {
     var origin = conditionOrigin;
     if (!stepViews[origin] || stepTransitioning) return;
-    var keepY = window.scrollY;
     setStepCurrent(origin, 2);
     stepTransition("condition", origin, 1, function () {
       showView(origin, false);
-      window.scrollTo(0, keepY);
-      stepSpyLockY = keepY;
-    }, opts);
+    }, Object.assign({}, opts, {
+      destScroll: stepDestScroll("condition", origin, true),
+      spyLock: true
+    }));
   }
   /* 조건 화면(2번)에서 1번 첫 화면으로 돌아간다 */
   function goHomeFromCondition(opts) {
     if (stepTransitioning) return;
     stepTransition("condition", "home", -1, function () {
       showView("home", false);
-      window.scrollTo(0, stepSavedScroll.home != null
-        ? stepSavedScroll.home : 0);
-    }, opts);
+    }, Object.assign({}, opts, {
+      destScroll: stepDestScroll("condition", "home", true)
+    }));
   }
   Object.keys(stepViews).forEach(function (view) {
     stepViews[view].el.querySelectorAll("[data-step-go]").forEach(function (btn) {
@@ -12916,18 +13068,9 @@
     return null;
   }
   function stepDragDestScroll(toName) {
-    if (toName === "condition") {
-      /* 확정 뒤 실제로 도착할 위치와 미리보기 조각을 맞춘다:
-         홈에서는 맨 위, 공고·정책에서는 조건 화면에서 마지막으로
-         보던 위치(없으면 맨 위)다 */
-      if (currentView === "home") return 0;
-      return stepSavedScroll.condition != null
-        ? stepSavedScroll.condition : 0;
-    }
-    if (toName === "home") {
-      return stepSavedScroll.home != null ? stepSavedScroll.home : 0;
-    }
-    return window.scrollY; /* 조건에서 공고·정책으로: 보던 위치 유지 */
+    /* 탭 확정(goToStep·returnFromCondition)과 같은 계산을 쓴다.
+       미리보기 조각과 확정 뒤 도착 위치가 어긋나지 않는다 */
+    return stepDestScroll(currentView, toName, true);
   }
   function prepareDragPreview(drag) {
     var fromEl = document.getElementById(viewIds[currentView]);
@@ -12971,14 +13114,16 @@
     toEl.classList.add("step-slide", "step-slide-in");
     toEl.setAttribute("aria-hidden", "true");
     if ("inert" in toEl) toEl.inert = true;
-    var wrapDocTop = wrapRect.top + drag.scrollBefore;
+    /* top은 scrollBefore 그대로: 래퍼 문서 상단이 헤더 높이만큼
+       아래라, 빼면 그만큼 위에서 밀리다 끝나면 툭 떨어진다 */
     toEl.style.position = "absolute";
     toEl.style.left = (rect.left - wrapRect.left) + "px";
     toEl.style.width = rect.width + "px";
     toEl.style.margin = "0";
     toEl.style.overflow = "hidden";
-    toEl.style.top = (drag.scrollBefore - wrapDocTop) + "px";
+    toEl.style.top = drag.scrollBefore + "px";
     toEl.style.height = (drag.destScroll + window.innerHeight) + "px";
+    applyStepBarComp(toEl, drag.destScroll);
     toEl.style.transition = "none";
     toEl.style.willChange = "transform";
     updateDragPreview(drag, drag.dx);
@@ -13135,6 +13280,7 @@
       rec.parent.insertBefore(rec.top, rec.next);
     });
     drag.parkedTops = [];
+    if (drag.toEl) clearStepBarComp(drag.toEl);
     if (drag.fromEl) {
       drag.fromEl.classList.remove("step-slide", "step-slide-out");
       ["position", "transform", "transition", "willChange"].forEach(function (prop) {
@@ -13219,6 +13365,7 @@
         rec.parent.insertBefore(rec.top, rec.next);
       });
       drag.parkedTops = [];
+      clearStepBarComp(toEl);
       fromEl.classList.remove("step-slide", "step-slide-out");
       ["position", "transform", "transition", "willChange"]
         .forEach(function (prop) { fromEl.style[prop] = ""; });
@@ -13568,13 +13715,23 @@
     explorer.todayOpen = false; /* 들어올 때는 항상 접힌 상태 */
     document.getElementById("noticeSearchInput").value = "";
     function navigate() {
-      showView("cheongyak");
+      showView("cheongyak", false);
       renderExplorer();
     }
+    var chipOpts = {
+      destScroll: function () {
+        return chipDestScroll(document.getElementById("explorer"));
+      },
+      onArrive: function () {
+        flashOpened(document.getElementById("explorer"));
+      }
+    };
     if (typeof slideToView === "function" && currentView === "home") {
-      slideToView("cheongyak", 1, navigate);
+      slideToView("cheongyak", 1, navigate, chipOpts);
     } else {
       navigate();
+      window.scrollTo(0, chipOpts.destScroll());
+      chipOpts.onArrive();
     }
   }
   if (todayDeadlineEl) {
@@ -13596,15 +13753,18 @@
   /* 홈 카드 칩: 카드 전체 클릭과 분리해, 누른 분류가 펼쳐진
      화면으로 바로 간다. 임대/분양은 그 종류 전체 목록을,
      정책은 그 대분류만 펼친 상태로 보여준다 */
-  function scrollToChipTarget(el) {
-    if (!el) return;
-    /* 슬라이드 전환 중에는 위치가 흔들리므로 끝난 뒤에 맞춘다 */
-    var delay = (typeof stepTransitioning !== "undefined" && stepTransitioning) ? 400 : 0;
-    window.setTimeout(function () {
-      var y = el.getBoundingClientRect().top + window.scrollY - 96;
-      window.scrollTo(0, Math.max(0, y));
-      flashOpened(el);
-    }, delay);
+  /* 목표 카드의 최종 scrollY를 슬라이드 시작 전에 계산한다.
+     navigate가 대상 화면을 펼친 직후(아직 그려지기 전)에
+     호출되므로, 들어오는 화면은 처음부터 이 위치로 옆에서
+     들어오고 전환 뒤 사후 스크롤 점프가 없다. */
+  function chipDestScroll(el, clampToDoc) {
+    if (!el) return 0;
+    var y = Math.max(0,
+      el.getBoundingClientRect().top + window.scrollY - 96);
+    /* 정책 카드는 펼친 뒤 문서 높이가 확정돼 있어 잘라도 되지만,
+       공고 패널은 펼침 애니메이션으로 문서가 더 길어지므로
+       지금 높이로 자르면 도착 위치가 모자라 점프한다 */
+    return clampToDoc ? clampStepDestScroll(y) : y;
   }
   function openHomeKind(kind) {
     explorer.mode = "kind";
@@ -13617,12 +13777,21 @@
     function navigate() {
       showView("cheongyak", false);
       renderExplorer();
-      scrollToChipTarget(document.getElementById("explorer"));
     }
+    var chipOpts = {
+      destScroll: function () {
+        return chipDestScroll(document.getElementById("explorer"));
+      },
+      onArrive: function () {
+        flashOpened(document.getElementById("explorer"));
+      }
+    };
     if (typeof slideToView === "function" && currentView === "home") {
-      slideToView("cheongyak", 1, navigate);
+      slideToView("cheongyak", 1, navigate, chipOpts);
     } else {
       navigate();
+      window.scrollTo(0, chipOpts.destScroll());
+      chipOpts.onArrive();
     }
   }
   function openHomePolicyCat(cat) {
@@ -13632,13 +13801,23 @@
     render();
     function navigate() {
       showView("policy", false);
-      var toggle = document.querySelector('[data-policy-cat="' + cat + '"]');
-      scrollToChipTarget(toggle);
     }
+    var chipOpts = {
+      destScroll: function () {
+        return chipDestScroll(
+          document.querySelector('[data-policy-cat="' + cat + '"]'), true);
+      },
+      onArrive: function () {
+        flashOpened(
+          document.querySelector('[data-policy-cat="' + cat + '"]'));
+      }
+    };
     if (typeof slideToView === "function" && currentView === "home") {
-      slideToView("policy", 1, navigate);
+      slideToView("policy", 1, navigate, chipOpts);
     } else {
       navigate();
+      window.scrollTo(0, chipOpts.destScroll());
+      chipOpts.onArrive();
     }
   }
   document.querySelectorAll("[data-home-kind], [data-home-policy-cat]").forEach(function (chip) {
