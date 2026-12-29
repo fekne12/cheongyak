@@ -6683,6 +6683,54 @@
   @media (prefers-reduced-motion: reduce) {
     .part-meta .today-deadline.is-due .today-pulse-dot { animation: none; }
   }
+  /* 오늘 마감 박스: 공고·정책 보기에서는 기본 접힌 한 줄 바,
+     내리기 아이콘을 눌렀을 때만 목록이 펼쳐진다.
+     아래 임대 영역과 붙지 않게 아래 간격을 넉넉히 둔다 */
+  body #viewCheongyak .explorer.is-today {
+    margin: 20px 0 40px !important;
+  }
+  .today-toggle {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    border: 0; background: transparent; cursor: pointer;
+    padding: 6px 8px; border-radius: 18px; text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .today-toggle:hover { background: rgba(180, 35, 24, .05); }
+  .today-toggle:focus-visible {
+    outline: 2px solid #B42318; outline-offset: 2px;
+  }
+  .today-toggle-main { flex: 1; min-width: 0; }
+  .today-toggle-main strong {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 19px; font-weight: 850; letter-spacing: -0.02em;
+    color: #191f28;
+  }
+  .today-toggle-main strong .today-count-num { color: #B42318; }
+  .today-toggle-main .today-toggle-sub {
+    display: block; margin-top: 3px;
+    font-size: 13px; font-weight: 600; color: #6e6e73; line-height: 1.45;
+  }
+  .today-toggle-action {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 800; color: #B42318;
+    white-space: nowrap;
+  }
+  .today-toggle-chevron {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #FDECEA; color: #B42318;
+    transition: transform .25s ease;
+  }
+  .today-toggle.is-open .today-toggle-chevron { transform: rotate(180deg); }
+  .today-toggle .today-pulse-dot {
+    display: inline-block;
+    animation: today-deadline-pulse 2s ease-out infinite;
+  }
+  .today-body[hidden] { display: none !important; }
+  .today-body .explorer-head { margin-top: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    .today-toggle-chevron { transition: none; }
+  }
   /* 추가 조건 그룹은 선택 항목이라 번호 대신 + 로 표시 */
   .cond-group[data-cond-group="extra"] .cond-step { font-weight: 800; }
 
@@ -11029,7 +11077,7 @@
   });
   updateScrollTopBtn();
 
-  var explorer = { mode: null, agency: null, type: null, query: "", only: false };
+  var explorer = { mode: null, agency: null, type: null, query: "", only: false, todayOpen: false };
   var noticeSort = "deadline"; /* 마감순이 기본, 최신순으로 바꿀 수 있다 */
   function sortNotices(list) {
     return list.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) {
@@ -11272,7 +11320,7 @@
         window.setTimeout(function () {
           if (!explorer.mode) {
             closingBox.innerHTML = "";
-            closingBox.classList.remove("is-rent", "is-sale");
+            closingBox.classList.remove("is-rent", "is-sale", "is-today", "is-today-open");
             if (closingAgencyBtn) {
               closingAgencyBtn.setAttribute("aria-expanded", "false");
             }
@@ -11280,7 +11328,7 @@
         }, motionReduceQuery.matches ? 0 : 300);
       } else {
         box.hidden = true; box.innerHTML = "";
-        box.classList.remove("is-rent", "is-sale");
+        box.classList.remove("is-rent", "is-sale", "is-today", "is-today-open");
       }
       return;
     }
@@ -11312,6 +11360,9 @@
       explorer.mode !== "search" && explorer.mode !== "saved" &&
       explorer.mode !== "today" &&
       explorer.agency === "청약홈");
+    box.classList.toggle("is-today", explorer.mode === "today");
+    box.classList.toggle("is-today-open",
+      explorer.mode === "today" && !!explorer.todayOpen);
     var explorerWasHidden = box.hidden;
     var explorerWasClosing = !box.hidden &&
       box.classList.contains("panel-motion") &&
@@ -11365,12 +11416,32 @@
       }
     } else if (explorer.mode === "today") {
       /* 홈 배지에서 온 목록: 지역 필터와 상관없이 오늘 마감 건만,
-         배지에 적힌 건수와 그대로 맞춘다 */
+         배지에 적힌 건수와 그대로 맞춘다. 공고·정책 보기 화면에서는
+         기본 접힌 상태로 두고, 내리기 아이콘을 눌렀을 때만 펼친다 */
       var todayList = todayDeadlineNotices();
       var todayShown = visibleNotices(todayList);
-      html = explorerHead("오늘 마감 " + todayList.length + "건",
-        "오늘 접수가 마감되는 공고만 모았어요.",
-        "홈으로", todayShown.length > 1);
+      var todayOpen = !!explorer.todayOpen;
+      html = '<button type="button" class="today-toggle' +
+        (todayOpen ? " is-open" : "") + '" id="todayToggle"' +
+        ' aria-expanded="' + todayOpen + '" aria-controls="todayBody">' +
+        '<span class="today-toggle-main"><strong>' +
+        '<span class="today-pulse-dot" aria-hidden="true"></span>' +
+        '오늘 마감 <span class="today-count-num">' + todayList.length + '건</span></strong>' +
+        '<span class="today-toggle-sub">오늘 접수 마감되는 공고</span></span>' +
+        '<span class="today-toggle-action"><span class="today-toggle-label">' +
+        (todayOpen ? "접기" : "펼쳐보기") + '</span>' +
+        '<span class="today-toggle-chevron" aria-hidden="true">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg>' +
+        '</span></span></button>' +
+        '<div class="today-body" id="todayBody"' + (todayOpen ? "" : " hidden") + '>' +
+        '<div class="explorer-head">' +
+        '<button type="button" class="back-btn" id="explorerBack"><span class="back-arrow" aria-hidden="true">←</span> 뒤로가기<span class="back-dest">홈으로</span></button>' +
+        '<button type="button" class="filter-btn" id="explorerFilter" aria-pressed="' + (explorer.only && conditionSet) + '">' +
+        (conditionSet ? "신청 가능성 있는 것만" : "조건 먼저 입력하기") + '</button></div>' +
+        (conditionSet ? "" :
+          '<div class="explorer-pending"><span>조건을 입력하면 공고마다 신청 가능성이 표시됩니다.</span>' +
+          '<button type="button" id="explorerSetCondition">내 조건 설정</button></div>') +
+        (todayShown.length > 1 ? sortToggleHtml() : "");
       if (!todayList.length) {
         html += '<div class="explorer-empty">오늘 마감되는 공고가 없어요.</div>';
       } else if (!todayShown.length) {
@@ -11378,6 +11449,7 @@
       } else {
         html += '<div class="notice-list">' + sortNotices(todayShown).map(noticeRow).join("") + "</div>";
       }
+      html += explorerFoot() + "</div>";
     } else if (explorer.mode === "saved") {
       /* 관심 공고: 지역 필터와 상관없이 저장한 공고를 마감 가까운 순으로 */
       var savedList = savedNoticeList();
@@ -11473,15 +11545,28 @@
       if (savedWasOpen) box.classList.add("is-open");
       else openSavedExplorerMotion(box);
     } else {
-      box.innerHTML = html + explorerFoot();
+      box.innerHTML = html + (explorer.mode === "today" ? "" : explorerFoot());
       if (explorerWasHidden || explorerWasClosing) {
         box.hidden = true; animatePanel(box, true);
       }
     }
+    var todayToggle = document.getElementById("todayToggle");
+    if (todayToggle) todayToggle.addEventListener("click", function () {
+      /* 다시 그리지 않고 그 자리에서만 열고 닫아 화면이 튀지 않는다 */
+      explorer.todayOpen = !explorer.todayOpen;
+      var todayBody = document.getElementById("todayBody");
+      todayToggle.classList.toggle("is-open", explorer.todayOpen);
+      todayToggle.setAttribute("aria-expanded", String(explorer.todayOpen));
+      var todayLabel = todayToggle.querySelector(".today-toggle-label");
+      if (todayLabel) todayLabel.textContent = explorer.todayOpen ? "접기" : "펼쳐보기";
+      box.classList.toggle("is-today-open", explorer.todayOpen);
+      if (todayBody) animatePanel(todayBody, explorer.todayOpen);
+    });
     var back = document.getElementById("explorerBack");
     if (back) back.addEventListener("click", function () {
       if (explorer.mode === "today") {
         explorer.mode = null; explorer.agency = null; explorer.query = "";
+        explorer.todayOpen = false;
         document.getElementById("noticeSearchInput").value = "";
         renderExplorer();
         showView("home");
@@ -13249,7 +13334,8 @@
   });
 
   /* 홈 '오늘 마감 N건' 배지: 카드 전체 클릭(청약 화면으로)과 분리해
-     오늘 마감 공고만 모아 보여준다. 1건이면 바로 그 공고 상세를 연다 */
+     오늘 마감 공고만 모아 보여준다. 공고·정책 보기 화면에서는
+     기본 접힌 바만 보이고, 내리기 아이콘을 눌러야 목록이 펼쳐진다 */
   var todayDeadlineEl = document.getElementById("todayDeadlineCount");
   function openTodayDeadlines() {
     var list = todayDeadlineNotices();
@@ -13259,18 +13345,11 @@
     explorer.type = null;
     explorer.query = "";
     explorer.only = false; /* 배지 건수와 목록 건수를 맞춘다 */
+    explorer.todayOpen = false; /* 들어올 때는 항상 접힌 상태 */
     document.getElementById("noticeSearchInput").value = "";
     function navigate() {
       showView("cheongyak");
       renderExplorer();
-      if (list.length === 1) {
-        openNoticeDetail(noticeId(list[0]), todayDeadlineEl);
-      } else {
-        /* 화면 슬라이드가 끝난 뒤 목록 시작이 보이게 이동한다 */
-        window.setTimeout(function () {
-          goToStart(document.getElementById("explorer"));
-        }, 450);
-      }
     }
     if (typeof slideToView === "function" && currentView === "home") {
       slideToView("cheongyak", 1, navigate);
