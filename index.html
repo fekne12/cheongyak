@@ -7288,7 +7288,7 @@
         <span class="mine" id="mineLH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
       <button type="button" class="agency-card" data-agency="SH" aria-controls="explorer" aria-expanded="false">
-        <span class="agency">SH · 서울</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">5</span><span class="count-unit">건</span></span></strong>
+        <span class="agency">SH · 서울</span><strong><span class="open-pill"><span class="open-dot"></span>공고 중</span><span class="open-count"><span class="count-num">7</span><span class="count-unit">건</span></span></strong>
         <span class="mine" id="mineSH"><span>조건 입력하면</span> <span>가능성 표시</span></span>
       </button>
       <button type="button" class="agency-card" data-agency="GH" aria-controls="explorer" aria-expanded="false">
@@ -8927,6 +8927,12 @@
       url: lhUrl(r[7], r[8], r[9]), closed: false, deadline: r[5], posted: r[4],
       applyStart: r[10].indexOf("접수 12.28") !== -1 ? "2026.12.28" : null };
   }).concat([
+    { agency: "SH", type: "청년안심주택", target: "ansim", title: "2026년 3차 청년안심주택(공공임대) 입주자 모집공고", region: "서울",
+      meta: "1,609세대 (신규 1,230·재공급 379) · 공고 2026.12.28 · 접수 2027.01.25~27", closed: false,
+      applyStart: "2027.01.25", deadline: "2027.01.27", url: "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315688" },
+    { agency: "SH", type: "청년 매입임대", target: "youth", title: "2026년 2차 청년 매입임대주택 입주자 모집공고", region: "서울",
+      meta: "700호 (신규 228·재공급 472) · 공고 2026.12.28 · 접수 2027.01.18~20", closed: false,
+      applyStart: "2027.01.18", deadline: "2027.01.20", url: "https://www.i-sh.co.kr/app/lay2/program/S1T294C297/www/brd/m_247/view.do?multi_itm_seq=2&seq=315686" },
     { agency: "SH", type: "장기전세·미리내집", target: "newlywed", title: "2026년 제2차 일반주택형 미리내집 입주자 모집공고 (신혼·신생아 매입임대주택Ⅱ)", region: "서울 강서·구로·도봉구",
       deposit: "3,762만~1억 773만원 (소득 구간·주택별)", monthlyRent: "38만 7,600원~111만 200원",
       meta: "86호 · 공고 2026.12.24 · 접수 2027.01.20~22", closed: false,
@@ -10890,6 +10896,7 @@
       { type: "행복주택", gloss: "청년·신혼 등이 시세 60~80%로 빌려 사는 서울 집" },
       { type: "장기전세·미리내집", gloss: "월세 없이 전세보증금만 내고 사는 서울 집 · 미리내집은 신혼부부용" },
       { type: "신혼부부 맞춤형", gloss: "자치구와 함께 신혼부부에게 맞춘 소규모 임대" },
+      { type: "청년안심주택", gloss: "역세권 청년·신혼 임대주택 (구 역세권청년주택)" },
       { type: "청년 매입임대", gloss: "SH가 사들인 집을 청년에게 빌려줌" },
       { type: "의료안심주택", gloss: "의료 취약 1~2인 가구를 위한 임대" }
     ],
@@ -10918,6 +10925,7 @@
     youthF: "청년 기준 · 여성 전용", startup: "청년 기준 · 창업 관계 확인 필요",
     general: "무주택 여부만 확인 · 소득은 공고별", longJeonse: "서울 거주·소득 확인 필요",
     mirinae: "신혼 기준 · 서울 거주 확인 필요", limited: "대상 한정 공고",
+    ansim: "청년·신혼 기준 · 만 19~39세",
     bunyang: "지역·청약통장·순위 확인 필요"
   };
   var lastStatus = {};
@@ -11095,6 +11103,12 @@
     if (n.target === "newlywed") return newlywedStatus();
     if (n.target === "mirinae") { s = newlywedStatus(); return s === "ok" ? "check" : s; }
     if (n.target === "youth") return youthStatus();
+    if (n.target === "ansim") {
+      if (state.age < 19 || state.age > 39 || state.housing === "own") return "no";
+      var ys = youthStatus(), ns = newlywedStatus();
+      if (ys === "ok" || ns === "ok") return "ok";
+      return (ys === "check" || ns === "check") ? "check" : "no";
+    }
     if (n.target === "youthF" || n.target === "startup") { s = youthStatus(); return s === "ok" ? "check" : s; }
     if (n.target === "limited" || n.target === "bunyang") return "check";
     return state.housing === "own" ? "no" : "check"; /* general · longJeonse */
