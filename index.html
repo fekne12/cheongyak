@@ -6683,6 +6683,26 @@
   @media (prefers-reduced-motion: reduce) {
     .part-meta .today-deadline.is-due .today-pulse-dot { animation: none; }
   }
+  /* 홈 카드 칩: 누르면 그 분류가 펼쳐진 화면으로 바로 간다.
+     정책 칩 5개는 두 줄로 넘어가도 왼쪽부터 깔끔히 붙는다 */
+  body[data-view="home"] #viewHome .part-meta { flex-wrap: wrap; }
+  .part-meta .home-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .part-meta .home-chip .home-chip-text {
+    padding: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important;
+  }
+  .part-meta .home-chip .home-chip-go {
+    padding: 0 !important; background: transparent !important;
+    border: 0 !important; box-shadow: none !important;
+    font-size: 15px; font-weight: 800; line-height: 1; opacity: .55;
+  }
+  .part-meta .home-chip:active { transform: scale(.97); }
+  .part-meta .home-chip:focus-visible {
+    outline: 2px solid currentColor; outline-offset: 2px;
+  }
   /* 오늘 마감 박스: 공고·정책 보기에서는 기본 접힌 한 줄 바,
      내리기 아이콘을 눌렀을 때만 목록이 펼쳐진다.
      아래 임대 영역과 붙지 않게 아래 간격을 넉넉히 둔다 */
@@ -7261,14 +7281,14 @@
         <span class="part-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10v9.5h12V10"/></svg>집 구하기</span>
         <h2>청약</h2>
         <p>임대는 LH·SH·GH, 분양은 청약홈 공고입니다.</p>
-        <span class="part-meta"><span id="homeRentCount">임대 47건</span><span id="homeSaleCount">분양 10건</span><span class="today-deadline" id="todayDeadlineCount"><span class="today-pulse-dot" aria-hidden="true"></span><span id="todayDeadlineText">오늘 마감 –건</span><span class="today-deadline-go" aria-hidden="true">›</span></span></span>
+        <span class="part-meta"><span class="home-chip" data-home-kind="rent" role="button" tabindex="0" aria-label="임대 공고 모아 보기"><span class="home-chip-text" id="homeRentCount">임대 47건</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="home-chip" data-home-kind="sale" role="button" tabindex="0" aria-label="분양 공고 모아 보기"><span class="home-chip-text" id="homeSaleCount">분양 10건</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="today-deadline" id="todayDeadlineCount"><span class="today-pulse-dot" aria-hidden="true"></span><span id="todayDeadlineText">오늘 마감 –건</span><span class="today-deadline-go" aria-hidden="true">›</span></span></span>
         <span class="part-go">청약 공고 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
       <button type="button" class="part-card part-policy" data-view-go="policy">
         <span class="part-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.3C5 7.9 7 6 9.3 6c1.2 0 2.2.6 2.7 1.5C12.5 6.6 13.5 6 14.7 6 17 6 19 7.9 19 10.7c0 5-7 9.3-7 9.3Z"/></svg>지원받기</span>
         <h2>정책</h2>
         <p>대출·월세·적금·출산·생활비 지원을 종류별로 정리했습니다.</p>
-        <span class="part-meta"><span>주거 대출·월세</span><span>적금·목돈</span><span>출산·육아·생활비</span></span>
+        <span class="part-meta"><span class="home-chip" data-home-policy-cat="집 살 때 대출" role="button" tabindex="0" aria-label="집 살 때 대출 정책 펼쳐 보기"><span class="home-chip-text">집 살 때 대출</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="home-chip" data-home-policy-cat="전세·월세" role="button" tabindex="0" aria-label="전세·월세 정책 펼쳐 보기"><span class="home-chip-text">전세·월세</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="home-chip" data-home-policy-cat="목돈·적금" role="button" tabindex="0" aria-label="목돈·적금 정책 펼쳐 보기"><span class="home-chip-text">목돈·적금</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="home-chip" data-home-policy-cat="결혼·출산·육아" role="button" tabindex="0" aria-label="결혼·출산·육아 정책 펼쳐 보기"><span class="home-chip-text">결혼·출산·육아</span><span class="home-chip-go" aria-hidden="true">›</span></span><span class="home-chip" data-home-policy-cat="생활비·일" role="button" tabindex="0" aria-label="생활비·일 정책 펼쳐 보기"><span class="home-chip-text">생활비·일</span><span class="home-chip-go" aria-hidden="true">›</span></span></span>
         <span class="part-go">정책 보기 <span class="part-arrow" aria-hidden="true">→</span></span>
       </button>
     </div>
@@ -11098,7 +11118,7 @@
   });
   updateScrollTopBtn();
 
-  var explorer = { mode: null, agency: null, type: null, query: "", only: false, todayOpen: false };
+  var explorer = { mode: null, agency: null, type: null, kind: null, query: "", only: false, todayOpen: false };
   var noticeSort = "deadline"; /* 마감순이 기본, 최신순으로 바꿀 수 있다 */
   function sortNotices(list) {
     return list.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) {
@@ -11365,22 +11385,26 @@
     }
     var anchor = (explorer.mode === "saved" || explorer.mode === "today")
       ? document.querySelector(".notice-tools")
-      : (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
-        ? document.querySelector(".kind-rent")
-        : document.querySelector(".kind-sale");
+      : (explorer.mode === "kind"
+          ? document.querySelector(explorer.kind === "rent" ? ".kind-rent" : ".kind-sale")
+          : (explorer.mode !== "search" && explorer.agency && explorer.agency !== "청약홈")
+            ? document.querySelector(".kind-rent")
+            : document.querySelector(".kind-sale"));
     if (anchor && box.previousElementSibling !== anchor) {
       anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }
     /* 펼쳐진 패널 색은 누른 카드의 영역(임대/분양)을 따라간다.
        검색은 두 영역 전체를 찾는 것이라 어느 쪽 색도 입히지 않는다 */
     box.classList.toggle("is-rent",
-      explorer.mode !== "search" && explorer.mode !== "saved" &&
+      (explorer.mode === "kind" && explorer.kind === "rent") ||
+      (explorer.mode !== "search" && explorer.mode !== "saved" &&
       explorer.mode !== "today" &&
-      !!explorer.agency && explorer.agency !== "청약홈");
+      !!explorer.agency && explorer.agency !== "청약홈"));
     box.classList.toggle("is-sale",
-      explorer.mode !== "search" && explorer.mode !== "saved" &&
+      (explorer.mode === "kind" && explorer.kind === "sale") ||
+      (explorer.mode !== "search" && explorer.mode !== "saved" &&
       explorer.mode !== "today" &&
-      explorer.agency === "청약홈");
+      explorer.agency === "청약홈"));
     box.classList.toggle("is-today", explorer.mode === "today");
     box.classList.toggle("is-today-open",
       explorer.mode === "today" && !!explorer.todayOpen);
@@ -11401,7 +11425,29 @@
     }
     box.hidden = false;
     var html = "";
-    if (explorer.mode === "agency") {
+    if (explorer.mode === "kind") {
+      /* 홈 임대/분양 칩에서 온 목록: 기관 구분 없이 그 종류 전체를
+         한 번에 펼쳐 보여준다. 칩 건수와 맞게 마감 공고는 뺀다 */
+      var kindRent = explorer.kind === "rent";
+      var kindAll = notices.filter(function (n) {
+        return (kindRent ? n.agency !== "청약홈" : n.agency === "청약홈") &&
+          !isClosedNotice(n) && inRegion(n);
+      });
+      var kindShown = visibleNotices(kindAll);
+      html = explorerHead((kindRent ? "임대 " : "분양 ") + kindAll.length + "건",
+        (regionFilter === "전체" ? "" : regionFilterLabel() + " 공고만 · ") +
+        (kindRent ? "LH·SH·GH 공공임대·전세 공고입니다."
+                  : "청약홈 민간 분양·공공분양 공고입니다."),
+        "홈으로", kindShown.length > 1);
+      if (!kindAll.length) {
+        html += '<div class="explorer-empty">지금 공고 중인 ' +
+          (kindRent ? "임대" : "분양") + ' 공고가 없어요.</div>';
+      } else if (!kindShown.length) {
+        html += '<div class="explorer-empty">내 조건으로 신청 가능성이 있는 공고가 없어요. 위 필터를 끄면 전체 ' + kindAll.length + '건을 볼 수 있어요.</div>';
+      } else {
+        html += '<div class="notice-list">' + sortNotices(kindShown).map(noticeRow).join("") + "</div>";
+      }
+    } else if (explorer.mode === "agency") {
       var types = agencyTypes[explorer.agency];
       html = explorerHead(agencyName[explorer.agency] + (explorer.agency === "청약홈" ? "" : " · 임대") + " 공고, 종류별로",
         (regionFilter === "전체" ? "" : regionFilterLabel() + " 공고만 골랐어요. ") +
@@ -11586,8 +11632,9 @@
     });
     var back = document.getElementById("explorerBack");
     if (back) back.addEventListener("click", function () {
-      if (explorer.mode === "today") {
+      if (explorer.mode === "today" || explorer.mode === "kind") {
         explorer.mode = null; explorer.agency = null; explorer.query = "";
+        explorer.kind = null;
         explorer.todayOpen = false;
         document.getElementById("noticeSearchInput").value = "";
         renderExplorer();
@@ -13394,6 +13441,73 @@
       openTodayDeadlines();
     });
   }
+
+  /* 홈 카드 칩: 카드 전체 클릭과 분리해, 누른 분류가 펼쳐진
+     화면으로 바로 간다. 임대/분양은 그 종류 전체 목록을,
+     정책은 그 대분류만 펼친 상태로 보여준다 */
+  function scrollToChipTarget(el) {
+    if (!el) return;
+    /* 슬라이드 전환 중에는 위치가 흔들리므로 끝난 뒤에 맞춘다 */
+    var delay = (typeof stepTransitioning !== "undefined" && stepTransitioning) ? 400 : 0;
+    window.setTimeout(function () {
+      var y = el.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo(0, Math.max(0, y));
+      flashOpened(el);
+    }, delay);
+  }
+  function openHomeKind(kind) {
+    explorer.mode = "kind";
+    explorer.kind = kind;
+    explorer.agency = null;
+    explorer.type = null;
+    explorer.query = "";
+    explorer.todayOpen = false;
+    document.getElementById("noticeSearchInput").value = "";
+    function navigate() {
+      showView("cheongyak", false);
+      renderExplorer();
+      scrollToChipTarget(document.getElementById("explorer"));
+    }
+    if (typeof slideToView === "function" && currentView === "home") {
+      slideToView("cheongyak", 1, navigate);
+    } else {
+      navigate();
+    }
+  }
+  function openHomePolicyCat(cat) {
+    policyExpandAllMode = false;
+    Object.keys(openPolicyCats).forEach(function (k) { openPolicyCats[k] = false; });
+    openPolicyCats[cat] = true;
+    render();
+    function navigate() {
+      showView("policy", false);
+      var toggle = document.querySelector('[data-policy-cat="' + cat + '"]');
+      scrollToChipTarget(toggle);
+    }
+    if (typeof slideToView === "function" && currentView === "home") {
+      slideToView("policy", 1, navigate);
+    } else {
+      navigate();
+    }
+  }
+  document.querySelectorAll("[data-home-kind], [data-home-policy-cat]").forEach(function (chip) {
+    function go() {
+      var kind = chip.getAttribute("data-home-kind");
+      if (kind) openHomeKind(kind);
+      else openHomePolicyCat(chip.getAttribute("data-home-policy-cat"));
+    }
+    chip.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      go();
+    });
+    chip.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      e.stopPropagation();
+      go();
+    });
+  });
 
   /* '마감 공고 제외' 체크란: 첫 화면·청약·통합 검색 결과 세 곳이
      같은 값을 공유하고, 바꾸면 보고 있는 검색 결과를 그 자리에서
