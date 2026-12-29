@@ -7243,6 +7243,32 @@
     }
   }
 
+  /* ---------- 스와이프 합성 부하 제거 ----------
+     드래그·전환 동안 유리 블러를 끄고 반투명 단색으로 바꿔
+     매 프레임 블러를 다시 계산하지 않게 한다. 유리 규칙이
+     아이디 선택자라 같은 무게로 덮는다. 슬라이드 화면은
+     레이아웃·페인트를 가둬 바깥 재계산을 막는다. */
+  body.step-dragging .view.step-slide,
+  body.step-transitioning .view.step-slide {
+    contain: layout paint;
+  }
+  body.step-dragging .view-top,
+  body.step-transitioning .view-top,
+  body.step-dragging .sticky-summary,
+  body.step-transitioning .sticky-summary,
+  body.step-dragging .share-btn#shareBtn,
+  body.step-transitioning .share-btn#shareBtn,
+  body.step-dragging
+      :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps,
+  body.step-transitioning
+      :is(#viewHome, #viewCheongyak, #viewPolicy, #viewCondition)
+      .start-steps {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+
 </style>
 <script>try{localStorage.removeItem("cheongyak-theme");}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7540445827657249" crossorigin="anonymous"></script>
@@ -12412,7 +12438,12 @@
     stepTransitioning = false;
     stepSuppressReset = false;
     stepPending = null;
-    if (typeof stepDrag !== "undefined") stepDrag = null;
+    if (typeof stepDrag !== "undefined") {
+      if (stepDrag && stepDrag.rafId) {
+        window.cancelAnimationFrame(stepDrag.rafId);
+      }
+      stepDrag = null;
+    }
     document.body.classList.remove(
       "step-transitioning", "step-dragging", "step-rubberbanding");
     document.querySelectorAll(".view.step-slide, .view.step-rubberband")
@@ -12886,7 +12917,12 @@
   }
   function stepDragDestScroll(toName) {
     if (toName === "condition") {
-      return currentView === "home" ? 0 : window.scrollY;
+      /* 확정 뒤 실제로 도착할 위치와 미리보기 조각을 맞춘다:
+         홈에서는 맨 위, 공고·정책에서는 조건 화면에서 마지막으로
+         보던 위치(없으면 맨 위)다 */
+      if (currentView === "home") return 0;
+      return stepSavedScroll.condition != null
+        ? stepSavedScroll.condition : 0;
     }
     if (toName === "home") {
       return stepSavedScroll.home != null ? stepSavedScroll.home : 0;
@@ -12957,6 +12993,28 @@
     if (drag.fromTop) drag.fromTop.style.opacity = String(1 - progress);
     if (drag.toTop) drag.toTop.style.opacity = String(progress);
   }
+  /* pointermove는 프레임보다 자주 올 수 있어, 최신 dx만 저장하고
+     실제 transform 갱신은 requestAnimationFrame당 한 번만 한다 */
+  function scheduleDragRender(drag) {
+    if (drag.rafId) return;
+    drag.rafId = window.requestAnimationFrame(function () {
+      drag.rafId = 0;
+      if (!drag.fromEl) return;
+      if (drag.blocked) updateRubberBand(drag, drag.dx);
+      else updateDragPreview(drag, drag.dx);
+    });
+  }
+  /* 손을 떼는 순간에는 예약된 프레임을 취소하고 최신 dx를 한 번만
+     바로 적용해, 확정·복귀 전환이 손가락 위치에서 이어지게 한다 */
+  function flushDragRender(drag) {
+    if (drag.rafId) {
+      window.cancelAnimationFrame(drag.rafId);
+      drag.rafId = 0;
+    }
+    if (!drag.fromEl) return;
+    if (drag.blocked) updateRubberBand(drag, drag.dx);
+    else updateDragPreview(drag, drag.dx);
+  }
   function shakeStepEndItem(viewEl) {
     var third = viewEl && viewEl.querySelector(".start-steps li:nth-child(3)");
     if (!third || reduceMotion.matches) return;
@@ -13014,6 +13072,10 @@
       "translate3d(" + offset + "px, 0px, 0px)";
   }
   function teardownRubberBand(drag) {
+    if (drag.rafId) {
+      window.cancelAnimationFrame(drag.rafId);
+      drag.rafId = 0;
+    }
     (drag.parkedTops || []).forEach(function (rec) {
       rec.top.classList.remove("step-parked-top");
       rec.top.style.transition = "";
@@ -13060,6 +13122,10 @@
     window.setTimeout(finish, 330);
   }
   function teardownDragPreview(drag) {
+    if (drag.rafId) {
+      window.cancelAnimationFrame(drag.rafId);
+      drag.rafId = 0;
+    }
     (drag.parkedTops || []).forEach(function (rec) {
       rec.top.classList.remove("step-parked-top");
       rec.top.style.transition = "";
@@ -13091,18 +13157,103 @@
       setCheckOpen(false);
     }
   }
+  /* 드래그 확정: 미리보기로 띄워둔 두 화면·헤더를 원상복구했다가
+     전환을 다시 시작하지 않는다. 지금 상태 그대로 목적지까지
+     250ms로 마저 밀고, transitionend에서 화면 전환·스크롤·DOM
+     정리를 한 번만 한다. 손을 떼는 순간의 이중 작업이 사라져
+     1~2프레임 멈칫이 없어진다 */
   function commitDrag(drag) {
-    var opts = { startDx: drag.dx, durationMs: 250 };
     var fromView = currentView;
-    teardownDragPreview(drag);
-    if (fromView === "condition") {
-      if (drag.dir > 0) returnFromCondition(true, opts);
-      else goHomeFromCondition(opts);
-    } else if (fromView === "home") {
-      slideToView("condition", 1, function () { openConditionForm(); }, opts);
-    } else {
-      goToStep(fromView, 1, drag.dir, true, opts);
+    var toName = drag.toName;
+    var fromEl = drag.fromEl;
+    var toEl = drag.toEl;
+    stepTransitioning = true;
+    flushDragRender(drag);
+    /* 단계 표시·조건 그룹은 예전 확정 시점과 같은 때에 맞춘다 */
+    if (fromView === "condition" && drag.dir > 0) {
+      setStepCurrent(toName, 2);
+    } else if (stepViews[fromView]) {
+      setStepCurrent(fromView, 1);
     }
+    if (toName === "condition") {
+      setCondGroup(conditionSet ? null : "basic");
+    }
+    /* 하단 바·공유 버튼 모양은 예전처럼 확정 시점에 도착 화면
+       기준으로 바꾼다(본문 레이아웃은 건드리지 않는다) */
+    document.body.setAttribute("data-view", toName);
+    var ease = "transform 250ms cubic-bezier(0.22, 1, 0.36, 1)";
+    fromEl.style.transition = ease;
+    toEl.style.transition = ease;
+    if (drag.fromTop) {
+      drag.fromTop.style.transition =
+        "opacity 250ms cubic-bezier(0.22, 1, 0.36, 1)";
+      drag.fromTop.style.opacity = "0";
+    }
+    if (drag.toTop) {
+      drag.toTop.style.transition =
+        "opacity 250ms cubic-bezier(0.22, 1, 0.36, 1)";
+      drag.toTop.style.opacity = "1";
+    }
+    fromEl.style.transform = "translate3d(" +
+      (-drag.dir * drag.width) + "px, 0px, 0px)";
+    toEl.style.transform = "translate3d(0px, " +
+      (-drag.destScroll) + "px, 0px)";
+    var finished = false;
+    /* transitionend가 오지 않아도 헤더가 body에 남지 않게 하는
+       안전장치로만, 전환 시간보다 늦게 한 번 더 부른다 */
+    var finishFallback = window.setTimeout(finish, 430);
+    function finish() {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(finishFallback);
+      toEl.removeEventListener("transitionend", onEnd);
+      toEl.removeEventListener("transitioncancel", onEnd);
+      /* 여기서 한 번만 정리한다. 같은 동기 실행 안에서 화면
+         전환까지 끝내므로 중간 상태가 그려지지 않는다 */
+      (drag.parkedTops || []).forEach(function (rec) {
+        rec.top.classList.remove("step-parked-top");
+        rec.top.style.transition = "";
+        rec.top.style.opacity = "";
+        rec.top.removeAttribute("aria-hidden");
+        if ("inert" in rec.top) rec.top.inert = false;
+        rec.parent.insertBefore(rec.top, rec.next);
+      });
+      drag.parkedTops = [];
+      fromEl.classList.remove("step-slide", "step-slide-out");
+      ["position", "transform", "transition", "willChange"]
+        .forEach(function (prop) { fromEl.style[prop] = ""; });
+      toEl.classList.remove("step-slide", "step-slide-in");
+      ["position", "top", "left", "width", "height", "margin",
+        "overflow", "transform", "transition", "willChange"]
+        .forEach(function (prop) { toEl.style[prop] = ""; });
+      toEl.removeAttribute("aria-hidden");
+      if ("inert" in toEl) toEl.inert = false;
+      document.body.classList.remove("step-dragging", "step-transitioning");
+      /* 실제 화면 전환과 도착 스크롤은 지금 한 번만 한다.
+         도착 위치는 미리보기 조각과 같은 destScroll이다 */
+      stepSuppressReset = true;
+      showView(toName, false);
+      stepSuppressReset = false;
+      window.scrollTo(0, drag.destScroll);
+      if (fromView === "condition" && drag.dir > 0) {
+        stepSpyLockY = drag.destScroll;
+      }
+      stepTransitioning = false;
+      updateStepSpy();
+      if (stepPending) {
+        var pending = stepPending;
+        stepPending = null;
+        if (currentView === pending.view) {
+          goToStep(pending.view, pending.idx, pending.dir,
+            pending.keepPosition);
+        }
+      }
+    }
+    function onEnd(e) {
+      if (e.target === toEl && e.propertyName === "transform") finish();
+    }
+    toEl.addEventListener("transitionend", onEnd);
+    toEl.addEventListener("transitioncancel", onEnd);
   }
   function cancelDrag(drag) {
     if (!drag.fromEl) return;
@@ -13197,14 +13348,14 @@
     stepDrag.lastX = e.clientX;
     stepDrag.lastT = now;
     stepDrag.dx = dx;
-    if (stepDrag.blocked) updateRubberBand(stepDrag, dx);
-    else updateDragPreview(stepDrag, dx);
+    scheduleDragRender(stepDrag);
   }
   function onStepPointerEnd(e) {
     if (!stepDrag || e.pointerId !== stepDrag.id) return;
     var drag = stepDrag;
     stepDrag = null;
     if (!drag.locked) return;
+    flushDragRender(drag);
     if (Math.abs(drag.dx) > 10) stepSuppressClickUntil = Date.now() + 400;
     if (drag.blocked) {
       releaseRubberBand(drag);
