@@ -260,11 +260,11 @@ def main():
 <p class="note">자격·금액·일정은 공식 공고문이 기준이에요. 마감 전에 공고문에서 다시 확인하세요.</p>
 </article>
 {related_html(rel)}"""
-        desc = f"{n['title']} — {n['agency']} {n['type']}, {n['region']}. {n['meta']}. 청약 한눈에에서 내 조건 신청 가능성을 확인하세요."
+        desc = f"{n['region']} {n['type']} 모집공고. {n['title']} — {n['agency']} 공고, {n['meta']}. 마감일과 내 조건 신청 가능성을 청약 한눈에에서 확인하세요."
         folder = BASE / "notice" / slug
         folder.mkdir()
         (folder / "index.html").write_text(
-            page(f"{n['title']} | 청약 한눈에", desc, SITE + n["path"], body), encoding="utf-8")
+            page(f"{n['title']} — {n['region']} {n['type']} 모집공고 | 청약 한눈에", desc, SITE + n["path"], body), encoding="utf-8")
         urls.append((SITE + n["path"], "daily", "0.8"))
 
     # 전국 정책 페이지
