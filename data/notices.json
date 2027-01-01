@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T15:24:02+09:00",
+  "updatedAt": "2027-01-01T15:56:59+09:00",
   "sources": {
-    "bunyang": "ok:12",
-    "lh": "ok:47"
+    "bunyang": "ok:11",
+    "lh": "too-few-kept-old:0"
   },
   "lh": [
     {
@@ -619,19 +619,6 @@
     }
   ],
   "bunyang": [
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "에르노 클래식 청주 입주자모집공고",
-      "region": "충청북도 청주시",
-      "meta": "612세대 · 공고 2026.12.18 · 접수 2026.12.28~12.31",
-      "closed": false,
-      "applyStart": "2026.12.28",
-      "deadline": "2026.12.31",
-      "posted": "2026.12.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000569&pblancNo=2026000569"
-    },
     {
       "agency": "청약홈",
       "type": "공공분양",
@@ -2950,6 +2937,19 @@
     },
     {
       "agency": "청약홈",
+      "type": "분양",
+      "target": "bunyang",
+      "title": "에르노 클래식 청주 입주자모집공고",
+      "region": "충청북도 청주시",
+      "meta": "612세대 · 공고 2026.12.18 · 접수 2026.12.28~12.31",
+      "closed": true,
+      "applyStart": "2026.12.28",
+      "deadline": "2026.12.31",
+      "posted": "2026.12.18",
+      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000569&pblancNo=2026000569"
+    },
+    {
+      "agency": "청약홈",
       "type": "공공분양",
       "target": "bunyang",
       "title": "수원당수지구 B-3블록 공공분양주택 입주자모집공고",
@@ -4325,84 +4325,6 @@
       "deadline": "2026.10.02",
       "posted": "2026.09.18",
       "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000453&pblancNo=2026000453"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "숭의역 노르웨이숲 더 스카이 입주자모집공고",
-      "region": "인천광역시 미추홀구",
-      "meta": "35세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000448&pblancNo=2026000448"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "진주 판문지구 레이크써밋 웰가 입주자모집공고",
-      "region": "경상남도 진주시",
-      "meta": "690세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000446&pblancNo=2026000446"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "삼천 하늘채 라비엘 입주자모집공고",
-      "region": "전북특별자치도 전주시",
-      "meta": "116세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000445&pblancNo=2026000445"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "에코델타시티 금강펜테리움 에코리버 입주자모집공고",
-      "region": "부산광역시 강서구",
-      "meta": "358세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000443&pblancNo=2026000443"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "더샵 시에르네(조합원취소분)(2회차) 입주자모집공고",
-      "region": "울산광역시 중구",
-      "meta": "29세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000436&pblancNo=2026000436"
-    },
-    {
-      "agency": "청약홈",
-      "type": "분양",
-      "target": "bunyang",
-      "title": "쌍용 더 플래티넘 센텀 입주자모집공고",
-      "region": "부산광역시 수영구",
-      "meta": "53세대 · 공고 2026.09.18 · 접수 2026.09.28~09.30",
-      "closed": true,
-      "applyStart": "2026.09.28",
-      "deadline": "2026.09.30",
-      "posted": "2026.09.18",
-      "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000424&pblancNo=2026000424"
     }
   ]
 }
