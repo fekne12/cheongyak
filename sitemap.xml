@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cheongyakhannune.kr/notice/%EC%A0%9C%EC%B2%9C%EC%84%9C%EB%B6%80-%ED%86%B5%ED%95%A9%EA%B3%B5%EA%B3%B5%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D-%EC%B5%9C%EC%B4%88-%EC%9E%85%EC%A3%BC%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://cheongyakhannune.kr/notice/%EA%B4%91%EC%A3%BC%EC%A0%84%EB%82%A8%EC%A7%80%EC%97%AD%EB%B3%B8%EB%B6%80-%EC%8B%A0%ED%98%BC-%EC%8B%A0%EC%83%9D%EC%95%84-%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D-%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0/</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -102,6 +97,21 @@
   </url>
   <url>
     <loc>https://cheongyakhannune.kr/notice/%EC%9D%B8%EC%B2%9C%EC%A7%80%EC%97%AD%EB%B3%B8%EB%B6%80-26%EB%85%84-8%EC%B0%A8-%EC%B2%AD%EB%85%84-%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D-%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0-%EC%9D%B8%EC%B2%9C/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheongyakhannune.kr/notice/2026%EB%85%84-4%EC%B0%A8-%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EC%A7%80%EC%97%AD-%EC%8B%A0%ED%98%BC-%EC%8B%A0%EC%83%9D%EC%95%84-%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80-%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheongyakhannune.kr/notice/2026%EB%85%84-4%EC%B0%A8-%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EC%A7%80%EC%97%AD-%EC%8B%A0%ED%98%BC-%EC%8B%A0%EC%83%9D%EC%95%84-%EC%A0%84%EC%84%B8%ED%98%95-%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheongyakhannune.kr/notice/2026%EB%85%84-4%EC%B0%A8-%EB%8C%80%EA%B5%AC%EA%B2%BD%EB%B6%81%EC%A7%80%EC%97%AD-%EC%B2%AD%EB%85%84%EB%A7%A4%EC%9E%85%EC%9E%84%EB%8C%80-%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0/</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -237,6 +247,11 @@
   </url>
   <url>
     <loc>https://cheongyakhannune.kr/notice/%EA%B5%B0%ED%8F%AC%EC%8B%9C-%EC%98%81%EA%B5%AC%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D-%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0-2026-12-28/</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://cheongyakhannune.kr/notice/%EC%A0%84%EC%A3%BC%EC%8B%9C-%EC%A0%84%EC%A3%BC%ED%8F%89%ED%99%941-%EC%A0%84%EC%A3%BC%ED%8F%89%ED%99%944-%EC%98%81%EA%B5%AC%EC%9E%84%EB%8C%80%EC%A3%BC%ED%83%9D-%EC%98%88%EB%B9%84%EC%9E%85%EC%A3%BC%EC%9E%90-%EB%AA%A8%EC%A7%91-%EA%B3%B5%EA%B3%A0-%EA%B3%B5%EA%B3%A0%EC%9D%BC-2027-01-01/</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
